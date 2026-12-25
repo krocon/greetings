@@ -1,17 +1,4 @@
 <main>
-  <div class="stage">
-    <app-card-view
-      #card
-      layout="tall"
-      [template]="text().template"
-      [recipient]="onCard().recipient"
-      [message]="onCard().message"
-      [sender]="onCard().sender"
-      [year]="saved()?.year"
-    />
-    <app-playback [card]="card" [slug]="saved()?.slug" />
-  </div>
-
   <form (submit)="save($event)">
     <div class="picker">
       <header>
@@ -110,7 +97,22 @@
           (input)="update('sender', $event)"
         />
       </div>
+    </div>
 
+    <div class="stage">
+      <app-card-view
+        #card
+        layout="tall"
+        [template]="text().template"
+        [recipient]="onCard().recipient"
+        [message]="onCard().message"
+        [sender]="onCard().sender"
+        [year]="saved()?.year"
+      />
+      <app-playback [card]="card" [slug]="saved()?.slug" />
+    </div>
+
+    <div class="finish">
       @if (savesCards) {
         <p class="saved" role="status">{{ saved() ? texts().saved : '' }}</p>
         <p class="error" role="alert">{{ saveFailed() ? texts().saveFailed : '' }}</p>
