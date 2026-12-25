@@ -362,5 +362,18 @@ export default {
         'Cau un estel fugaç, s’enlaira una espurna i per un instant tot el cel és d’or. Que el teu any nou comenci igual de lluminós.',
       ],
     },
+    schlosshotel: {
+      name: 'Hotel del castell',
+      title: 'Envia una salutació de Cap d’Any des de l’hotel del castell',
+      description: 'Nit de Cap d’Any en un parc nevat: la càmera envolta la torre d’un hotel castell, travessa el portal i entra a la sala de la llar de foc. Allà dues persones s’abracen davant del foc mentre a fora comencen els focs artificials. Afegeix-hi la teva felicitació d’Any Nou i comparteix la targeta animada amb un enllaç.',
+      alt: 'Sala de la llar de foc d’un hotel castell la nit de Cap d’Any: una parella, vista d’esquena, seu en un sofà de pell davant la llar encesa, ell li passa el braç per l’espatlla i ella recolza el cap a la seva espatlla. Sobre la lleixa hi ha una garlanda amb llums, al costat espera el cava, i darrere l’alt finestral en arc els focs artificials s’enlairen sobre el parc nevat.',
+      messages: [
+        'A fora els focs artificials brillen sobre el parc, a dins el foc espetega a la llar. Et desitjo un canvi d’any tranquil, salut i molts dies bons en l’any nou.',
+        'El Cap d’Any més bonic és allà on ens podem abraçar. Gràcies per tot el que hem compartit aquest any. Et desitjo un any nou ple d’escalf i de persones estimades.',
+        'Un lloc vora la llar de foc per al teu any nou!',
+        'El lloc vora la llar de foc està reservat, el cava és ben fred i els focs artificials entren de franc per la finestra. Només falta una cosa: bon any nou!',
+        'Neu a les torres, espurnes a la llar, i darrere la finestra la nit pinta el seu or al cel. Que el teu any nou comenci tan càlid com aquest instant.',
+      ],
+    },
   },
 } satisfies Texts;

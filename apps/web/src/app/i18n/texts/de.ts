@@ -362,5 +362,18 @@ export default {
         'Eine Sternschnuppe fällt, ein Funke steigt, und für einen Augenblick steht der Himmel in Gold. Möge dein neues Jahr genauso hell beginnen.',
       ],
     },
+    schlosshotel: {
+      name: 'Schlosshotel',
+      title: 'Schick einen Silvestergruß aus dem Schlosshotel',
+      description: 'Silvesternacht im verschneiten Park: Die Kamera fliegt um den Turm eines Schlosshotels, durch das Portal und ins Kaminzimmer. Dort nehmen sich zwei vor dem Feuer in den Arm, während draußen das Feuerwerk beginnt. Schreibe deinen Neujahrsgruß dazu und teile die bewegte Karte per Link.',
+      alt: 'Kaminzimmer eines Schlosshotels in der Silvesternacht: Auf einem Ledersofa vor dem brennenden Kamin sitzt ein Paar, von hinten gesehen, er hat den Arm um sie gelegt, ihr Kopf lehnt an seiner Schulter. Auf dem Sims liegt eine Girlande mit Lichtern, daneben steht Sekt bereit, und hinter dem hohen Bogenfenster steigt über dem verschneiten Park das Feuerwerk auf.',
+      messages: [
+        'Draußen leuchtet das Feuerwerk über dem Park, drinnen knistert das Feuer im Kamin. Ich wünsche dir einen ruhigen Jahreswechsel, Gesundheit und viele gute Tage im neuen Jahr.',
+        'Am schönsten ist der Jahreswechsel dort, wo man sich in den Arm nehmen kann. Danke für alles, was wir in diesem Jahr geteilt haben. Ich wünsche dir ein neues Jahr voller Wärme und lieber Menschen.',
+        'Ein Platz am Kamin fürs neue Jahr!',
+        'Der Platz am Kamin ist reserviert, der Sekt steht kalt, und das Feuerwerk gibt es durchs Fenster gratis dazu. Fehlt nur noch eins: Frohes neues Jahr!',
+        'Schnee auf den Türmen, Funken im Kamin, und hinter dem Fenster malt die Nacht ihr Gold in den Himmel. Möge dein neues Jahr so warm beginnen wie dieser Augenblick.',
+      ],
+    },
   },
 } satisfies Texts;

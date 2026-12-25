@@ -362,5 +362,18 @@ export default {
         'Eng Stärschnäiz fält, e Fonk klëmmt, a fir e Moment steet den Himmel a Gold. Méi däin neit Joer genee sou hell ufänken.',
       ],
     },
+    schlosshotel: {
+      name: 'Schlasshotel',
+      title: 'Schéck e Silvestergrouss aus dem Schlasshotel',
+      description: 'Silvesternuecht am verschneite Park: D’Kamera flitt ëm den Tuerm vun engem Schlasshotel, duerch de Portal an an d’Kamäinszëmmer. Do huele sech zwee virum Feier an den Aarm, wärend dobaussen d’Freedefeier ufänkt. Schreif däin Neijoerschgrouss dobäi an deel déi beweegt Kaart mat engem Link.',
+      alt: 'Kamäinszëmmer vun engem Schlasshotel an der Silvesternuecht: Op engem Liedercanapé virum brennende Kamäin sëtzt eng Koppel, vun hanne gesinn, hien huet den Aarm ëm si geluecht, hire Kapp läit op senger Schëller. Um Kamäinsbriet läit eng Girland mat Luuchten, dernieft steet de Schampes prett, an hannert der héijer Bouefënster klëmmt d’Freedefeier iwwer dem verschneite Park op.',
+      messages: [
+        'Dobausse liicht d’Freedefeier iwwer dem Park, dobanne knistert d’Feier am Kamäin. Ech wënschen dir e rouege Joreswiessel, Gesondheet a vill gutt Deeg am neie Joer.',
+        'Am schéinsten ass de Joreswiessel do, wou ee sech an den Aarm huele kann. Merci fir alles, wat mir dëst Joer gedeelt hunn. Ech wënschen dir en neit Joer voller Wäermt a léiwer Leit.',
+        'Eng Plaz beim Kamäin fir däin neit Joer!',
+        'D’Plaz beim Kamäin ass reservéiert, de Schampes steet kal, an d’Freedefeier gëtt et duerch d’Fënster gratis dobäi. Et feelt just nach eppes: E schéint neit Joer!',
+        'Schnéi op den Tierm, Fonken am Kamäin, an hannert der Fënster moolt d’Nuecht hiert Gold an den Himmel. Däin neit Joer soll esou waarm ufänke wéi dësen Ament.',
+      ],
+    },
   },
 } satisfies Texts;

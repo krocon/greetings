@@ -4,7 +4,7 @@ import { BadRequestException } from '@nestjs/common';
 export const CARD_LIMITS = { recipient: 80, message: 400, sender: 80 } as const;
 
 /** Kartenvorlagen. Jede hat ihre Filme in apps/web/public/<name>, die erste ist der Standard. */
-export const CARD_TEMPLATES = ['winterwald', 'alpendorf', 'mondnacht', 'winterbach', 'blumenwalzer', 'tastentanz', 'wichtelfest', 'schneeengel', 'heimweg', 'lichtersalat', 'kaminpanne', 'silvesternacht', 'neujahrsweg', 'grandhotel', 'mitternachtskuss', 'neujahrsstaendchen', 'schafspelz', 'koenigstein', 'kullerei', 'lichtbluete', 'funkelstart', 'wunderkerze'] as const;
+export const CARD_TEMPLATES = ['winterwald', 'alpendorf', 'mondnacht', 'winterbach', 'blumenwalzer', 'tastentanz', 'wichtelfest', 'schneeengel', 'heimweg', 'lichtersalat', 'kaminpanne', 'silvesternacht', 'neujahrsweg', 'grandhotel', 'mitternachtskuss', 'neujahrsstaendchen', 'schafspelz', 'koenigstein', 'kullerei', 'lichtbluete', 'funkelstart', 'wunderkerze', 'schlosshotel'] as const;
 export type CardTemplate = (typeof CARD_TEMPLATES)[number];
 
 type Field = keyof typeof CARD_LIMITS;

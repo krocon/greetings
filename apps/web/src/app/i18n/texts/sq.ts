@@ -362,5 +362,18 @@ export default {
         'Bie një yll, ngrihet një shkëndijë dhe për një çast i gjithë qielli është i artë. Viti yt i ri filloftë po aq i ndritshëm.',
       ],
     },
+    schlosshotel: {
+      name: 'Hoteli në kështjellë',
+      title: 'Dërgo një urim për Vitin e Ri nga hoteli në kështjellë',
+      description: 'Natë e Vitit të Ri në një park me borë: kamera fluturon rreth kullës së një hoteli në kështjellë, kalon portalin dhe hyn në sallonin me oxhak. Atje dy njerëz përqafohen pranë zjarrit, ndërsa jashtë fillojnë fishekzjarrët. Shto urimin tënd për Vitin e Ri dhe ndaje kartolinën e lëvizshme me një lidhje.',
+      alt: 'Salloni me oxhak i një hoteli në kështjellë në natën e Vitit të Ri: në një divan lëkure para oxhakut të ndezur ulet një çift, i parë nga pas, ai e ka përqafuar dhe ajo ka mbështetur kokën në supin e tij. Mbi raftin e oxhakut ka një girlandë me drita, pranë pret shampanja, dhe pas dritares së lartë me hark fishekzjarrët ngrihen mbi parkun me borë.',
+      messages: [
+        'Jashtë fishekzjarrët ndriçojnë parkun, brenda zjarri kërcet në oxhak. Të uroj një ndërrim të qetë të viteve, shëndet dhe shumë ditë të mira në vitin e ri.',
+        'Viti i Ri pritet më bukur atje ku mund të përqafohesh. Faleminderit për gjithçka që ndamë këtë vit. Të uroj një vit të ri plot ngrohtësi dhe njerëz të dashur.',
+        'Një vend pranë oxhakut për vitin tënd të ri!',
+        'Vendi pranë oxhakut është i rezervuar, shampanja është në të ftohtë dhe fishekzjarrët vijnë falas nga dritarja. Mungon vetëm një gjë: Gëzuar Vitin e Ri!',
+        'Borë mbi kulla, shkëndija në oxhak, dhe pas dritares nata pikturon arin e saj në qiell. Qoftë që viti yt i ri të nisë po aq ngrohtë sa ky çast.',
+      ],
+    },
   },
 } satisfies Texts;

@@ -25,6 +25,7 @@ import { mondnacht } from './mondnacht.mjs';
 import { neujahrsstaendchen } from './neujahrsstaendchen.mjs';
 import { neujahrsweg } from './neujahrsweg.mjs';
 import { schafspelz } from './schafspelz.mjs';
+import { schlosshotel } from './schlosshotel.mjs';
 import { schneeengel } from './schneeengel.mjs';
 import { silvesternacht } from './silvesternacht.mjs';
 import { tastentanz } from './tastentanz.mjs';
@@ -34,7 +35,7 @@ import { winterwald } from './winterwald.mjs';
 import { wunderkerze } from './wunderkerze.mjs';
 
 /** Name der Kartenvorlage und zugleich ihr Ordner in public/ */
-const PIECES = { winterwald, alpendorf, mondnacht, winterbach, schneeengel, wichtelfest, blumenwalzer, heimweg, tastentanz, kaminpanne, lichtersalat, silvesternacht, neujahrsweg, grandhotel, mitternachtskuss, neujahrsstaendchen, schafspelz, koenigstein, kullerei, lichtbluete, funkelstart, wunderkerze };
+const PIECES = { winterwald, alpendorf, mondnacht, winterbach, schneeengel, wichtelfest, blumenwalzer, heimweg, tastentanz, kaminpanne, lichtersalat, silvesternacht, neujahrsweg, grandhotel, mitternachtskuss, neujahrsstaendchen, schafspelz, koenigstein, kullerei, lichtbluete, funkelstart, wunderkerze, schlosshotel };
 /** Alle Stücke sollen gleich laut wirken (Lautheit in LUFS), die Spitzen bleiben unter -1,5 dB. */
 const LOUDNESS = -16;
 const PEAK = -1.5;

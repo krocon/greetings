@@ -362,5 +362,18 @@ export default {
         'Lehull egy csillag, felszáll egy szikra, és egy pillanatra aranyba borul az egész ég. Kezdődjék az új éved ugyanilyen fényesen.',
       ],
     },
+    schlosshotel: {
+      name: 'Kastélyszálló',
+      title: 'Küldj szilveszteri üdvözletet a kastélyszállóból',
+      description: 'Szilveszter éjszaka a havas parkban: a kamera megkerüli a kastélyszálló tornyát, átrepül a kapun, és megérkezik a kandallós szalonba. Ott ketten átölelik egymást a tűz előtt, miközben odakint elkezdődik a tűzijáték. Írd mellé újévi jókívánságodat, és oszd meg a mozgó képeslapot egy linkkel.',
+      alt: 'Egy kastélyszálló kandallós szalonja szilveszter éjszakáján: a lobogó kandalló előtt, bőrkanapén egy pár ül háttal, a férfi átkarolja a nőt, aki a vállára hajtja a fejét. A párkányon fényfüzéres girland, mellettük pezsgő vár, a magas íves ablak mögött pedig a havas park fölé tűzijáték emelkedik.',
+      messages: [
+        'Odakint tűzijáték ragyog a park fölött, idebent ropog a tűz a kandallóban. Nyugodt évváltást, jó egészséget és sok szép napot kívánok neked az új évben.',
+        'Az évváltás ott a legszebb, ahol át lehet ölelni egymást. Köszönök mindent, amit idén megosztottunk egymással. Melegséggel és kedves emberekkel teli új évet kívánok neked.',
+        'Egy hely a kandalló mellett az új évedhez!',
+        'A hely a kandalló mellett le van foglalva, a pezsgő behűtve, a tűzijáték pedig az ablakon át ingyen jár hozzá. Már csak egy dolog hiányzik: Boldog új évet!',
+        'Hó a tornyokon, szikrák a kandallóban, és az ablak mögött az éjszaka aranyat fest az égre. Kezdődjön az új éved olyan melegen, mint ez a pillanat.',
+      ],
+    },
   },
 } satisfies Texts;

@@ -53,6 +53,7 @@ export const TEMPLATE_LABELS: Record<CardTemplate, readonly CardLabel[]> = {
   koenigstein: ['newYear'],
   funkelstart: ['newYear', 'winterGreeting'],
   wunderkerze: ['newYear', 'winterGreeting'],
+  schlosshotel: ['newYear', 'winterGreeting'],
   kullerei: ['easter'],
   lichtbluete: ['newYear'],
 };

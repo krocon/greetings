@@ -362,5 +362,18 @@ export default {
         'Krīt zvaigzne, paceļas dzirkstele, un uz mirkli visas debesis ir zeltā. Lai tavs jaunais gads sākas tikpat gaiši.',
       ],
     },
+    schlosshotel: {
+      name: 'Pils viesnīca',
+      title: 'Nosūti Jaungada sveicienu no pils viesnīcas',
+      description: 'Jaungada nakts sniegotā parkā: kamera aplido pils viesnīcas torni, ielido pa portālu un nonāk kamīnzālē. Tur divi cilvēki apskaujas pie uguns, kamēr ārā sākas uguņošana. Pievieno savu Jaungada sveicienu un dalies ar kustīgo kartīti, nosūtot saiti.',
+      alt: 'Pils viesnīcas kamīnzāle Jaungada naktī: uz ādas dīvāna degoša kamīna priekšā sēž pāris, redzams no mugurpuses, viņš ir aplicis roku viņai ap pleciem, un viņa ir atbalstījusi galvu pret viņa plecu. Uz kamīna dzegas guļ virtene ar lampiņām, blakus gaida šampanietis, un aiz augstā arkveida loga virs sniegotā parka paceļas uguņošana.',
+      messages: [
+        'Ārā uguņošana mirdz virs parka, iekšā kamīnā sprakšķ uguns. Novēlu tev mierīgu gadu miju, veselību un daudz labu dienu jaunajā gadā.',
+        'Jauno gadu visskaistāk sagaidīt tur, kur var apskauties. Paldies par visiem skaistajiem šī gada mirkļiem. Novēlu tev jaunu gadu, pilnu siltuma un mīļu cilvēku.',
+        'Vieta pie kamīna tavam jaunajam gadam!',
+        'Vieta pie kamīna ir rezervēta, šampanietis atdzesēts, un uguņošana pa logu nāk klāt bez maksas. Trūkst tikai viena: Laimīgu Jauno gadu!',
+        'Sniegs uz torņiem, dzirksteles kamīnā, un aiz loga nakts glezno debesīs savu zeltu. Lai tavs jaunais gads sākas tikpat silti kā šis mirklis.',
+      ],
+    },
   },
 } satisfies Texts;

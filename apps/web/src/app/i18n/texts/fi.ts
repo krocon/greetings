@@ -362,5 +362,18 @@ export default {
         'Tähti putoaa, kipinä nousee, ja hetken koko taivas on kultaa. Alkakoon uusi vuotesi yhtä kirkkaana.',
       ],
     },
+    schlosshotel: {
+      name: 'Linnahotelli',
+      title: 'Lähetä uudenvuodentervehdys linnahotellista',
+      description: 'Uudenvuodenyö lumisessa puistossa: kamera kiertää linnahotellin tornin, lentää portaalista sisään ja takkahuoneeseen. Siellä kaksi ihmistä halaa toisiaan tulen ääressä, kun ulkona alkaa ilotulitus. Kirjoita uudenvuodentervehdyksesi ja jaa liikkuva kortti linkillä.',
+      alt: 'Linnahotellin takkahuone uudenvuodenyönä: nahkasohvalla palavan takan edessä istuu pari takaapäin nähtynä, mies on kietonut kätensä naisen ympärille ja naisen pää nojaa miehen olkapäähän. Takan reunuksella on valoköynnös, vieressä odottaa kuohuviini, ja korkean kaari-ikkunan takana ilotulitus nousee lumisen puiston ylle.',
+      messages: [
+        'Ulkona ilotulitus loistaa puiston yllä, sisällä tuli rätisee takassa. Toivotan sinulle rauhallista vuodenvaihdetta, terveyttä ja paljon hyviä päiviä uuteen vuoteen.',
+        'Vuosi vaihtuu kauneimmin siellä, missä voi halata toista. Kiitos kaikesta, mitä olemme tänä vuonna jakaneet. Toivotan sinulle uutta vuotta täynnä lämpöä ja rakkaita ihmisiä.',
+        'Paikka takan ääressä uudelle vuodellesi!',
+        'Paikka takan ääressä on varattu, kuohuviini on kylmässä ja ilotulituksen saa ikkunasta kaupan päälle. Enää puuttuu yksi asia: Hyvää uutta vuotta!',
+        'Lunta torneissa, kipinöitä takassa, ja ikkunan takana yö maalaa kultaansa taivaalle. Alkakoon uusi vuotesi yhtä lämpimästi kuin tämä hetki.',
+      ],
+    },
   },
 } satisfies Texts;

@@ -362,5 +362,18 @@ export default {
         'Titeann réalta reatha, éiríonn spréach, agus ar feadh nóiméid tá an spéir ar fad ina hór. Go dtosaí d’athbhliain chomh geal céanna.',
       ],
     },
+    schlosshotel: {
+      name: 'Óstán an Chaisleáin',
+      title: 'Seol beannacht na hAthbhliana ó óstán an chaisleáin',
+      description: 'Oíche Chinn Bliana i bpáirc faoi shneachta: eitlíonn an ceamara timpeall thúr óstán caisleáin, isteach tríd an doras mór agus isteach i seomra na tine. Ansin beireann beirt barróg ar a chéile cois tine, fad a thosaíonn na tinte ealaíne amuigh. Cuir do bheannacht Athbhliana leis agus roinn an cárta beo le nasc.',
+      alt: 'Seomra tine in óstán caisleáin Oíche Chinn Bliana: tá lánúin ina suí ar tholg leathair os comhair na tine, le feiceáil ón gcúl, a lámh timpeall uirthi agus a ceann ar a ghualainn. Tá bláthfhleasc le soilse ar an matal, tá seaimpín réidh in aice leo, agus taobh thiar den fhuinneog ard áirseach éiríonn tinte ealaíne os cionn na páirce faoi shneachta.',
+      messages: [
+        'Amuigh tá na tinte ealaíne ag lonrú os cionn na páirce, istigh tá an tine ag cnagarnach sa teallach. Guím athbhliain shuaimhneach ort, sláinte agus go leor laethanta maithe sa bhliain nua.',
+        'Is áille an athbhliain san áit ar féidir barróg a bhreith ar a chéile. Go raibh maith agat as gach a roinneamar i mbliana. Guím bliain nua ort atá lán de theas agus de dhaoine muinteartha.',
+        'Áit cois tine do do bhliain nua!',
+        'Tá an áit cois tine curtha in áirithe, tá an seaimpín ar leac oighir, agus tagann na tinte ealaíne saor in aisce tríd an bhfuinneog. Níl ach rud amháin in easnamh: Athbhliain faoi mhaise duit!',
+        'Sneachta ar na túir, splancacha sa teallach, agus taobh thiar den fhuinneog tá an oíche ag péinteáil a cuid óir sa spéir. Go dtosaí do bhliain nua chomh te leis an nóiméad seo.',
+      ],
+    },
   },
 } satisfies Texts;

@@ -362,5 +362,18 @@ export default {
         'Cae una estrella fugaz, sube una chispa y por un instante todo el cielo es de oro. Que tu año nuevo empiece igual de luminoso.',
       ],
     },
+    schlosshotel: {
+      name: 'Hotel del castillo',
+      title: 'Envía un saludo de Nochevieja desde el hotel del castillo',
+      description: 'Nochevieja en un parque nevado: la cámara rodea la torre de un hotel castillo, cruza el portal y entra en el salón de la chimenea. Allí dos personas se abrazan junto al fuego mientras fuera empiezan los fuegos artificiales. Añade tu felicitación de Año Nuevo y comparte la tarjeta animada con un enlace.',
+      alt: 'Salón de la chimenea de un hotel castillo en Nochevieja: una pareja, vista de espaldas, está sentada en un sofá de cuero ante la chimenea encendida, él la rodea con el brazo y ella apoya la cabeza en su hombro. Sobre la repisa hay una guirnalda con luces, al lado espera el cava, y tras el alto ventanal en arco los fuegos artificiales se elevan sobre el parque nevado.',
+      messages: [
+        'Fuera brillan los fuegos artificiales sobre el parque, dentro crepita el fuego en la chimenea. Te deseo un cambio de año tranquilo, salud y muchos días buenos en el año nuevo.',
+        'La Nochevieja más bonita está allí donde uno puede abrazarse. Gracias por todo lo que hemos compartido este año. Te deseo un año nuevo lleno de calidez y de personas queridas.',
+        '¡Un sitio junto a la chimenea para tu año nuevo!',
+        'El sitio junto a la chimenea está reservado, el cava está frío y los fuegos artificiales entran gratis por la ventana. Solo falta una cosa: ¡feliz año nuevo!',
+        'Nieve en las torres, chispas en la chimenea, y tras la ventana la noche pinta su oro en el cielo. Que tu año nuevo empiece tan cálido como este instante.',
+      ],
+    },
   },
 } satisfies Texts;

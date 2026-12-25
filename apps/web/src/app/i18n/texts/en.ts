@@ -362,5 +362,18 @@ export default {
         'A shooting star falls, a spark rises, and for a moment the whole sky turns to gold. May your new year begin just as brightly.',
       ],
     },
+    schlosshotel: {
+      name: 'Castle Hotel',
+      title: 'Send a New Year’s Eve greeting from the castle hotel',
+      description: 'New Year’s Eve in a snowy park: the camera flies around the tower of a castle hotel, through the portal and into the fireside lounge. There two people hold each other close by the fire while the fireworks begin outside. Add your New Year greeting and share the moving card with a link.',
+      alt: 'Fireside lounge of a castle hotel on New Year’s Eve: a couple, seen from behind, sit on a leather sofa in front of the blazing fireplace, his arm around her, her head resting on his shoulder. A garland with fairy lights lies on the mantelpiece, champagne stands ready beside them, and behind the tall arched window fireworks rise above the snowy park.',
+      messages: [
+        'Outside the fireworks glow above the park, inside the fire crackles in the hearth. I wish you a peaceful turn of the year, good health and many happy days in the new year.',
+        'The turn of the year is loveliest where you can hold each other close. Thank you for everything we shared this year. I wish you a new year full of warmth and people you love.',
+        'A seat by the fire for your new year!',
+        'The seat by the fire is reserved, the champagne is on ice, and the fireworks come free through the window. Only one thing is missing: Happy New Year!',
+        'Snow on the towers, sparks in the hearth, and beyond the window the night paints its gold across the sky. May your new year begin as warmly as this moment.',
+      ],
+    },
   },
 } satisfies Texts;

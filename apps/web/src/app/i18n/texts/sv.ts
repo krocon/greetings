@@ -362,5 +362,18 @@ export default {
         'En stjärna faller, en gnista stiger, och för ett ögonblick står hela himlen i guld. Må ditt nya år börja lika ljust.',
       ],
     },
+    schlosshotel: {
+      name: 'Slottshotellet',
+      title: 'Skicka en nyårshälsning från slottshotellet',
+      description: 'Nyårsnatt i en snöig park: kameran flyger runt tornet på ett slottshotell, genom portalen och in i rummet med den öppna spisen. Där håller två om varandra framför elden medan fyrverkeriet börjar utanför. Skriv din nyårshälsning och dela det rörliga kortet med en länk.',
+      alt: 'Rummet med öppen spis på ett slottshotell under nyårsnatten: i en skinnsoffa framför den brinnande brasan sitter ett par sett bakifrån, han har lagt armen om henne och hennes huvud vilar mot hans axel. På spiselkransen ligger en girlang med ljus, bredvid står champagnen framme, och bakom det höga bågfönstret stiger fyrverkeriet över den snöiga parken.',
+      messages: [
+        'Utanför lyser fyrverkeriet över parken, här inne sprakar brasan. Jag önskar dig ett lugnt årsskifte, hälsa och många fina dagar under det nya året.',
+        'Årsskiftet är som vackrast där man kan hålla om varandra. Tack för allt vi har delat i år. Jag önskar dig ett nytt år fullt av värme och kära människor.',
+        'En plats vid brasan för ditt nya år!',
+        'Platsen vid brasan är reserverad, champagnen står på kylning och fyrverkeriet får du på köpet genom fönstret. Nu fattas bara en sak: Gott nytt år!',
+        'Snö på tornen, gnistor i brasan, och bakom fönstret målar natten sitt guld över himlen. Må ditt nya år börja lika varmt som den här stunden.',
+      ],
+    },
   },
 } satisfies Texts;

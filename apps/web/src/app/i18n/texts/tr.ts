@@ -362,5 +362,18 @@ export default {
         'Bir yıldız kayıyor, bir kıvılcım yükseliyor ve bir an için bütün gökyüzü altına dönüyor. Yeni yılın da böyle aydınlık başlasın.',
       ],
     },
+    schlosshotel: {
+      name: 'Şato Oteli',
+      title: 'Şato otelinden bir yılbaşı selamı gönder',
+      description: 'Karlı bir parkta yılbaşı gecesi: Kamera bir şato otelinin kulesinin çevresinde uçuyor, kapıdan geçip şömineli salona giriyor. Orada iki kişi ateşin önünde birbirine sarılıyor, dışarıda ise havai fişekler başlıyor. Yeni yıl dileğini ekle ve hareketli kartı bir bağlantıyla paylaş.',
+      alt: 'Yılbaşı gecesinde bir şato otelinin şömineli salonu: Yanan şöminenin önündeki deri kanepede arkadan görünen bir çift oturuyor, erkek kolunu kadının omzuna atmış, kadın başını onun omzuna yaslamış. Şömine rafında ışıklı bir çelenk duruyor, yanda şampanya hazır bekliyor ve yüksek kemerli pencerenin ardında havai fişekler karlı parkın üzerinde yükseliyor.',
+      messages: [
+        'Dışarıda havai fişekler parkın üzerinde parlıyor, içeride şöminede ateş çıtırdıyor. Sana huzurlu bir yılbaşı, sağlık ve yeni yılda nice güzel günler diliyorum.',
+        'Yeni yıl en güzel, birbirine sarılabildiğin yerde karşılanır. Bu yıl paylaştığımız her şey için teşekkür ederim. Sana sıcaklık ve sevdiklerinle dolu bir yeni yıl diliyorum.',
+        'Yeni yılın için şömine başında bir yer!',
+        'Şömine başındaki yer ayrıldı, şampanya soğudu, havai fişekler de pencereden bedava geliyor. Geriye tek bir şey kalıyor: Mutlu yıllar!',
+        'Kulelerde kar, şöminede kıvılcımlar, pencerenin ardında gece altınını gökyüzüne boyuyor. Yeni yılın bu an kadar sıcak başlasın.',
+      ],
+    },
   },
 } satisfies Texts;

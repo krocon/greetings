@@ -362,5 +362,18 @@ export default {
         'Zvijezda pada, iskra se diže i na trenutak je cijelo nebo zlatno. Neka tvoja nova godina počne jednako svijetlo.',
       ],
     },
+    schlosshotel: {
+      name: 'Hotel u dvorcu',
+      title: 'Pošalji novogodišnji pozdrav iz hotela u dvorcu',
+      description: 'Novogodišnja noć u snježnom parku: kamera oblijeće toranj hotela u dvorcu, ulazi kroz portal i stiže u salon s kaminom. Tamo se dvoje grle uz vatru, dok vani počinje vatromet. Dodaj svoju novogodišnju čestitku i podijeli pokretnu čestitku putem linka.',
+      alt: 'Salon s kaminom u hotelu u dvorcu u novogodišnjoj noći: na kožnoj sofi pred rasplamsanim kaminom sjedi par, viđen s leđa, on ju je zagrlio, a ona je naslonila glavu na njegovo rame. Na polici kamina leži girlanda sa svjetlima, pored čeka šampanjac, a iza visokog lučnog prozora nad snježnim parkom diže se vatromet.',
+      messages: [
+        'Vani vatromet sija nad parkom, unutra vatra pucketa u kaminu. Želim ti miran doček Nove godine, zdravlje i mnogo lijepih dana.',
+        'Nova godina se najljepše dočekuje tamo gdje se možeš zagrliti. Hvala ti za sve lijepe trenutke ove godine. Želim ti novu godinu punu topline i dragih ljudi.',
+        'Mjesto uz kamin za tvoju novu godinu!',
+        'Mjesto uz kamin je rezervisano, šampanjac se hladi, a vatromet kroz prozor stiže besplatno. Nedostaje još samo jedno: Sretna Nova godina!',
+        'Snijeg na tornjevima, iskre u kaminu, a iza prozora noć slika svoje zlato po nebu. Neka tvoja nova godina počne toplo kao ovaj trenutak.',
+      ],
+    },
   },
 } satisfies Texts;

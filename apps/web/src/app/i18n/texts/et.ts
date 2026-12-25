@@ -362,5 +362,18 @@ export default {
         'Langeb täht, tõuseb säde ja hetkeks on kogu taevas kuldne. Algagu sinu uus aasta sama helgelt.',
       ],
     },
+    schlosshotel: {
+      name: 'Lossihotell',
+      title: 'Saada aastavahetuse tervitus lossihotellist',
+      description: 'Vana-aastaöö lumises pargis: kaamera lendab ümber lossihotelli torni, läbi portaali ja kaminasaali. Seal embavad kaks inimest teineteist tule ees, samal ajal kui väljas algab ilutulestik. Lisa oma uusaastasoov ja jaga liikuvat kaarti lingiga.',
+      alt: 'Lossihotelli kaminasaal vana-aastaööl: nahkdiivanil põleva kamina ees istub paar, nähtuna selja tagant, mees on pannud käe ümber naise ja naise pea toetub tema õlale. Kaminasimsil on tuledega vanik, kõrval ootab šampanja ning kõrge kaarakna taga tõuseb lumise pargi kohale ilutulestik.',
+      messages: [
+        'Väljas särab ilutulestik pargi kohal, toas praksub kaminas tuli. Soovin sulle rahulikku aastavahetust, tervist ja palju häid päevi uuel aastal.',
+        'Aastavahetus on kõige ilusam seal, kus saab teineteist kallistada. Aitäh kõige eest, mida me sel aastal jagasime. Soovin sulle uut aastat täis soojust ja kalleid inimesi.',
+        'Koht kamina ääres sinu uueks aastaks!',
+        'Koht kamina ääres on broneeritud, šampanja on külmas ja ilutulestiku saab läbi akna tasuta kaasa. Puudu on vaid üks asi: Head uut aastat!',
+        'Lumi tornidel, sädemed kaminas ja akna taga maalib öö taevasse oma kulda. Alaku sinu uus aasta sama soojalt kui see hetk.',
+      ],
+    },
   },
 } satisfies Texts;

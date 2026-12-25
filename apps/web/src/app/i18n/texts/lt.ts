@@ -362,5 +362,18 @@ export default {
         'Krinta žvaigždė, kyla kibirkštis, ir akimirką visas dangus tampa auksinis. Tegul tavo nauji metai prasideda taip pat šviesiai.',
       ],
     },
+    schlosshotel: {
+      name: 'Pilies viešbutis',
+      title: 'Nusiųsk naujametinį sveikinimą iš pilies viešbučio',
+      description: 'Naujųjų metų naktis apsnigtame parke: kamera apskrenda pilies viešbučio bokštą, įskrenda pro portalą ir patenka į židinio salę. Ten du žmonės apsikabina prie ugnies, o lauke prasideda fejerverkai. Pridėk savo naujametį sveikinimą ir pasidalyk judančiu atviruku nuoroda.',
+      alt: 'Pilies viešbučio židinio salė Naujųjų metų naktį: ant odinės sofos priešais degantį židinį sėdi pora, matoma iš nugaros, jis apkabinęs ją per pečius, o ji padėjusi galvą jam ant peties. Ant židinio atbrailos guli girlianda su lemputėmis, šalia laukia šampanas, o už aukšto arkinio lango virš apsnigto parko kyla fejerverkai.',
+      messages: [
+        'Lauke fejerverkai švyti virš parko, viduje židinyje spragsi ugnis. Linkiu tau ramaus metų virsmo, sveikatos ir daug gerų dienų naujaisiais metais.',
+        'Naujuosius metus gražiausia sutikti ten, kur galima apsikabinti. Ačiū už visas gražias šių metų akimirkas. Linkiu tau naujų metų, kupinų šilumos ir brangių žmonių.',
+        'Vieta prie židinio tavo naujiesiems metams!',
+        'Vieta prie židinio rezervuota, šampanas atšaldytas, o fejerverkai pro langą pridedami nemokamai. Trūksta tik vieno: Laimingų Naujųjų metų!',
+        'Sniegas ant bokštų, kibirkštys židinyje, o už lango naktis piešia danguje savo auksą. Tegul tavo nauji metai prasideda taip šiltai kaip ši akimirka.',
+      ],
+    },
   },
 } satisfies Texts;

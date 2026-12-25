@@ -362,5 +362,18 @@ export default {
         'Et stjerneskud falder, en gnist stiger, og et øjeblik står hele himlen i guld. Må dit nye år begynde lige så lyst.',
       ],
     },
+    schlosshotel: {
+      name: 'Slotshotellet',
+      title: 'Send en nytårshilsen fra slotshotellet',
+      description: 'Nytårsnat i en sneklædt park: Kameraet flyver rundt om tårnet på et slotshotel, gennem portalen og ind i pejsestuen. Der tager to mennesker hinanden i armene foran ilden, mens fyrværkeriet begynder udenfor. Skriv din nytårshilsen til, og del det levende kort med et link.',
+      alt: 'Pejsestue på et slotshotel nytårsnat: I en lædersofa foran den brændende pejs sidder et par set bagfra, han har lagt armen om hende, og hendes hoved hviler på hans skulder. På kaminhylden ligger en guirlande med lys, ved siden af står champagnen klar, og bag det høje buevindue stiger fyrværkeriet op over den sneklædte park.',
+      messages: [
+        'Udenfor lyser fyrværkeriet over parken, indenfor knitrer ilden i pejsen. Jeg ønsker dig et roligt årsskifte, godt helbred og mange gode dage i det nye år.',
+        'Årsskiftet er smukkest der, hvor man kan tage hinanden i armene. Tak for alt det, vi har delt i år. Jeg ønsker dig et nyt år fuldt af varme og kære mennesker.',
+        'En plads ved pejsen til dit nye år!',
+        'Pladsen ved pejsen er reserveret, champagnen står på køl, og fyrværkeriet får du gratis med gennem vinduet. Nu mangler der kun én ting: Godt nytår!',
+        'Sne på tårnene, gnister i pejsen, og bag vinduet maler natten sit guld på himlen. Må dit nye år begynde lige så varmt som dette øjeblik.',
+      ],
+    },
   },
 } satisfies Texts;

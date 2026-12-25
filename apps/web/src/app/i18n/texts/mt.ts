@@ -362,5 +362,18 @@ export default {
         'Taqa’ stilla, titla’ xrara, u għal mument is-sema kollha ssir deheb. Jalla s-sena l-ġdida tiegħek tibda bl-istess dawl.',
       ],
     },
+    schlosshotel: {
+      name: 'Il-Lukanda tal-Kastell',
+      title: 'Ibgħat tislima tal-Aħħar tas-Sena mil-lukanda tal-kastell',
+      description: 'Lejlet l-Aħħar tas-Sena f’park miksi bis-silġ: il-kamera ttir madwar it-torri ta’ lukanda f’kastell, tgħaddi mill-portal u tidħol fis-salott tal-fuklar. Hemm tnejn min-nies jitgħannqu quddiem in-nar, waqt li barra jibda l-logħob tan-nar. Żid ix-xewqa tiegħek għas-Sena l-Ġdida u aqsam il-kartolina animata b’link.',
+      alt: 'Is-salott tal-fuklar ta’ lukanda f’kastell f’Lejlet l-Aħħar tas-Sena: koppja, li tidher minn wara, qiegħda bilqiegħda fuq sufan tal-ġilda quddiem il-fuklar jaqbad, hu b’driegħu madwarha u hi b’rasha fuq spalltu. Fuq l-ixkaffa tal-fuklar hemm girlanda bid-dwal, ħdejhom hemm ix-xampanja lesta, u wara t-tieqa għolja bl-arkata l-logħob tan-nar jitla’ fuq il-park miksi bis-silġ.',
+      messages: [
+        'Barra l-logħob tan-nar jiddi fuq il-park, ġewwa n-nar iqarmeċ fil-fuklar. Nawguralek bidla tas-sena kwieta, saħħa u ħafna jiem sbieħ fis-sena l-ġdida.',
+        'L-isbaħ bidla tas-sena hija fejn tista’ tgħannaq lil xi ħadd. Grazzi ta’ dak kollu li qsamna flimkien din is-sena. Nawguralek sena ġdida mimlija sħana u nies għeżież.',
+        'Post ħdejn il-fuklar għas-sena l-ġdida tiegħek!',
+        'Il-post ħdejn il-fuklar huwa rriżervat, ix-xampanja qiegħda fis-silġ, u l-logħob tan-nar jiġi b’xejn mit-tieqa. Jonqos biss ħaġa waħda: Is-Sena t-Tajba!',
+        'Silġ fuq it-torrijiet, xrar fil-fuklar, u wara t-tieqa l-lejl ipinġi d-deheb tiegħu fis-sema. Jalla s-sena l-ġdida tiegħek tibda sħuna daqs dan il-mument.',
+      ],
+    },
   },
 } satisfies Texts;

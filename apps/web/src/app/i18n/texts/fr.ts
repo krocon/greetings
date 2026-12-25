@@ -362,5 +362,18 @@ export default {
         'Une étoile filante tombe, une étincelle monte, et pendant un instant tout le ciel est d’or. Que ta nouvelle année commence avec autant d’éclat.',
       ],
     },
+    schlosshotel: {
+      name: 'Hôtel du château',
+      title: 'Envoie un message de Nouvel An depuis l’hôtel du château',
+      description: 'Nuit de la Saint-Sylvestre dans un parc enneigé : la caméra contourne la tour d’un hôtel-château, franchit le portail et entre dans le salon de la cheminée. Là, deux personnes se serrent dans les bras devant le feu, tandis que dehors le feu d’artifice commence. Ajoute tes vœux de Nouvel An et partage la carte animée par un lien.',
+      alt: 'Salon de la cheminée d’un hôtel-château, la nuit de la Saint-Sylvestre : un couple, vu de dos, est assis sur un canapé en cuir devant le feu, il a passé son bras autour d’elle, elle pose la tête sur son épaule. Une guirlande lumineuse orne le manteau de la cheminée, le champagne attend à côté, et derrière la haute fenêtre en arc le feu d’artifice s’élève au-dessus du parc enneigé.',
+      messages: [
+        'Dehors, le feu d’artifice illumine le parc, dedans, le feu crépite dans la cheminée. Je te souhaite un passage tout en douceur à la nouvelle année, la santé et beaucoup de beaux jours.',
+        'Le plus beau des réveillons, c’est là où l’on peut se serrer dans les bras. Merci pour tout ce que nous avons partagé cette année. Je te souhaite une nouvelle année pleine de chaleur et de personnes qui te sont chères.',
+        'Une place près du feu pour ta nouvelle année !',
+        'La place près de la cheminée est réservée, le champagne est au frais, et le feu d’artifice est offert par la fenêtre. Il ne manque plus qu’une chose : bonne année !',
+        'De la neige sur les tours, des étincelles dans l’âtre, et derrière la fenêtre la nuit peint son or dans le ciel. Que ta nouvelle année commence aussi chaleureusement que cet instant.',
+      ],
+    },
   },
 } satisfies Texts;

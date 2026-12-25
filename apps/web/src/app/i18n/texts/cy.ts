@@ -362,5 +362,18 @@ export default {
         'Mae seren wib yn disgyn, mae gwreichionen yn codi, ac am eiliad mae’r awyr i gyd yn aur. Boed i’th flwyddyn newydd ddechrau yr un mor ddisglair.',
       ],
     },
+    schlosshotel: {
+      name: 'Gwesty’r Castell',
+      title: 'Anfon gyfarchiad Nos Galan o westy’r castell',
+      description: 'Nos Galan mewn parc dan eira: mae’r camera’n hedfan o gwmpas tŵr gwesty mewn castell, drwy’r porth ac i mewn i ystafell y lle tân. Yno mae dau’n cofleidio ei gilydd o flaen y tân, tra bo’r tân gwyllt yn dechrau y tu allan. Ychwanega dy gyfarchiad Blwyddyn Newydd a rhanna’r cerdyn symudol gyda dolen.',
+      alt: 'Ystafell y lle tân mewn gwesty castell ar Nos Galan: mae cwpl, a welir o’r cefn, yn eistedd ar soffa ledr o flaen y tân, ei fraich ef amdani hi a’i phen hi ar ei ysgwydd. Mae garlant â goleuadau ar y silff ben tân, mae siampên yn barod wrth eu hymyl, a thu ôl i’r ffenestr fwaog uchel mae tân gwyllt yn codi uwchben y parc dan eira.',
+      messages: [
+        'Y tu allan mae’r tân gwyllt yn disgleirio uwchben y parc, y tu mewn mae’r tân yn clecian yn yr aelwyd. Dymunaf droad blwyddyn tawel i ti, iechyd da a llawer o ddyddiau braf yn y flwyddyn newydd.',
+        'Mae troad y flwyddyn ar ei harddaf lle gellir cofleidio ein gilydd. Diolch am bopeth a rannwyd gennym eleni. Dymunaf flwyddyn newydd i ti sy’n llawn cynhesrwydd a phobl annwyl.',
+        'Lle wrth y tân ar gyfer dy flwyddyn newydd!',
+        'Mae’r lle wrth y tân wedi’i gadw, mae’r siampên ar rew, ac mae’r tân gwyllt yn dod am ddim drwy’r ffenestr. Dim ond un peth sydd ar goll: Blwyddyn Newydd Dda!',
+        'Eira ar y tyrau, gwreichion yn yr aelwyd, a thu ôl i’r ffenestr mae’r nos yn paentio ei haur ar yr awyr. Boed i’th flwyddyn newydd ddechrau mor gynnes â’r foment hon.',
+      ],
+    },
   },
 } satisfies Texts;

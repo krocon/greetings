@@ -362,5 +362,18 @@ export default {
         'Padá hvězda, stoupá jiskra a nebe je na okamžik celé zlaté. Ať tvůj nový rok začne stejně jasně.',
       ],
     },
+    schlosshotel: {
+      name: 'Zámecký hotel',
+      title: 'Pošli silvestrovský pozdrav ze zámeckého hotelu',
+      description: 'Silvestrovská noc v zasněženém parku: kamera obletí věž zámeckého hotelu, proletí portálem a vstoupí do krbového salonku. Tam se dva lidé u ohně obejmou, zatímco venku začíná ohňostroj. Připiš své novoroční přání a sdílej pohyblivou pohlednici odkazem.',
+      alt: 'Krbový salonek zámeckého hotelu o silvestrovské noci: na kožené pohovce před hořícím krbem sedí pár viděný zezadu, on ji drží kolem ramen a ona si opírá hlavu o jeho rameno. Na krbové římse leží girlanda se světýlky, vedle čeká sekt a za vysokým obloukovým oknem stoupá nad zasněženým parkem ohňostroj.',
+      messages: [
+        'Venku září ohňostroj nad parkem, uvnitř praská oheň v krbu. Přeji ti klidný přelom roku, zdraví a spoustu dobrých dní v novém roce.',
+        'Nový rok se nejkrásněji vítá tam, kde se lidé mohou obejmout. Děkuji za všechny společné chvíle letošního roku. Přeji ti nový rok plný tepla a milých lidí.',
+        'Místo u krbu pro tvůj nový rok!',
+        'Místo u krbu je zamluvené, sekt se chladí a ohňostroj je oknem zdarma k tomu. Chybí už jen jedno: Šťastný nový rok!',
+        'Sníh na věžích, jiskry v krbu a za oknem noc maluje na nebe své zlato. Ať tvůj nový rok začne stejně hřejivě jako tahle chvíle.',
+      ],
+    },
   },
 } satisfies Texts;

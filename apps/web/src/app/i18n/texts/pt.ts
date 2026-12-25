@@ -362,5 +362,18 @@ export default {
         'Cai uma estrela, sobe uma faísca e por um instante todo o céu é de ouro. Que o teu novo ano comece com a mesma luz.',
       ],
     },
+    schlosshotel: {
+      name: 'Hotel do castelo',
+      title: 'Envia uma saudação de Ano Novo do hotel do castelo',
+      description: 'Noite de passagem de ano num parque coberto de neve: a câmara contorna a torre de um hotel-castelo, atravessa o portal e entra na sala da lareira. Ali, duas pessoas abraçam-se junto ao fogo, enquanto lá fora começa o fogo de artifício. Junta os teus votos de Ano Novo e partilha o cartão animado através de um link.',
+      alt: 'Sala da lareira de um hotel-castelo na noite de passagem de ano: num sofá de couro diante da lareira acesa está sentado um casal, visto de costas, ele com o braço à volta dela, ela com a cabeça pousada no ombro dele. Na prateleira da lareira há uma grinalda com luzes, ao lado espera o espumante, e por trás da alta janela em arco o fogo de artifício sobe sobre o parque coberto de neve.',
+      messages: [
+        'Lá fora o fogo de artifício ilumina o parque, cá dentro a lenha estala na lareira. Desejo-te uma passagem de ano tranquila, saúde e muitos dias bons no novo ano.',
+        'A passagem de ano é mais bonita onde nos podemos abraçar. Agradeço-te tudo o que partilhámos este ano. Desejo-te um novo ano cheio de calor e de pessoas queridas.',
+        'Um lugar junto à lareira para o teu novo ano!',
+        'O lugar junto à lareira está reservado, o espumante está no gelo e o fogo de artifício vem de graça pela janela. Só falta uma coisa: Feliz Ano Novo!',
+        'Neve nas torres, faíscas na lareira, e por trás da janela a noite pinta o seu ouro no céu. Que o teu novo ano comece tão quente como este instante.',
+      ],
+    },
   },
 } satisfies Texts;

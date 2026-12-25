@@ -362,5 +362,18 @@ export default {
         'Cade o stea, urcă o scânteie și pentru o clipă tot cerul e de aur. Fie ca noul tău an să înceapă la fel de luminos.',
       ],
     },
+    schlosshotel: {
+      name: 'Hotelul din castel',
+      title: 'Trimite o urare de Revelion de la hotelul din castel',
+      description: 'Noapte de Revelion într-un parc înzăpezit: camera ocolește turnul unui hotel-castel, trece prin portal și intră în salonul cu șemineu. Acolo doi oameni se îmbrățișează lângă foc, în timp ce afară încep artificiile. Adaugă urarea ta de Anul Nou și distribuie felicitarea animată printr-un link.',
+      alt: 'Salonul cu șemineu al unui hotel-castel în noaptea de Revelion: pe o canapea de piele, în fața șemineului aprins, stă un cuplu văzut din spate, el o cuprinde cu brațul, iar ea își sprijină capul pe umărul lui. Pe polița șemineului se află o ghirlandă cu luminițe, alături așteaptă șampania, iar dincolo de fereastra înaltă în arc artificiile se înalță deasupra parcului înzăpezit.',
+      messages: [
+        'Afară artificiile luminează parcul, înăuntru focul trosnește în șemineu. Îți doresc o trecere liniștită în noul an, sănătate și multe zile bune.',
+        'Cel mai frumos Revelion este acolo unde te poți îmbrățișa cu cineva drag. Îți mulțumesc pentru tot ce am împărtășit anul acesta. Îți doresc un an nou plin de căldură și de oameni dragi.',
+        'Un loc lângă șemineu pentru noul tău an!',
+        'Locul de lângă șemineu e rezervat, șampania e la rece, iar artificiile vin gratis prin fereastră. Mai lipsește un singur lucru: La mulți ani!',
+        'Zăpadă pe turnuri, scântei în șemineu, iar dincolo de fereastră noaptea își pictează aurul pe cer. Fie ca noul tău an să înceapă la fel de cald ca această clipă.',
+      ],
+    },
   },
 } satisfies Texts;

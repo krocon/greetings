@@ -362,5 +362,18 @@ export default {
         'Een ster valt, een vonk stijgt op, en heel even staat de hemel in goud. Moge jouw nieuwe jaar net zo stralend beginnen.',
       ],
     },
+    schlosshotel: {
+      name: 'Kasteelhotel',
+      title: 'Stuur een oudejaarsgroet vanuit het kasteelhotel',
+      description: 'Oudejaarsnacht in een besneeuwd park: de camera vliegt om de toren van een kasteelhotel, door het portaal de haardkamer in. Daar nemen twee mensen elkaar bij het vuur in de armen, terwijl buiten het vuurwerk begint. Schrijf je nieuwjaarswens erbij en deel de bewegende kaart met een link.',
+      alt: 'Haardkamer van een kasteelhotel in de oudejaarsnacht: op een leren bank voor de brandende haard zit een stel, van achteren gezien, hij heeft zijn arm om haar heen geslagen, haar hoofd rust op zijn schouder. Op de schouw ligt een slinger met lichtjes, ernaast staat de champagne klaar, en achter het hoge boograam stijgt boven het besneeuwde park het vuurwerk op.',
+      messages: [
+        'Buiten licht het vuurwerk op boven het park, binnen knettert het vuur in de haard. Ik wens je een rustige jaarwisseling, gezondheid en veel goede dagen in het nieuwe jaar.',
+        'De jaarwisseling is het mooist waar je elkaar in de armen kunt nemen. Dank je voor alles wat we dit jaar hebben gedeeld. Ik wens je een nieuw jaar vol warmte en lieve mensen.',
+        'Een plekje bij de haard voor je nieuwe jaar!',
+        'Het plekje bij de haard is gereserveerd, de champagne staat koud en het vuurwerk krijg je er door het raam gratis bij. Nog één ding ontbreekt: gelukkig nieuwjaar!',
+        'Sneeuw op de torens, vonken in de haard, en achter het raam schildert de nacht haar goud in de lucht. Moge je nieuwe jaar net zo warm beginnen als dit ogenblik.',
+      ],
+    },
   },
 } satisfies Texts;

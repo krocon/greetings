@@ -362,5 +362,18 @@ export default {
         'Cae unha estrela fugaz, sobe unha faísca e por un instante todo o ceo é de ouro. Que o teu ano novo comece igual de luminoso.',
       ],
     },
+    schlosshotel: {
+      name: 'Hotel do castelo',
+      title: 'Envía un saúdo de Fin de Ano desde o hotel do castelo',
+      description: 'Noite de Fin de Ano nun parque nevado: a cámara rodea a torre dun hotel castelo, cruza o portal e entra no salón da lareira. Alí dúas persoas abrázanse xunto ao lume mentres fóra comezan os fogos de artificio. Engade a túa felicitación de Aninovo e comparte a tarxeta animada cunha ligazón.',
+      alt: 'Salón da lareira dun hotel castelo na noite de Fin de Ano: unha parella, vista de costas, senta nun sofá de coiro diante da lareira acesa, el rodéaa co brazo e ela apoia a cabeza no seu ombreiro. Sobre a repisa hai unha grilanda con luces, ao lado agarda o cava, e tras a alta fiestra en arco os fogos de artificio érguense sobre o parque nevado.',
+      messages: [
+        'Fóra brillan os fogos de artificio sobre o parque, dentro crepita o lume na lareira. Deséxoche un cambio de ano tranquilo, saúde e moitos días bos no ano novo.',
+        'O Fin de Ano máis bonito está alí onde un se pode abrazar. Grazas por todo o que compartimos este ano. Deséxoche un ano novo cheo de calor e de persoas queridas.',
+        'Un sitio xunto á lareira para o teu ano novo!',
+        'O sitio xunto á lareira está reservado, o cava está frío e os fogos de artificio entran de balde pola fiestra. Só falta unha cousa: feliz ano novo!',
+        'Neve nas torres, faíscas na lareira, e tras a fiestra a noite pinta o seu ouro no ceo. Que o teu ano novo comece tan cálido coma este instante.',
+      ],
+    },
   },
 } satisfies Texts;

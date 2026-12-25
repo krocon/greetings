@@ -362,5 +362,18 @@ export default {
         'Utrne se zvezda, dvigne se iskra in za trenutek je vse nebo zlato. Naj se tvoje novo leto začne prav tako svetlo.',
       ],
     },
+    schlosshotel: {
+      name: 'Grajski hotel',
+      title: 'Pošlji silvestrski pozdrav iz grajskega hotela',
+      description: 'Silvestrska noč v zasneženem parku: kamera obleti stolp grajskega hotela, vstopi skozi portal in pride v salon s kaminom. Tam se dva objameta ob ognju, medtem ko se zunaj začenja ognjemet. Dodaj svoje novoletno voščilo in deli gibljivo voščilnico s povezavo.',
+      alt: 'Salon s kaminom v grajskem hotelu na silvestrsko noč: na usnjeni zofi pred gorečim kaminom sedi par, viden od zadaj, on jo objema okoli ramen, ona pa naslanja glavo na njegovo ramo. Na polici kamina leži girlanda z lučkami, zraven čaka penina, za visokim obokanim oknom pa se nad zasneženim parkom dviga ognjemet.',
+      messages: [
+        'Zunaj ognjemet sije nad parkom, notri prasketa ogenj v kaminu. Želim ti miren prehod v novo leto, zdravja in veliko lepih dni.',
+        'Novo leto je najlepše pričakati tam, kjer se lahko objameš. Hvala za vse lepe trenutke tega leta. Želim ti novo leto, polno topline in dragih ljudi.',
+        'Prostor ob kaminu za tvoje novo leto!',
+        'Prostor ob kaminu je rezerviran, penina se hladi, ognjemet pa skozi okno pride zastonj zraven. Manjka samo še eno: Srečno novo leto!',
+        'Sneg na stolpih, iskre v kaminu, za oknom pa noč riše svoje zlato po nebu. Naj se tvoje novo leto začne tako toplo kot ta trenutek.',
+      ],
+    },
   },
 } satisfies Texts;

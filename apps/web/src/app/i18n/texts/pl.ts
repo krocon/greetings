@@ -362,5 +362,18 @@ export default {
         'Spada gwiazda, wzlatuje iskra i przez chwilę całe niebo jest złote. Niech twój nowy rok zacznie się równie jasno.',
       ],
     },
+    schlosshotel: {
+      name: 'Hotel w zamku',
+      title: 'Wyślij sylwestrowe pozdrowienia z hotelu w zamku',
+      description: 'Noc sylwestrowa w zaśnieżonym parku: kamera okrąża wieżę zamkowego hotelu, wlatuje przez portal i trafia do sali kominkowej. Tam dwoje ludzi obejmuje się przy ogniu, a na zewnątrz zaczynają się fajerwerki. Dopisz życzenia noworoczne i udostępnij ruchomą kartkę za pomocą linku.',
+      alt: 'Sala kominkowa zamkowego hotelu w noc sylwestrową: na skórzanej sofie przed płonącym kominkiem siedzi para widziana od tyłu, on obejmuje ją ramieniem, a ona opiera głowę na jego barku. Na gzymsie leży girlanda ze światełkami, obok czeka szampan, a za wysokim łukowym oknem nad zaśnieżonym parkiem wznoszą się fajerwerki.',
+      messages: [
+        'Na zewnątrz fajerwerki rozświetlają park, a w środku trzaska ogień w kominku. Życzę ci spokojnego przełomu roku, zdrowia i wielu dobrych dni w nowym roku.',
+        'Nowy Rok najpiękniej wita się tam, gdzie można się do siebie przytulić. Dziękuję za wszystkie wspólne chwile tego roku. Życzę ci nowego roku pełnego ciepła i bliskich ludzi.',
+        'Miejsce przy kominku na twój nowy rok!',
+        'Miejsce przy kominku jest zarezerwowane, szampan się chłodzi, a fajerwerki są przez okno gratis. Brakuje już tylko jednego: Szczęśliwego Nowego Roku!',
+        'Śnieg na wieżach, iskry w kominku, a za oknem noc maluje na niebie swoje złoto. Niech twój nowy rok zacznie się tak ciepło jak ta chwila.',
+      ],
+    },
   },
 } satisfies Texts;

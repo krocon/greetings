@@ -20,6 +20,7 @@ const OVERLAYS: Partial<Record<CardTemplate, CardOverlay>> = {
   funkelstart: 'none',
   kullerei: 'none',
   lichtbluete: 'none',
+  schlosshotel: 'none',
 };
 
 export function cardOverlay(template: CardTemplate): CardOverlay {

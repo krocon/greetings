@@ -362,5 +362,18 @@ export default {
         'Izar iheskor bat erortzen da, txinparta bat igotzen da, eta une batez zeru osoa urrezkoa da. Has dadila zure urte berria ere horrela, argiz beteta.',
       ],
     },
+    schlosshotel: {
+      name: 'Gazteluko hotela',
+      title: 'Bidali Urtezahar gaueko agurra gazteluko hoteletik',
+      description: 'Urtezahar gaua parke elurtuan: kamerak gaztelu-hotel baten dorrea inguratzen du, atari nagusitik sartu eta tximiniako egongelara iristen da. Han bi lagunek elkar besarkatzen dute suaren aurrean, kanpoan su artifizialak hasten diren bitartean. Gehitu zure Urte Berriko zoriona eta partekatu txartel mugikorra esteka batekin.',
+      alt: 'Gaztelu-hotel bateko tximiniako egongela Urtezahar gauean: larruzko sofa batean, piztutako tximiniaren aurrean, bikote bat dago eserita, atzetik ikusita, gizonak besoa emakumearen sorbaldan du eta emakumeak burua haren sorbaldan. Tximiniaren apalean argidun girlanda bat dago, ondoan xanpaina prest, eta arku-leiho altuaren atzean su artifizialak parke elurtuaren gainean igotzen dira.',
+      messages: [
+        'Kanpoan su artifizialek parkea argitzen dute, barruan sua tximinian ari da txinpartaka. Urte aldaketa lasaia, osasuna eta egun on asko opa dizkizut urte berrian.',
+        'Urte aldaketa ederrena elkar besarka daitekeen lekuan da. Eskerrik asko aurten partekatu dugun guztiagatik. Berotasunez eta pertsona maitez betetako urte berria opa dizut.',
+        'Tximinia ondoko leku bat zure urte berrirako!',
+        'Tximinia ondoko lekua erreserbatuta dago, xanpaina hotz, eta su artifizialak leihotik doan datoz. Gauza bakarra falta da: Urte berri on!',
+        'Elurra dorreetan, txinpartak tximinian, eta leihoaren atzean gauak bere urrea margotzen du zeruan. Has dadila zure urte berria une hau bezain bero.',
+      ],
+    },
   },
 } satisfies Texts;

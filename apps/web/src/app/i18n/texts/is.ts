@@ -362,5 +362,18 @@ export default {
         'Stjarna hrapar, neisti stígur upp og eitt andartak er allur himinninn gylltur. Megi nýja árið þitt hefjast jafn bjart.',
       ],
     },
+    schlosshotel: {
+      name: 'Kastalahótelið',
+      title: 'Sendu áramótakveðju frá kastalahótelinu',
+      description: 'Gamlárskvöld í snæviþöktum garði: myndavélin flýgur kringum turn kastalahótels, inn um hliðið og inn í arinstofuna. Þar faðmast tvær manneskjur við eldinn á meðan flugeldarnir byrja úti. Bættu við nýárskveðjunni þinni og deildu hreyfikortinu með hlekk.',
+      alt: 'Arinstofa á kastalahóteli á gamlárskvöld: í leðursófa framan við logandi arin situr par, séð aftan frá, hann heldur utan um hana og hún hallar höfðinu að öxl hans. Á arinhillunni liggur krans með ljósum, við hliðina bíður kampavín og á bak við háan bogaglugga stíga flugeldar upp yfir snæviþakinn garðinn.',
+      messages: [
+        'Úti ljóma flugeldarnir yfir garðinum, inni snarkar eldurinn í arninum. Ég óska þér rólegra áramóta, góðrar heilsu og margra góðra daga á nýju ári.',
+        'Áramótin eru fallegust þar sem hægt er að faðmast. Takk fyrir allt sem við deildum á þessu ári. Ég óska þér nýs árs fulls af hlýju og kæru fólki.',
+        'Sæti við arininn fyrir nýja árið þitt!',
+        'Sætið við arininn er frátekið, kampavínið er komið á ís og flugeldarnir fylgja ókeypis með um gluggann. Nú vantar bara eitt: Gleðilegt nýtt ár!',
+        'Snjór á turnunum, neistar í arninum og handan við gluggann málar nóttin gull sitt á himininn. Megi nýja árið þitt byrja jafn hlýlega og þetta augnablik.',
+      ],
+    },
   },
 } satisfies Texts;

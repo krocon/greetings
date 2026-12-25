@@ -362,5 +362,18 @@ export default {
         'Cade una stella, sale una scintilla e per un istante tutto il cielo è d’oro. Che il tuo nuovo anno cominci con la stessa luce.',
       ],
     },
+    schlosshotel: {
+      name: 'Hotel nel castello',
+      title: 'Manda un augurio di Capodanno dall’hotel nel castello',
+      description: 'Notte di San Silvestro in un parco innevato: la telecamera gira attorno alla torre di un hotel in un castello, attraversa il portale ed entra nella sala del camino. Lì due persone si abbracciano davanti al fuoco, mentre fuori cominciano i fuochi d’artificio. Aggiungi i tuoi auguri di buon anno e condividi la cartolina animata con un link.',
+      alt: 'Sala del camino di un hotel in un castello, la notte di San Silvestro: una coppia, vista di spalle, siede su un divano di pelle davanti al camino acceso, lui le cinge le spalle con il braccio, lei appoggia la testa sulla sua spalla. Sulla mensola c’è una ghirlanda di luci, accanto è pronto lo spumante, e dietro l’alta finestra ad arco i fuochi d’artificio salgono sopra il parco innevato.',
+      messages: [
+        'Fuori i fuochi d’artificio brillano sul parco, dentro il fuoco scoppietta nel camino. Ti auguro un passaggio sereno al nuovo anno, salute e tanti bei giorni.',
+        'Il Capodanno più bello è là dove ci si può stringere in un abbraccio. Grazie per tutto quello che abbiamo condiviso quest’anno. Ti auguro un anno nuovo pieno di calore e di persone care.',
+        'Un posto accanto al camino per il tuo anno nuovo!',
+        'Il posto accanto al camino è prenotato, lo spumante è in fresco e i fuochi d’artificio arrivano gratis dalla finestra. Manca solo una cosa: buon anno!',
+        'Neve sulle torri, scintille nel camino, e oltre la finestra la notte dipinge il suo oro nel cielo. Che il tuo anno nuovo cominci caldo come questo istante.',
+      ],
+    },
   },
 } satisfies Texts;

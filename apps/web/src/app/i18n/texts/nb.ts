@@ -362,5 +362,18 @@ export default {
         'En stjerne faller, en gnist stiger, og et øyeblikk står hele himmelen i gull. Måtte det nye året ditt begynne like lyst.',
       ],
     },
+    schlosshotel: {
+      name: 'Slottshotellet',
+      title: 'Send en nyttårshilsen fra slottshotellet',
+      description: 'Nyttårsnatt i en snødekt park: Kameraet flyr rundt tårnet på et slottshotell, gjennom portalen og inn i peisestuen. Der holder to rundt hverandre foran ilden mens fyrverkeriet begynner utenfor. Skriv nyttårshilsenen din og del det levende kortet med en lenke.',
+      alt: 'Peisestue på et slottshotell nyttårsnatten: I en skinnsofa foran den brennende peisen sitter et par sett bakfra, han har lagt armen rundt henne, og hodet hennes hviler mot skulderen hans. På peishyllen ligger en girlander med lys, ved siden av står champagnen klar, og bak det høye buevinduet stiger fyrverkeriet over den snødekte parken.',
+      messages: [
+        'Ute lyser fyrverkeriet over parken, inne knitrer det i peisen. Jeg ønsker deg et rolig årsskifte, god helse og mange gode dager i det nye året.',
+        'Årsskiftet er finest der man kan holde rundt hverandre. Takk for alt vi har delt i år. Jeg ønsker deg et nytt år fullt av varme og kjære mennesker.',
+        'En plass ved peisen for det nye året ditt!',
+        'Plassen ved peisen er reservert, champagnen står kaldt, og fyrverkeriet får du gratis gjennom vinduet. Nå mangler bare én ting: Godt nytt år!',
+        'Snø på tårnene, gnister i peisen, og bak vinduet maler natten gullet sitt på himmelen. Måtte det nye året ditt begynne like varmt som dette øyeblikket.',
+      ],
+    },
   },
 } satisfies Texts;
