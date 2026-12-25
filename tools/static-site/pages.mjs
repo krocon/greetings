@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Zweiter Schritt von "npm run build:static": schreibt in die gebaute Startseite Titel, Beschreibung und
-// Vorschaubild des Portals und legt sie zusätzlich als 404.html ab, die ein Webspace bei unbekannten
-// Adressen ausliefert. Messenger und Suchmaschinen führen kein JavaScript aus, deshalb müssen diese
+// Vorschaubild des Portals und legt sie zusätzlich als 404.html ab, die manche Webspaces bei unbekannten
+// Adressen ausliefern. Messenger und Suchmaschinen führen kein JavaScript aus, deshalb müssen diese
 // Angaben schon in der Datei stehen. Was hineinkommt, legt apps/web/src/app/static/static-pages.ts fest.
 //
 // Aufruf: node tools/static-site/pages.mjs [ausgabeordner]
-// PUBLIC_BASE_URL=https://karten.example setzt die öffentliche Adresse in die Kopfangaben. WhatsApp und
-// andere Dienste verlangen für das Vorschaubild eine vollständige Adresse.
+// PUBLIC_BASE_URL=https://karten.example/cards/ setzt die öffentliche Adresse samt Ordner in die
+// Kopfangaben. WhatsApp und andere Dienste verlangen für das Vorschaubild eine vollständige Adresse.
+// Zum Laufen braucht die Fassung sie nicht: Der Ordner darf ohne neuen Build überall liegen.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -39,8 +40,10 @@ registerHooks({
 });
 
 const base = process.env.PUBLIC_BASE_URL?.trim() || undefined;
-if (base && !/^https?:\/\/[^/]+\/?$/.test(base)) {
-  console.error(`PUBLIC_BASE_URL muss eine Adresse ohne Pfad sein, zum Beispiel https://karten.example (ist: ${base}).`);
+if (base && !/^https?:\/\/[^/?#\s]+(\/[^?#\s]*)?$/.test(base)) {
+  console.error(
+    `PUBLIC_BASE_URL muss die Adresse des Portals sein, mit Ordner, falls es in einem liegt, zum Beispiel https://karten.example/cards/ (ist: ${base}).`,
+  );
   process.exit(1);
 }
 
@@ -64,5 +67,5 @@ console.log(`${pages.map((page) => page.file).join(' und ')} in ${out} geschrieb
 console.log(
   base
     ? `Öffentliche Adresse in den Kopfangaben: ${base}`
-    : 'Ohne PUBLIC_BASE_URL steht das Vorschaubild des Portals nur mit seinem Pfad in der Startseite. WhatsApp zeigt es erst, wenn die öffentliche Adresse beim Bauen angegeben ist.',
+    : 'Ohne PUBLIC_BASE_URL steht das Vorschaubild des Portals nur mit seinem Dateinamen in der Startseite. WhatsApp zeigt es erst, wenn die öffentliche Adresse beim Bauen angegeben ist.',
 );

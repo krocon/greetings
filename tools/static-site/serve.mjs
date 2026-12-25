@@ -3,8 +3,10 @@
 // jeder Webspace auch tut: Dateien ausliefern, bei Ordnern die index.html, bei unbekannten Adressen 404.html.
 // Zum Veröffentlichen braucht es ihn nicht, dafür genügt es, den Ausgabeordner hochzuladen.
 //
-// Aufruf: node tools/static-site/serve.mjs [ordner] [port]
+// Aufruf: node tools/static-site/serve.mjs [ordner] [port] [pfad]
 // Ohne Angaben: apps/web/dist/static auf http://localhost:4201. HOST=0.0.0.0 macht ihn im eigenen Netz erreichbar.
+// Mit einem Pfad wie /cards/ (oder STATIC_PATH=/cards/) liegt die Fassung wie auf einem Webspace in einem
+// Unterordner: http://localhost:4201/cards/. Außerhalb davon gibt es dann nichts.
 
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -14,6 +16,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), '../../apps/web/dist/static'));
 const port = Number(process.argv[3] ?? process.env.STATIC_PORT ?? 4201);
 const host = process.env.HOST ?? '127.0.0.1';
+/** Ordner der Adresse, unter dem die Dateien liegen: immer mit "/" am Anfang und am Ende. */
+const mount = `/${process.argv[4] ?? process.env.STATIC_PATH ?? ''}/`.replace(/\/{2,}/g, '/');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -45,14 +49,18 @@ createServer((request, response) => {
   } catch {
     path = '\0';
   }
-  let file = resolve(join(root, path));
+  const toFolder = () =>
+    response.writeHead(301, { Location: `${path}/${new URL(request.url, 'http://localhost').search}` }).end();
+  if (`${path}/` === mount) return toFolder();
+  if (!path.startsWith(mount)) {
+    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Nicht gefunden');
+    return;
+  }
+  let file = resolve(join(root, path.slice(mount.length)));
   let status = 200;
   if (path.includes('\0') || (file !== root && !file.startsWith(root + sep))) file = '';
   if (file && stat(file)?.isDirectory()) {
-    if (!path.endsWith('/')) {
-      response.writeHead(301, { Location: `${path}/${new URL(request.url, 'http://localhost').search}` }).end();
-      return;
-    }
+    if (!path.endsWith('/')) return toFolder();
     file = join(file, 'index.html');
   }
   if (!file || !stat(file)?.isFile()) {
@@ -92,5 +100,5 @@ createServer((request, response) => {
   if (request.method === 'HEAD' || !info.size) response.end();
   else createReadStream(file, { start, end }).pipe(response);
 }).listen(port, host, () => {
-  console.log(`Statische Winterpost aus ${root}: http://${host === '0.0.0.0' ? 'localhost' : host}:${port}`);
+  console.log(`Statische Winterpost aus ${root}: http://${host === '0.0.0.0' ? 'localhost' : host}:${port}${mount}`);
 });

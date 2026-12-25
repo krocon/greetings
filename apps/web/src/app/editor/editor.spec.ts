@@ -43,4 +43,22 @@ describe('Editor mit Backend', () => {
     expect(page.querySelector('button[type=submit]')).toBeNull();
     expect(page.querySelector('app-playback a.icon')?.getAttribute('href')).toBe(`/karte/${SLUG}`);
   });
+
+  it('holt Bilder und Filme aus dem Hauptverzeichnis', async () => {
+    const fixture = TestBed.createComponent(Editor);
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    const sources = [...page.querySelectorAll('img[src], source[src], source[srcset]')].map(
+      (element) => element.getAttribute('src') ?? element.getAttribute('srcset')!,
+    );
+    expect(sources.length).toBeGreaterThan(20);
+    expect(sources.filter((source) => !source.startsWith('/'))).toEqual([]);
+    expect(page.querySelector('input[value=mondnacht] + img')?.getAttribute('src')).toBe('/mondnacht/hoch-ende.jpg');
+    expect(page.querySelector('input[value=grandhotel] ~ img.year')?.getAttribute('src')).toMatch(
+      /^\/grandhotel\/jahr\/hoch-0\d\.webp$/,
+    );
+    expect(page.querySelector('app-scene-filter img')?.getAttribute('src')).toMatch(/^\/[a-z]+\/hoch-ende\.jpg$/);
+    expect(page.querySelector('app-card-view picture img')?.getAttribute('src')).toMatch(/^\/winterwald\/hoch-[a-z]+\.jpg$/);
+    expect(page.querySelector('app-card-view video source')?.getAttribute('src')).toMatch(/^\/winterwald\/[a-z]+-[a-z]+\.mp4$/);
+  });
 });

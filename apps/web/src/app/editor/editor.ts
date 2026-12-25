@@ -1,4 +1,5 @@
 import { afterNextRender, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { assetUrl } from '../asset-url';
 import { Card, CARD_LIMITS, CardText } from '../card';
 import { CardApi, SAVES_CARDS, SaveError } from '../card-api';
 import { CardLabel, filterLabels, TEMPLATE_LABELS } from '../card-label';
@@ -34,6 +35,8 @@ export class Editor {
 
   protected readonly limits = CARD_LIMITS;
   protected readonly templates = CARD_TEMPLATES;
+  /** Kleines Bild einer Vorlage in der Auswahl. */
+  protected readonly picture = (template: CardTemplate) => assetUrl(`${template}/hoch-ende.jpg`);
   /** Ziffern der Jahreszahl für das kleine Bild einer Vorlage in der Auswahl. Leer bei Vorlagen ohne Jahreszahl. */
   protected readonly yearDigits = (template: CardTemplate) => yearDigits(template, cardYear(new Date())) ?? [];
   protected readonly yearPicture = yearPicture;

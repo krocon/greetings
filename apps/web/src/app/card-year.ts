@@ -1,3 +1,4 @@
+import { assetUrl } from './asset-url';
 import { CardTemplate } from './card-template';
 
 /**
@@ -28,7 +29,7 @@ export function yearDigits(template: CardTemplate, year: number): string[] | nul
 
 /** Bild der Ziffer digit an der Stelle slot (0 ist ganz links), passend zum Film im Hoch- oder Querformat. */
 export function yearPicture(template: CardTemplate, format: 'hoch' | 'quer', slot: number, digit: string): string {
-  return `/${template}/jahr/${format}-${slot}${digit}.webp`;
+  return assetUrl(`${template}/jahr/${format}-${slot}${digit}.webp`);
 }
 
 /**
@@ -38,7 +39,7 @@ export function yearPicture(template: CardTemplate, format: 'hoch' | 'quer', slo
 export function previewPicture(template: CardTemplate, year?: number): string {
   const [first, last] = YEAR_SIGNS[template]?.previews ?? [1, 0];
   const own = year !== undefined && year >= first && year <= last;
-  return own ? `/vorschau-${template}-${year}.jpg` : `/vorschau-${template}.jpg`;
+  return assetUrl(own ? `vorschau-${template}-${year}.jpg` : `vorschau-${template}.jpg`);
 }
 
 /** Die Stellen zünden kurz nacheinander (Sekunden). */

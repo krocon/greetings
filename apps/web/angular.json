@@ -68,6 +68,7 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.static.ts",
+            "baseHref": "./",
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {

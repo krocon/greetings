@@ -12,6 +12,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { assetUrl } from '../asset-url';
 import { LONG_NAME } from '../card';
 import { cardOverlay } from '../card-overlay';
 import { CardTemplate } from '../card-template';
@@ -87,7 +88,7 @@ export class CardView {
   protected readonly longMessage = computed(() => this.message().length > 220);
 
   protected readonly wideMedia = computed(() => (this.layout() === 'auto' ? WIDE : NEVER));
-  protected readonly folder = computed(() => `/${this.template()}/`);
+  protected readonly folder = computed(() => assetUrl(`${this.template()}/`));
   /** Schnee, Glühwürmchen oder nichts, je nach Vorlage. */
   protected readonly overlay = computed(() => cardOverlay(this.template()));
   /** Tageslichtkarten bekommen einen hellen Schleier und dunkle Schrift (card-tone.ts). */

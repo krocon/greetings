@@ -1,4 +1,5 @@
 import { Component, computed, inject, model } from '@angular/core';
+import { assetUrl } from '../asset-url';
 import { CardLabel, filterLabels, TEMPLATE_LABELS } from '../card-label';
 import { CARD_TEMPLATES, CardTemplate } from '../card-template';
 import { I18n } from '../i18n/i18n';
@@ -123,7 +124,7 @@ export class SceneFilter {
   protected readonly total = CARD_TEMPLATES.length;
   protected readonly current = computed(() => this.choices.find(({ label }) => label === this.filter()));
   protected readonly grid = 'M2 2H9V9H2ZM11 2H18V9H11ZM2 11H9V18H2ZM11 11H18V18H11Z';
-  protected readonly picture = (template: CardTemplate) => `/${template}/hoch-ende.jpg`;
+  protected readonly picture = (template: CardTemplate) => assetUrl(`${template}/hoch-ende.jpg`);
 
   protected choose(event: Event) {
     const { value } = event.target as HTMLSelectElement;

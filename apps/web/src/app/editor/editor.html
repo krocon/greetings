@@ -34,7 +34,7 @@
                 [checked]="text().template === template"
                 (change)="chooseTemplate(template)"
               />
-              <img [src]="'/' + template + '/hoch-ende.jpg'" alt="" />
+              <img [src]="picture(template)" alt="" />
               @for (digit of yearDigits(template); track $index) {
                 <img class="year" [src]="yearPicture(template, 'hoch', $index, digit)" alt="" />
               }

@@ -41,7 +41,7 @@ PostgreSQL ist auf Port **5433** erreichbar, damit es nicht mit einer anderen lo
 | `npm run build` | Beide Anwendungen bauen |
 | `npm start` | Gebaute Anwendungen starten, ebenfalls unter http://localhost:4200 |
 | `npm run build:static` | Fassung ohne Backend bauen: nur Dateien, Karte als Video, siehe unten |
-| `npm run start:static` | Die gebaute statische Fassung unter http://localhost:4201 ausprobieren |
+| `npm run start:static` | Die gebaute statische Fassung unter http://localhost:4201 ausprobieren (`STATIC_PATH=/cards/` davor: in einem Unterordner) |
 | `npm run db:migrate:new -- --name <name>` | Neue Migration nach einer Änderung am Prisma-Schema anlegen |
 
 ## Aufbau
@@ -163,7 +163,7 @@ npm run build:static   # baut nach apps/web/dist/static
 npm run start:static   # zum Ausprobieren: http://localhost:4201
 ```
 
-Zum Veröffentlichen genügt es, den Inhalt von `apps/web/dist/static` in das Wurzelverzeichnis einer Domain oder Subdomain zu laden. In einem Unterordner läuft sie nicht, weil Filme und Bilder mit Pfaden ab der Wurzel eingebunden sind. `npm run dev`, `npm run build` und `npm start` bleiben die Fassung mit Backend.
+Zum Veröffentlichen genügt es, den Inhalt von `apps/web/dist/static` auf einen Webspace zu laden: ins Hauptverzeichnis einer Domain oder in einen beliebigen Unterordner, zum Beispiel `https://karten.example/cards/`. Der Ordner muss beim Bauen nicht feststehen. Die Startseite sucht alles neben sich (`<base href="./">`), derselbe Build läuft deshalb an jedem Ort und lässt sich später verschieben. `STATIC_PATH=/cards/ npm run start:static` zeigt die Fassung zum Ausprobieren wie auf dem Webspace unter http://localhost:4201/cards/. `npm run dev`, `npm run build` und `npm start` bleiben die Fassung mit Backend.
 
 **Was sie kann.** Sie besteht aus dem Editor mit Live-Vorschau. Die Karte gibt es dort als Video: „Karte als Video“ steht von Anfang an unter den Eingaben, „Als MP4 herunterladen“ und „Teilen …“ erstellen das Video aus dem Text, der gerade in der Vorschau steht. Wer danach weiterschreibt, bekommt beim nächsten Klick ein neues Video.
 
@@ -172,11 +172,11 @@ Zum Veröffentlichen genügt es, den Inhalt von `apps/web/dist/static` in das Wu
 - Es gibt keinen Link zur Karte: kein „Karte speichern“, kein „Link kopieren“, kein „Mit WhatsApp teilen“ und keine Kartenseite. Verschickt wird das Video.
 - Es gibt keinen Admin-Bereich. Gespeichert wird nichts, die Texte verlassen den Browser nicht. Der Editor merkt sich den Stand wie bisher im Browser.
 - Die Sprache wählt der Browser statt des Servers: eigene Auswahl, dann Browsersprache.
-- Jede andere Adresse als die Startseite führt zum Editor. Dafür muss der Webspace bei unbekannten Adressen `404.html` ausliefern (die meisten tun das), sonst erscheint dessen eigene Fehlerseite.
+- Es gibt nur die Startseite. Manche Webspaces liefern bei unbekannten Adressen `404.html` aus, dann führt auch jede andere Adresse zum Editor, sonst erscheint die Fehlerseite des Webspace. `404.html` erscheint unter fremden Adressen und muss den Ordner des Portals deshalb kennen: Er kommt aus `PUBLIC_BASE_URL`, ohne Angabe gilt das Hauptverzeichnis.
 - Das Video entsteht im Browser und braucht WebCodecs, also HTTPS oder `localhost` (siehe „Karte als MP4“).
-- Titel, Beschreibung und Vorschaubild des Portals stehen fest in der Startseite. Für das Vorschaubild verlangen WhatsApp und andere eine vollständige Adresse, sie kommt beim Bauen aus `PUBLIC_BASE_URL` (`.env` oder `PUBLIC_BASE_URL=https://karten.example npm run build:static`).
+- Titel, Beschreibung und Vorschaubild des Portals stehen fest in der Startseite. Für das Vorschaubild verlangen WhatsApp und andere eine vollständige Adresse, sie kommt beim Bauen aus `PUBLIC_BASE_URL`, samt Ordner: `PUBLIC_BASE_URL=https://karten.example/cards/ npm run build:static`. Ein Eintrag in `.env` gälte auch für die Fassung mit Backend. Zum Laufen braucht die Fassung die Adresse nicht.
 
-Der Code liegt in `apps/web/src/app/static` (Einstieg `src/main.static.ts`, Build-Ziel `build-static` in `angular.json`). Der Editor ist derselbe wie mit Backend, `SAVES_CARDS` in `card-api.ts` schaltet dort Speichern und Link ab. `tools/static-site/pages.mjs` schreibt nach dem Angular-Build die Kopfangaben in die Startseite und legt `404.html` an, `serve.mjs` ist der kleine Dateiserver zum Ausprobieren. Während `npm run dev` läuft, keinen zweiten `ng serve` im selben Ordner starten: Beide teilen sich einen Zwischenspeicher.
+Der Code liegt in `apps/web/src/app/static` (Einstieg `src/main.static.ts`, Build-Ziel `build-static` in `angular.json`). Der Editor ist derselbe wie mit Backend, `SAVES_CARDS` in `card-api.ts` schaltet dort Speichern und Link ab. Die Adressen von Filmen, Bildern und Musik baut `asset-url.ts`: mit Backend ab `/`, in der statischen Fassung ab dem eigenen Ordner. `tools/static-site/pages.mjs` schreibt nach dem Angular-Build die Kopfangaben in die Startseite und legt `404.html` an, `serve.mjs` ist der kleine Dateiserver zum Ausprobieren. Während `npm run dev` läuft, keinen zweiten `ng serve` im selben Ordner starten: Beide teilen sich einen Zwischenspeicher.
 
 ## Gut zu wissen
 

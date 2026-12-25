@@ -8,6 +8,7 @@ import {
   Output,
   VideoSampleSink,
 } from 'mediabunny';
+import { assetUrl } from '../asset-url';
 import { CardText, LONG_NAME } from '../card';
 import { cardOverlay } from '../card-overlay';
 import { cardTone, TONE_COLORS } from '../card-tone';
@@ -37,7 +38,7 @@ export async function renderCard(card: CardText, format: VideoFormat, options: O
   const { signal, onProgress } = options;
   const { width, height } = SIZE[format];
   // Jede Vorlage hat ihren Ordner in public/. Alle Filme sind gleich groß und gleich getaktet.
-  const folder = `/${card.template}`;
+  const folder = assetUrl(card.template);
   const [film, loop, year] = await Promise.all([
     openClip(`${folder}/${format}-film.mp4`, signal),
     openClip(`${folder}/${format}-schleife.mp4`, signal),

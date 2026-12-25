@@ -1,3 +1,4 @@
+import { assetUrl } from '../asset-url';
 import { CardTemplate } from '../card-template';
 
 export type VideoFormat = 'hoch' | 'quer';
@@ -39,7 +40,7 @@ export async function canExportVideo(): Promise<boolean> {
 export const SOUND = { codec: 'mp4a.40.2', sampleRate: 48_000, numberOfChannels: 2, bitrate: 128_000 } as const;
 
 /** Die Musik liegt neben den Filmen im Ordner der Vorlage und entsteht mit tools/card-music. */
-export const musicUrl = (template: CardTemplate) => `/${template}/musik.m4a`;
+export const musicUrl = (template: CardTemplate) => assetUrl(`${template}/musik.m4a`);
 
 /** Prüft, ob die Vorlage Musik hat und der Browser sie ins Video schreiben kann. */
 export async function canExportSound(template: CardTemplate): Promise<boolean> {

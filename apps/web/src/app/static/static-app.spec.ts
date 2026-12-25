@@ -2,7 +2,9 @@ import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { setAssetRoot } from '../asset-url';
 import { I18n } from '../i18n/i18n';
+import { musicUrl } from '../video-export/formats';
 import { VideoExport } from '../video-export/video-export';
 import { staticConfig } from './app.config.static';
 
@@ -38,6 +40,7 @@ describe('Statische Fassung', () => {
     vi.restoreAllMocks();
     localStorage.clear();
     history.replaceState(null, '', '/');
+    setAssetRoot('/');
   });
 
   it('bietet die Karte als Video an, ohne Speichern und ohne Link zur Karte', async () => {
@@ -49,6 +52,19 @@ describe('Statische Fassung', () => {
     expect(page.querySelector('.saved')).toBeNull();
     expect(page.textContent).not.toContain('Link zur Karte');
     expect(page.textContent).not.toContain('WhatsApp');
+  });
+
+  it('holt Bilder, Filme und Musik aus dem eigenen Ordner, wo auch immer der liegt', async () => {
+    const page = (await open('/')).routeNativeElement!;
+    const sources = [...page.querySelectorAll('img[src], source[src], source[srcset]')].map(
+      (element) => element.getAttribute('src') ?? element.getAttribute('srcset')!,
+    );
+    expect(sources.length).toBeGreaterThan(20);
+    // Mit "/" am Anfang zeigte eine Adresse ins Hauptverzeichnis des Webspace statt in den Ordner der Fassung.
+    expect(sources.filter((source) => /^(\/|[a-z]+:)/.test(source))).toEqual([]);
+    expect(page.querySelector('input[value=mondnacht] + img')?.getAttribute('src')).toBe('mondnacht/hoch-ende.jpg');
+    expect(page.querySelector('app-card-view video source')?.getAttribute('src')).toBe('winterwald/quer-schleife.mp4');
+    expect(musicUrl('mondnacht')).toBe('mondnacht/musik.m4a');
   });
 
   it('gibt dem Video immer den Text, der gerade auf der Karte steht', async () => {
