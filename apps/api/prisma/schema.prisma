@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Card {
+  id        Int      @id @default(autoincrement())
+  /// Zufällige öffentliche Kennung, siehe createSlug()
+  slug      String   @unique @db.VarChar(22)
+  recipient String   @db.VarChar(80)
+  message   String   @db.VarChar(400)
+  sender    String   @db.VarChar(80)
+  /// Kartenvorlage, erlaubte Werte siehe CARD_TEMPLATES in src/cards/card-input.ts
+  template  String   @default("winterwald") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("cards")
+}

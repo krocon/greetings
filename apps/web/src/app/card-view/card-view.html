@@ -1,0 +1,114 @@
+<div
+  class="card"
+  [class.film]="phase() === 'film'"
+  [class.revealed]="revealed()"
+  [class.year-lit]="yearLit()"
+  [class.blank]="blank()"
+  [class.day]="day()"
+  [class.closed]="closed() && canOpen()"
+>
+  <div class="scene">
+    <picture>
+      <source
+        [attr.media]="'(prefers-reduced-motion: reduce) and ' + wideMedia()"
+        [attr.srcset]="folder() + 'quer-ende.jpg'"
+      />
+      <source media="(prefers-reduced-motion: reduce)" [attr.srcset]="folder() + 'hoch-ende.jpg'" />
+      <source [attr.media]="wideMedia()" [attr.srcset]="folder() + 'quer-' + still() + '.jpg'" />
+      <img
+        [attr.src]="folder() + 'hoch-' + still() + '.jpg'"
+        [attr.alt]="alt()"
+      />
+    </picture>
+
+    <video
+      #loopVideo
+      class="loop"
+      [class.visible]="loopVisible()"
+      muted
+      [muted]="true"
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+      tabindex="-1"
+      (playing)="loopVisible.set(true)"
+    >
+      <source
+        [attr.media]="'(prefers-reduced-motion: no-preference) and ' + wideMedia()"
+        [attr.src]="folder() + 'quer-schleife.mp4'"
+        type="video/mp4"
+      />
+      <source
+        media="(prefers-reduced-motion: no-preference)"
+        [attr.src]="folder() + 'hoch-schleife.mp4'"
+        type="video/mp4"
+      />
+    </video>
+
+    <video
+      #filmVideo
+      class="flight"
+      [class.visible]="phase() === 'film' || !loopVisible()"
+      muted
+      [muted]="true"
+      [attr.preload]="autoplay() ? 'auto' : 'none'"
+      playsinline
+      aria-hidden="true"
+      tabindex="-1"
+      (timeupdate)="onFilmTime()"
+      (ended)="phase.set('rest')"
+    >
+      <source
+        [attr.media]="'(prefers-reduced-motion: no-preference) and ' + wideMedia()"
+        [attr.src]="folder() + 'quer-film.mp4'"
+        type="video/mp4"
+      />
+      <source
+        media="(prefers-reduced-motion: no-preference)"
+        [attr.src]="folder() + 'hoch-film.mp4'"
+        type="video/mp4"
+        (error)="phase.set('rest')"
+      />
+    </video>
+
+    @if (yearDigits(); as digits) {
+      @for (digit of digits; track $index) {
+        <picture class="year" [style.--slot]="$index">
+          <source [attr.media]="wideMedia()" [attr.srcset]="yearPicture(template(), 'quer', $index, digit)" />
+          <img [attr.src]="yearPicture(template(), 'hoch', $index, digit)" alt="" />
+        </picture>
+      }
+    }
+  </div>
+
+  @switch (overlay()) {
+    @case ('snow') {
+      <div class="snow far" aria-hidden="true"></div>
+      <div class="snow near" aria-hidden="true"></div>
+    }
+    @case ('fireflies') {
+      <div class="fireflies far" aria-hidden="true"></div>
+      <div class="fireflies near" aria-hidden="true"></div>
+    }
+  }
+
+  <div class="greeting" [class.long]="longMessage()">
+    @if (recipient().trim()) {
+      <p class="recipient" [class.long-name]="longName()">{{ recipient().trim() }}</p>
+    }
+    @if (message().trim()) {
+      <p class="message">{{ message() }}</p>
+    }
+    @if (sender().trim()) {
+      <p class="sender">{{ sender().trim() }}</p>
+    }
+  </div>
+
+  @if (closed() && canOpen()) {
+    <button type="button" class="open" (click)="open()">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 17 10 6 17Z" /></svg>
+      <span>{{ texts().open }}</span>
+    </button>
+  }
+</div>

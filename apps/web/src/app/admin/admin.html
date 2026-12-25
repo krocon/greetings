@@ -1,0 +1,152 @@
+<header>
+  <a class="brand" routerLink="/">Winterpost</a>
+  @if (view() === 'cards') {
+    <button type="button" class="button" (click)="signOut()">Abmelden</button>
+  }
+</header>
+
+@switch (view()) {
+  @case ('signIn') {
+    <main class="door">
+      <h1>Kartenverwaltung</h1>
+      <p>Hier liegen alle gespeicherten Karten. Du kannst sie ansehen und löschen.</p>
+      <form novalidate (submit)="signIn($event, password)">
+        <label for="admin-password">Passwort</label>
+        <input
+          #password
+          id="admin-password"
+          type="password"
+          autocomplete="current-password"
+          aria-describedby="admin-password-hint admin-password-note"
+        />
+        <p id="admin-password-note" class="alert" role="alert">{{ signInNote() }}</p>
+        <p id="admin-password-hint" class="hint">
+          Es steht in der Datei <code>.env</code> unter <code>ADMIN_PASSWORD</code>.
+        </p>
+        <button type="submit" class="button primary" [disabled]="signingIn()">
+          {{ signingIn() ? 'Anmeldung läuft' : 'Anmelden' }}
+        </button>
+      </form>
+    </main>
+  }
+
+  @case ('cards') {
+    <main [attr.aria-busy]="loading()">
+      <div class="top">
+        <div>
+          <h1 #heading tabindex="-1">Gespeicherte Karten</h1>
+          <p class="summary">{{ summary() }}</p>
+        </div>
+        <form role="search" (submit)="find($event, query)">
+          <label for="admin-search">In Namen und Grüßen suchen</label>
+          <div class="search">
+            <input
+              #query
+              id="admin-search"
+              type="search"
+              maxlength="100"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              (input)="edited(query)"
+            />
+            <button type="submit" class="button">Suchen</button>
+          </div>
+        </form>
+      </div>
+
+      <p class="note" role="status">{{ note() }}</p>
+
+      @if (cards().length) {
+        <ul>
+          @for (card of cards(); track card.id) {
+            <li class="card">
+              <img
+                #image
+                [src]="picture(card)"
+                alt=""
+                width="96"
+                height="128"
+                loading="lazy"
+                (error)="image.hidden = true"
+              />
+              <p class="when">
+                <time [attr.datetime]="card.createdAt">{{ day(card) }}, {{ time(card) }}</time>
+                <span>{{ templateName(card) }}</span>
+              </p>
+              <div class="letter">
+                @if (card.recipient) {
+                  <p class="recipient">{{ card.recipient }}</p>
+                }
+                @if (card.message) {
+                  <p class="message">{{ card.message }}</p>
+                }
+                @if (card.sender) {
+                  <p class="sender">{{ card.sender }}</p>
+                }
+                @if (!card.recipient && !card.message && !card.sender) {
+                  <p class="blank">Karte ohne Text</p>
+                }
+              </div>
+              <div class="actions">
+                <a [href]="'/karte/' + card.slug" target="_blank" rel="noopener">Öffnen</a>
+                <button type="button" (click)="copyLink(card)">
+                  {{ copied() === card.id ? 'Link kopiert' : 'Link kopieren' }}
+                </button>
+                <button
+                  type="button"
+                  class="danger"
+                  [attr.aria-expanded]="asking() === card.id"
+                  (click)="ask(card)"
+                >
+                  Löschen
+                </button>
+              </div>
+              @if (asking() === card.id) {
+                <div class="confirm">
+                  <p>Diese Karte endgültig löschen? Ihr Link zeigt danach keine Karte mehr.</p>
+                  <button type="button" class="button danger" [disabled]="removing()" (click)="remove(card)">
+                    Endgültig löschen
+                  </button>
+                  <button type="button" class="button" (click)="ask(card)">Abbrechen</button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+        @if (next() !== null) {
+          <button type="button" class="button more" [disabled]="loading()" (click)="more()">
+            Weitere Karten laden
+          </button>
+        }
+      } @else if (search()) {
+        <p class="empty">Keine Karte passt zu „{{ search() }}“.</p>
+      } @else {
+        <div class="empty">
+          <p>Noch ist keine Karte gespeichert.</p>
+          <a class="button primary" routerLink="/">Karte gestalten</a>
+        </div>
+      }
+    </main>
+  }
+
+  @case ('unconfigured') {
+    <main class="door">
+      <h1>Die Kartenverwaltung ist noch abgeschlossen</h1>
+      <p>
+        Sie öffnet sich erst mit einem Passwort. Trage in die Datei <code>.env</code> diese Zeile mit einem
+        eigenen Passwort aus mindestens 12 Zeichen ein und starte die API neu.
+      </p>
+      <pre><code>ADMIN_PASSWORD=dein-eigenes-langes-passwort</code></pre>
+      <button type="button" class="button primary" (click)="retry()">Erneut prüfen</button>
+    </main>
+  }
+
+  @case ('unreachable') {
+    <main class="door">
+      <h1>Die Kartenverwaltung antwortet nicht</h1>
+      <p>Prüfe, ob die API und die Datenbank laufen, und lade die Karten dann neu.</p>
+      <button type="button" class="button primary" (click)="retry()">Neu laden</button>
+    </main>
+  }
+}

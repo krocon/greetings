@@ -1,0 +1,27 @@
+{
+  "name": "greetings",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate -w api",
+    "db:migrate:new": "npm run db:migrate:new -w api --",
+    "dev": "concurrently --kill-others -n api,web -c yellow,cyan \"npm run dev -w api\" \"npm run dev -w web\"",
+    "build": "concurrently -n api,web \"npm run build -w api\" \"npm run build -w web\"",
+    "start": "concurrently --kill-others -n api,web -c yellow,cyan \"npm run start -w api\" \"npm run start -w web\"",
+    "test": "concurrently -n api,web \"npm run test -w api\" \"npm run test -w web\"",
+    "build:static": "npm run build:static -w web",
+    "start:static": "npm run start:static -w web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

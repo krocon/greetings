@@ -1,0 +1,131 @@
+<main>
+  <div class="stage">
+    <app-card-view
+      #card
+      layout="tall"
+      [template]="text().template"
+      [recipient]="onCard().recipient"
+      [message]="onCard().message"
+      [sender]="onCard().sender"
+      [year]="saved()?.year"
+    />
+    <app-playback [card]="card" [slug]="saved()?.slug" />
+  </div>
+
+  <form (submit)="save($event)">
+    <div class="picker">
+      <header>
+        <p class="brand">Winterpost</p>
+        <app-language-picker />
+      </header>
+
+      @if (templates.length > 1) {
+        <fieldset class="scenes">
+          <legend>{{ texts().sceneLabel }}</legend>
+          @if (filters.length) {
+            <app-scene-filter [(filter)]="filter" />
+          }
+          @for (template of matching(); track template) {
+            <label>
+              <input
+                type="radio"
+                name="template"
+                [value]="template"
+                [checked]="text().template === template"
+                (change)="chooseTemplate(template)"
+              />
+              <img [src]="'/' + template + '/hoch-ende.jpg'" alt="" />
+              @for (digit of yearDigits(template); track $index) {
+                <img class="year" [src]="yearPicture(template, 'hoch', $index, digit)" alt="" />
+              }
+              <span>{{ texts().templates[template].name }}</span>
+            </label>
+          }
+        </fieldset>
+      }
+    </div>
+
+    <div class="details">
+      <h1>{{ scene().title }}</h1>
+
+      <div class="field">
+        <label for="recipient">{{ texts().recipientLabel }}</label>
+        <input
+          id="recipient"
+          type="text"
+          autocomplete="off"
+          [maxLength]="limits.recipient"
+          [value]="text().recipient"
+          (focus)="placeCaret($event, texts().to)"
+          (click)="placeCaret($event, texts().to)"
+          (input)="update('recipient', $event)"
+        />
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="message">{{ texts().messageLabel }}</label>
+          <span id="message-count" class="count">{{ text().message.length }} / {{ limits.message }}</span>
+        </div>
+        <div class="chips" role="group" [attr.aria-label]="texts().suggestions">
+          @for (message of scene().messages; track $index) {
+            <button
+              type="button"
+              [attr.aria-pressed]="text().message === message"
+              (click)="change({ message })"
+            >
+              {{ texts().tones[$index] }}
+            </button>
+          }
+          @if (ownMessage().trim()) {
+            <button
+              type="button"
+              [attr.aria-pressed]="text().message === ownMessage()"
+              (click)="change({ message: ownMessage() })"
+            >
+              {{ texts().ownText }}
+            </button>
+          }
+        </div>
+        <textarea
+          id="message"
+          rows="5"
+          [maxLength]="limits.message"
+          [value]="text().message"
+          aria-describedby="message-count"
+          (input)="update('message', $event)"
+        ></textarea>
+      </div>
+
+      <div class="field">
+        <label for="sender">{{ texts().senderLabel }}</label>
+        <input
+          id="sender"
+          type="text"
+          autocomplete="off"
+          [maxLength]="limits.sender"
+          [value]="text().sender"
+          (focus)="placeCaret($event, texts().from)"
+          (click)="placeCaret($event, texts().from)"
+          (input)="update('sender', $event)"
+        />
+      </div>
+
+      @if (savesCards) {
+        <p class="saved" role="status">{{ saved() ? texts().saved : '' }}</p>
+        <p class="error" role="alert">{{ saveFailed() ? texts().saveFailed : '' }}</p>
+
+        @if (saved(); as card) {
+          <app-share [slug]="card.slug" />
+          <app-video-export [card]="card" />
+        } @else {
+          <button type="submit" class="button primary" [disabled]="saving()">
+            {{ saving() ? texts().saving : texts().save }}
+          </button>
+        }
+      } @else {
+        <app-video-export [card]="onCard()" />
+      }
+    </div>
+  </form>
+</main>

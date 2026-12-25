@@ -1,0 +1,329 @@
+:host {
+  position: relative;
+  display: grid;
+  background: var(--card-back, var(--deep));
+  /* Die Schrift richtet sich nach der Breite der Karte, nicht nach der des Fensters. */
+  container-type: inline-size;
+}
+
+:host(.full) {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Hochformat: Der Gruß steht über dem Baum. Der Stern sitzt bei gut 40 % der Bildhöhe,
+   die Zeilen wachsen im selben Verhältnis mit, wenn der Text länger wird. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(min-content, 43fr) 57fr;
+  overflow: hidden;
+}
+
+.scene,
+.scene img,
+.scene video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene img,
+.scene video {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.scene video {
+  visibility: hidden;
+}
+
+.scene video.visible {
+  visibility: visible;
+}
+
+/* Jahreszahl im Bild: je Stelle ein durchsichtiges Bild, das genau über dem Film liegt (card-year.ts). */
+.year img {
+  opacity: 0;
+}
+
+.year-lit .year img {
+  opacity: 1;
+}
+
+/* Wo die Karte in eine Seite übergeht, blendet der Rahmen das Bild weich aus, nie den Text. */
+.scene {
+  mask-image: var(--scene-mask, none);
+}
+
+/* Abdunklung hinter dem Gruß */
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#10182fe0, #10182fb8 27%, #10182f59 38%, transparent 47%);
+  transition: opacity 1.8s;
+}
+
+.film:not(.revealed) .scene::after {
+  opacity: 0;
+}
+
+/* Karte ganz ohne Text. Der Selektor gilt auch bei reduzierter Bewegung. */
+.card.blank.blank.blank .scene::after {
+  opacity: 0;
+}
+
+/* Text */
+.greeting {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: var(--greeting-top, 2rem) 1.5rem 1rem;
+  color: #fff4dc;
+  font-family: var(--font-story);
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 5px #10182f, 0 1px 16px #10182f;
+}
+
+.greeting > * {
+  max-width: 30em;
+}
+
+.recipient {
+  font-size: clamp(1.75rem, 7.6cqi, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.recipient.long-name {
+  font-size: clamp(1.4rem, 5.6cqi, 3rem);
+  text-wrap: balance;
+}
+
+.message {
+  font-size: clamp(1.125rem, 4cqi, 2.1rem);
+  line-height: 1.42;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.long .message {
+  font-size: clamp(1.0625rem, 3.3cqi, 1.75rem);
+}
+
+.sender {
+  font-size: clamp(1.25rem, 4.5cqi, 2.4rem);
+  font-weight: 600;
+  color: var(--lantern);
+}
+
+/* Karten bei Tageslicht (card-tone.ts): heller Schleier und dunkle Schrift, damit der Morgen ein Morgen bleibt.
+   Dieselben Farben hat TONE_COLORS für das MP4. */
+.day .scene::after {
+  background: linear-gradient(#fff7e6e6, #fff7e6c7 27%, #fff7e666 38%, transparent 47%);
+}
+
+.day .greeting {
+  color: #2f2416;
+  text-shadow: 0 0 6px #fff7e6, 0 1px 16px #fff7e6;
+}
+
+.day .sender {
+  color: #a3360f;
+}
+
+/* Querformat: Der Baum steht links, der Gruß rechts daneben. */
+@media (min-aspect-ratio: 1/1) {
+  :host(.auto) .card {
+    grid-template: 1fr / 50fr 50fr;
+  }
+
+  :host(.auto) .scene img,
+  :host(.auto) .scene video {
+    object-position: 36% 100%;
+  }
+
+  :host(.auto) .scene::after {
+    background: linear-gradient(to right, transparent 34%, #10182f73 52%, #10182fbf 66%, #10182fb3);
+  }
+
+  :host(.auto) .day .scene::after {
+    background: linear-gradient(to right, transparent 34%, #fff7e680 52%, #fff7e6cc 66%, #fff7e6c2);
+  }
+
+  :host(.auto) .greeting {
+    grid-column: 2;
+    padding: 2rem 2.5rem 4.5rem 1.5rem;
+  }
+
+  /* Hier steht nur die halbe Breite zur Verfügung, auf quer gehaltenen Handys auch wenig Höhe. */
+  :host(.auto) .recipient { font-size: clamp(1.5rem, min(3.9cqi, 9svh), 4.5rem); }
+  :host(.auto) .long-name { font-size: clamp(1.25rem, min(2.9cqi, 7svh), 3.3rem); }
+  :host(.auto) .message { font-size: clamp(1rem, min(1.95cqi, 5svh), 2.2rem); }
+  :host(.auto) .long .message { font-size: clamp(0.95rem, min(1.6cqi, 4.2svh), 1.8rem); }
+  :host(.auto) .sender { font-size: clamp(1.1rem, min(2.2cqi, 5.6svh), 2.6rem); }
+}
+
+/* Schnee: gekachelte Flocken, die genau eine Kachel weit fallen und nahtlos neu beginnen. */
+.snow {
+  position: absolute;
+  inset: -560px -40px 0;
+  pointer-events: none;
+  transition: opacity 2s;
+}
+
+.film:not(.revealed) .snow,
+.film:not(.revealed) .fireflies {
+  opacity: 0;
+}
+
+.snow.far {
+  background-image:
+    radial-gradient(circle at 36% 81%, #fff9 1.8px, transparent 3.0px),
+    radial-gradient(circle at 75% 22%, #ffff 1.0px, transparent 1.8px),
+    radial-gradient(circle at 53% 83%, #ffff 1.2px, transparent 2.1px),
+    radial-gradient(circle at 66% 86%, #fffd 1.7px, transparent 2.8px),
+    radial-gradient(circle at 83% 7%, #ffff 1.4px, transparent 2.4px),
+    radial-gradient(circle at 66% 39%, #ffff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 30% 66%, #fffd 1.5px, transparent 2.5px),
+    radial-gradient(circle at 75% 76%, #fff9 1.6px, transparent 2.7px),
+    radial-gradient(circle at 66% 56%, #fffb 1.8px, transparent 3.0px),
+    radial-gradient(circle at 87% 25%, #fffd 1.6px, transparent 2.7px),
+    radial-gradient(circle at 55% 7%, #fff9 1.9px, transparent 3.1px),
+    radial-gradient(circle at 11% 44%, #fffb 1.6px, transparent 2.7px),
+    radial-gradient(circle at 55% 60%, #fffd 1.6px, transparent 2.7px),
+    radial-gradient(circle at 62% 23%, #fff9 1.3px, transparent 2.2px);
+  background-size: 440px 440px;
+}
+
+.snow.near {
+  background-image:
+    radial-gradient(circle at 35% 53%, #ffff 2.6px, transparent 4.2px),
+    radial-gradient(circle at 54% 22%, #ffff 2.8px, transparent 4.5px),
+    radial-gradient(circle at 30% 11%, #fffb 2.1px, transparent 3.5px),
+    radial-gradient(circle at 16% 23%, #fffd 3.1px, transparent 5.0px),
+    radial-gradient(circle at 37% 70%, #ffff 2.7px, transparent 4.4px),
+    radial-gradient(circle at 88% 9%, #ffff 3.3px, transparent 5.2px),
+    radial-gradient(circle at 64% 68%, #fffd 3.0px, transparent 4.8px);
+  background-size: 560px 560px;
+  opacity: 0.75;
+}
+
+/* Glühwürmchen: gekachelte Lichtpunkte, die langsam aufsteigen und dabei glimmen.
+   Welche Vorlage Schnee, Glühwürmchen oder nichts bekommt, steht in card-overlay.ts. */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 2s;
+}
+
+.fireflies::before {
+  content: '';
+  position: absolute;
+  inset: 0 -40px -760px;
+}
+
+.fireflies.far::before {
+  background-image:
+    radial-gradient(circle at 12% 18%, #f6ffc4 1.3px, #d9ff6a66 3px, transparent 7px),
+    radial-gradient(circle at 71% 9%, #f6ffc4 1.1px, #d9ff6a59 2.6px, transparent 6px),
+    radial-gradient(circle at 43% 41%, #f6ffc4 1.4px, #d9ff6a66 3.2px, transparent 7.5px),
+    radial-gradient(circle at 88% 58%, #f6ffc4 1.2px, #d9ff6a59 2.8px, transparent 6.5px),
+    radial-gradient(circle at 24% 72%, #f6ffc4 1.5px, #d9ff6a66 3.4px, transparent 8px),
+    radial-gradient(circle at 60% 90%, #f6ffc4 1.2px, #d9ff6a59 2.8px, transparent 6.5px);
+  background-size: 560px 560px;
+}
+
+.fireflies.near::before {
+  background-image:
+    radial-gradient(circle at 28% 14%, #f6ffc4 2.2px, #d9ff6a73 4.8px, transparent 11px),
+    radial-gradient(circle at 79% 47%, #f6ffc4 1.9px, #d9ff6a66 4.2px, transparent 10px),
+    radial-gradient(circle at 41% 81%, #f6ffc4 2.4px, #d9ff6a73 5.2px, transparent 12px);
+  background-size: 760px 760px;
+}
+
+/* Vor dem Öffnen: nur das Startbild und der Knopf. Der Gruß kommt erst mit dem Film. */
+.closed .greeting {
+  visibility: hidden;
+  animation: none !important;
+}
+
+.open {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.5rem;
+  padding: 0.7rem 1.7rem 0.7rem 1.3rem;
+  border: 1px solid var(--lantern);
+  border-radius: 2rem;
+  background: #10182fd9;
+  box-shadow: 0 0 2.5rem #ffc76659;
+  color: #fff4dc;
+  font: 700 1.25rem/1.2 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.open:focus-visible {
+  outline-color: #fff;
+}
+
+.open:hover {
+  background: var(--deep);
+  box-shadow: 0 0 3rem #ffc76699;
+}
+
+.open svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: var(--lantern);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film:not(.revealed) .scene::after,
+  .film:not(.revealed) .snow,
+  .film:not(.revealed) .fireflies {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snow.far { animation: fall-far 30s linear infinite, sway 9s ease-in-out infinite alternate; }
+  .snow.near { animation: fall-near 17s linear infinite, sway 6s ease-in-out infinite alternate; }
+  .fireflies.far::before { animation: rise-far 64s linear infinite, sway 11s ease-in-out infinite alternate, glimmer 3.7s ease-in-out infinite alternate; }
+  .fireflies.near::before { animation: rise-near 46s linear infinite, sway 7s ease-in-out infinite alternate, glimmer 2.9s ease-in-out infinite alternate; }
+
+  /* Rückfall ohne JavaScript oder bei hängendem Video: Nach 14 Sekunden erscheint der Gruß trotzdem. */
+  .film:not(.revealed) .greeting { animation: appear 1.5s 14s both; }
+  .film.revealed .greeting > * { animation: appear 1.4s ease-out both; }
+  .film.revealed .message { animation-delay: 0.7s; }
+  .film.revealed .sender { animation-delay: 1.5s; }
+  /* Die Stellen der Jahreszahl flackern nacheinander auf. Dieselbe Kurve hat yearGlow() für das MP4. */
+  .film.year-lit .year img { animation: year-on 0.3s calc(var(--slot) * 0.07s) linear both; }
+}
+
+:host(.paused) .card,
+:host(.paused) .card *,
+:host(.paused) .card *::before {
+  animation-play-state: paused !important;
+}
+
+@keyframes fall-far { to { transform: translateY(440px); } }
+@keyframes fall-near { to { transform: translateY(560px); } }
+@keyframes rise-far { to { transform: translateY(-560px); } }
+@keyframes rise-near { to { transform: translateY(-760px); } }
+@keyframes glimmer { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes sway { from { translate: -16px; } to { translate: 16px; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes year-on { 0% { opacity: 0; } 18% { opacity: 1; } 40% { opacity: 0.3; } 75%, 100% { opacity: 1; } }

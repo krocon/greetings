@@ -1,0 +1,348 @@
+/*
+ * Die Verwaltung liest sich wie ein Postbuch: jede Karte eine Zeile mit ihrem Brieftext in der
+ * Schrift der Karte, getrennt durch feine Linien. Farben und Schriften kommen aus styles.css.
+ */
+:host {
+  display: block;
+  min-height: 100svh;
+  padding-bottom: 4rem;
+}
+
+header,
+main {
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5.5rem;
+}
+
+.brand {
+  color: var(--cream);
+  font: 700 1.5rem/1 var(--font-story);
+  text-decoration: none;
+}
+
+main {
+  padding-top: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+h1 {
+  color: var(--cream);
+  font: 700 clamp(2rem, 1.5rem + 2.2vw, 3rem) / 1.1 var(--font-story);
+  text-wrap: balance;
+}
+
+h1:focus {
+  outline: none;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+
+/* Gleiche Werte wie die Textfelder in styles.css, dort sind nur type=text und textarea erfasst. */
+input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--glass);
+  color: var(--cream);
+  font: inherit;
+}
+
+input:focus {
+  border-color: var(--accent-text);
+  outline: 2px solid var(--accent-text);
+  outline-offset: 0;
+}
+
+code {
+  font: 0.86em/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  color: var(--cream);
+}
+
+.button.danger {
+  border-color: var(--alert);
+  background: var(--alert);
+  color: var(--on-alert);
+}
+
+.button.danger:hover {
+  border-color: var(--alert-hover);
+  background: var(--alert-hover);
+}
+
+/* Anmeldung und Hinweise: eine schmale Spalte an derselben linken Kante wie die Kartenliste. */
+.door {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding-top: clamp(2rem, 12svh, 8rem);
+}
+
+.door > * {
+  width: 100%;
+  max-width: 36rem;
+}
+
+.door > .button {
+  width: auto;
+}
+
+.door form {
+  display: grid;
+  margin-top: 0.5rem;
+}
+
+.door form .button {
+  justify-self: start;
+  margin-top: 1.25rem;
+}
+
+.alert {
+  margin-top: 0.5rem;
+  color: var(--alert);
+  font-weight: 700;
+}
+
+.alert:empty,
+.note:empty {
+  display: none;
+}
+
+.hint {
+  margin-top: 0.5rem;
+  color: var(--quiet);
+}
+
+pre {
+  width: 100%;
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: var(--glass);
+}
+
+/* Kartenliste */
+.top {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.summary {
+  margin-top: 0.4rem;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.search {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+}
+
+.note {
+  margin-bottom: 1.5rem;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+[aria-busy='true'] ul {
+  opacity: 0.6;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  gap: 0.75rem 1.1rem;
+  padding: 1.5rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.card img {
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+  border-radius: 0.35rem;
+}
+
+.when,
+.letter,
+.actions {
+  grid-column: 2;
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  color: var(--quiet);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.when span {
+  color: var(--accent-text);
+}
+
+.letter {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 38rem;
+  font-family: var(--font-story);
+  overflow-wrap: anywhere;
+}
+
+.recipient {
+  color: var(--cream);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.message {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.sender {
+  color: var(--accent-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.blank {
+  color: var(--quiet);
+  font: 400 1.125rem/1.5 var(--font-ui);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+}
+
+.actions a,
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--snow);
+  font: 700 1.0625rem/1.25 var(--font-ui);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.actions a:hover,
+.actions button:hover {
+  text-decoration-color: currentColor;
+}
+
+.actions .danger {
+  color: var(--alert);
+  text-decoration-color: color-mix(in srgb, var(--alert) 50%, transparent);
+}
+
+.confirm {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--alert);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--alert) 12%, transparent);
+}
+
+.confirm p {
+  flex: 1 1 100%;
+}
+
+.more {
+  display: flex;
+  margin: 2rem auto 0;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+    align-items: end;
+    gap: 3rem;
+  }
+
+  /* Bild, Brief und rechts außen Datum und Vorlage wie die Randspalte eines Postbuchs. */
+  .card {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    gap: 0.9rem 2rem;
+    padding: 2rem 0 1.25rem;
+  }
+
+  .when {
+    grid-column: 3;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: end;
+    text-align: right;
+  }
+
+  .letter {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .actions {
+    grid-column: 2 / -1;
+  }
+
+  .confirm {
+    grid-column: 2 / -1;
+  }
+
+  .confirm p {
+    flex: 1 1 16rem;
+  }
+}

@@ -1,0 +1,156 @@
+@import '@fontsource-variable/alegreya/wght.css';
+@import '@fontsource/alegreya-sans/400.css';
+@import '@fontsource/alegreya-sans/700.css';
+
+:root {
+  /* Farben der Karte: Nacht und Laternenlicht, unabhängig von der Seite. */
+  --deep: #10182f;
+  --lantern: #ffc766;
+
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+
+  --font-story: 'Alegreya Variable', Georgia, serif;
+  --font-ui: 'Alegreya Sans', 'Gill Sans', sans-serif;
+}
+
+/*
+ * Farben der Seite. Welcher Satz gilt, steht in index.html an <html data-farben="…">.
+ * Zum Ausprobieren anderer Töne reicht es, sie hier zu ändern.
+ */
+:root[data-farben='himmel'] {
+  color-scheme: light;
+
+  --page-from: #93d5ff;
+  --page-to: #93d5ff;
+  --page-glow: transparent;
+  --panel: #fff;
+  --accent: #d6186f;
+  --accent-hover: #b30f5a;
+  /* Schrift in der Akzentfarbe, dunkler als der Akzent */
+  --accent-text: #9c0c4d;
+  --on-accent: #fff;
+  --snow: #2a1440;
+  --cream: #2a1440;
+  --quiet: #46365f;
+  --alert: #9b1c0c;
+  --alert-hover: #7d1206;
+  --on-alert: #fff;
+  /* Ränder von Feldern und Knöpfen */
+  --line: #33658f;
+  --rule: #33658f66;
+  --glass: #ffffffb8;
+  /* So weit läuft der Rand der Karte in die Seite aus. Vor Hellblau kurz, damit der helle Gruß nie darauf steht. */
+  --scene-fade: 1.25rem;
+  --scene-fade-below: 2.5rem;
+}
+
+:root[data-farben='beere'] {
+  color-scheme: dark;
+
+  --page-from: #5b2ba6;
+  --page-to: #a3246b;
+  --page-glow: #ff6fae40;
+  --panel: #43207f;
+  --accent: #ff6fae;
+  --accent-hover: #ff94c4;
+  --accent-text: #ffc2dd;
+  --on-accent: #35083a;
+  --snow: #f6efff;
+  --cream: #fff4f9;
+  --quiet: #e2cdf5;
+  --alert: #ffc0a8;
+  --alert-hover: #ffd3c2;
+  --on-alert: #10182f;
+  --line: #cba6ea;
+  --rule: #ffffff40;
+  --glass: #ffffff1c;
+  --scene-fade: 6rem;
+  --scene-fade-below: 7rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: linear-gradient(155deg, var(--page-from), var(--page-to)) var(--page-from);
+  /* Wächst auf großen Bildschirmen leicht mit. */
+  font-size: clamp(100%, 0.72rem + min(0.4vw, 0.55svh), 150%);
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--snow);
+  font: 400 1.125rem/1.5 var(--font-ui);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+input[type='text'],
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--glass);
+  color: var(--cream);
+  font: inherit;
+}
+
+input[type='text']:focus,
+textarea:focus {
+  border-color: var(--accent-text);
+  outline: 2px solid var(--accent-text);
+  outline-offset: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.55rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--glass);
+  color: var(--snow);
+  font: 700 1.0625rem/1.25 var(--font-ui);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--snow);
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
