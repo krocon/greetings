@@ -1,12 +1,15 @@
 """Baut und rendert den Kartenfilm "Schlosshotel": Silvesternacht in einem Schlosshotel im verschneiten Park.
 
-Die Kamera fliegt über die Dächer und um den Turm, sinkt in den Hof, die Flügel des Portals gehen auf, und sie gleitet
-durch die Vorhalle in die Kaminhalle. Dort fällt der Blick auf das große Bogenfenster, hinter dem das Feuerwerk
-beginnt, und wandert dann am Sofa vorbei zum Kamin daneben: Zwei Menschen sitzen davor und nehmen sich in den Arm.
+Die Kamera umkreist langsam und aus weiter Ferne das beleuchtete Schloss im Park, sinkt über den verschneiten Hof
+zum Portal, die Flügel öffnen sich, und sie gleitet durch die Vorhalle in die detailreiche Kaminhalle. Dort fällt der
+Blick zunächst geradeaus durch das große viergeteilte Bogenfenster auf das Silvesterfeuerwerk und schwenkt dann um
+90 Grad nach rechts zum monumentalen Renaissance-Kamin an der Westwand: Ein Paar auf dem Ledersofa nimmt sich im
+Feuerschein in den Arm.
 
-Das Schloss ist frei gebaut nach dem Vorbild eines Schlosshotels im Taunus: grauer Bruchstein mit hellem Sandstein,
-Schieferdächer, ein Turm mit hölzerner Galerie und Zeltdach, Treppengiebel, ein Portal mit Säulen und Balustrade,
-ein Fachwerkflügel. Maße, Grundriss, Park und Einrichtung sind erfunden und kein Aufmaß, das Paar auch.
+Das Schloss und die Kaminhalle orientieren sich frei am Vorbild des Schlosshotels Kronberg (Schloss Friedrichshof):
+grauer Bruchstein mit hellem Sandstein, Schieferdächer, Turm mit Holzgalerie, Treppengiebel, Portal mit Doppelsäulen,
+Kassettendecke auf Steinkonsolen, Werksteinkamin mit bemalter Haube, Schachbrett-Marmorboden, Perserteppich, Vitrine
+und Wandteppich. Maße, Grundriss, Park und das Paar sind frei komponiert.
 Aufruf und Bausteine siehe bausteine.py, das Feuerwerk steht in feuerwerk.py.
 
 Maße: 1 Einheit ist ein Meter, der Hof liegt auf z = 0, die Fassade bei y = 0, draußen ist y < 0.
@@ -37,14 +40,15 @@ def sm(a, b, x):
 
 # ---------------------------------------------------------------- Zeitplan (Bilder bei 30 je Sekunde)
 # Die Musik (tools/card-music/schlosshotel.mjs) rechnet mit denselben Bildern, beide Seiten nur gemeinsam ändern.
-BEAT = 15  # ein Schlag der Musik: eine halbe Sekunde
-THEME = 288  # 9,6 s: Gruß und Thema, die beiden liegen sich im Arm, die goldene Bombe zündet
-SHOW = FILM - LOOP  # 210: Beginn des großen Feuerwerks, sein Muster wiederholt sich alle LOOP Bilder
-DOOR = (98, 134)  # die Flügel des Portals schwingen auf
-ENTER = 150  # die Kamera ist in der Tür
-GLANCE = (176, 226)  # Blick auf das Bogenfenster
-EMBRACE = (232, 284)  # die beiden wenden sich einander zu und nehmen sich in den Arm
-ARRIVE = 296  # die Kamera steht
+BEAT = 15  # halbe Sekunde (15 Bilder)
+THEME = 288  # 9,6 s: Gruß und Donauwalzer, das Paar liegt sich vor dem Kamin im Arm, die goldene Bombe zündet
+SHOW = FILM - LOOP  # 210 (7,0 s): Beginn des großen Feuerwerks, sein Muster wiederholt sich alle LOOP Bilder (4,0 s)
+DOOR = (108, 144)  # die Flügel des Portals schwingen auf (3,6 – 4,8 s)
+ENTER = 154  # 5,13 s: die Kamera gleitet durch das Portal in die Vorhalle
+GLANCE = (182, 224)  # 6,07 – 7,47 s: ruhiger Blick geradeaus durch das große Bogenfenster auf das Feuerwerk
+TURN90 = (224, 286)  # 7,47 – 9,53 s: weicher 90°-Schwenk nach rechts zum Kamin an der Westwand
+EMBRACE = (232, 282)  # 7,73 – 9,40 s: die beiden wenden sich vom Fenster ab und nehmen sich in den Arm
+ARRIVE = 286  # 9,53 s: die Kamera steht vor dem Gruß (9,6 s) vollständig still
 
 # ---------------------------------------------------------------- Maße
 F = 0.6  # Fußboden des Erdgeschosses über dem Hof
@@ -53,17 +57,17 @@ M_EAVE, M_PITCH = 12.4, 54.0
 M_MID = (MY0 + MY1) / 2
 M_PEAK = M_EAVE + 0.15 + (MY1 - MY0) / 2 * math.tan(math.radians(M_PITCH))
 THICK = 0.7  # Außenmauer
-HX0, HX1, HY0, HY1, H_TOP = -6.6, 4.0, THICK, 10.6, F + 6.0  # Kaminhalle
-WIN_X, WIN_HW, WIN_SILL, WIN_SPRING, WIN_RISE = 0.95, 2.6, F + 0.8, F + 3.6, 1.6  # Bogenfenster der Halle
+HX0, HX1, HY0, HY1, H_TOP = -5.4, 4.0, THICK, 11.4, F + 6.0  # Kaminhalle (wie im Vorbild: Fenster Süd, Kamin West)
+WIN_X, WIN_HW, WIN_SILL, WIN_SPRING, WIN_RISE = 0.15, 2.75, F + 0.85, F + 3.65, 1.65  # viergeteiltes Bogenfenster
 DOOR_X, DOOR_HW, DOOR_H, DOOR_RISE = 6.8, 1.15, F + 3.0, 0.7  # Portal
-VX0, VX1, VY1, V_TOP = 4.3, 9.3, 6.2, F + 4.3  # Vorhalle
-ARCH_Y, ARCH_HW, ARCH_SPRING, ARCH_RISE = 3.9, 1.5, F + 2.6, 0.9  # Bogen von der Vorhalle in die Halle
+VX0, VX1, VY1, V_TOP = 4.3, 9.3, 6.4, F + 4.3  # Vorhalle
+ARCH_Y, ARCH_HW, ARCH_SPRING, ARCH_RISE = 3.9, 1.55, F + 2.6, 0.95  # Bogen von der Vorhalle in die Halle
 PX0, PX1, PY = 4.3, 9.3, -3.8  # Vorbau des Portals
 TX0, TX1, TY0, TY1 = -16.5, -9.5, -3.2, 3.8  # Turm
 TCX, TCY, THW = (TX0 + TX1) / 2, (TY0 + TY1) / 2, (TX1 - TX0) / 2
 T_GALLERY, T_EAVE, T_TOP = 21.0, 24.4, 36.5  # Boden der Galerie, Traufe und Spitze des Zeltdachs
-FIRE_X = -4.3  # Mitte des Kamins an der Südwand der Halle, links neben dem Bogenfenster
-SEAT = 0.45  # Sitzhöhe der Sofas
+FIRE_Y = 4.55  # Mitte des Kamins an der Westwand (90° rechts neben dem Bogenfenster)
+SEAT = 0.44  # Sitzhöhe der Sofas
 
 
 def toward(azimuth, elevation, distance=1.0):
@@ -290,36 +294,114 @@ def glow(loc, energy, color=(1.0, 0.6, 0.26), radius=0.3, reach=12.0, shadow=Fal
     return light
 
 
-# ---------------------------------------------------------------- Das Paar am Kamin (zuerst, felt() rechnet sonst die ganze Szene durch)
-SKIN, BLUSH, NOSE = (0.78, 0.5, 0.38), (0.84, 0.36, 0.32), (0.8, 0.4, 0.31)
-EMERALD, STOLE, COPPER = (0.012, 0.15, 0.1), (0.78, 0.55, 0.2), (0.42, 0.13, 0.025)
-MIDNIGHT, SHIRT, DARK_HAIR = (0.03, 0.045, 0.15), (0.86, 0.83, 0.77), (0.05, 0.03, 0.02)
-STOCKING, TROUSERS, PUMPS, SHOES = (0.05, 0.03, 0.035), (0.035, 0.035, 0.045), (0.3, 0.02, 0.04), (0.04, 0.022, 0.012)
-BEAD = plain("Knopfauge", (0.008, 0.008, 0.01), 0.06)
-GLINT = plain("Glanzlicht", (1.0, 1.0, 1.0), 1, 0, 2.5)
-LIPS = plain("Mund", (0.42, 0.1, 0.1), 0.8)
-NECK = 0.6  # Höhe des Halses über der Hüfte
+# ---------------------------------------------------------------- Das Paar am Kamin: fein modellierte Figuren in Abendgarderobe
+def _skin_mat():
+    mat, _, _, bsdf = material("Haut fein")
+    k = Nodes(mat.node_tree)
+    tex = k.noise(k.new("ShaderNodeTexCoord").outputs["Object"], 16.0, 3)
+    k.put(bsdf.inputs["Base Color"], k.ramp(tex, [(0.2, (0.76, 0.48, 0.34)), (0.8, (0.86, 0.58, 0.43))]))
+    bsdf.inputs["Roughness"].default_value = 0.62
+    bsdf.inputs["Sheen Weight"].default_value = 0.12
+    return mat
 
 
-def _along(a, b, radii, color, squash=(1, 1, 1)):
-    """Filzteile in einer dichten Reihe von a nach b, die Dicke läuft durch radii."""
-    a, b = np.asarray(a, float), np.asarray(b, float)
-    count = max(len(radii), int(np.linalg.norm(b - a) / (0.55 * float(np.mean(radii)))) + 2)
-    ts = np.linspace(0, 1, count)
-    thick = np.interp(ts, np.linspace(0, 1, len(radii)), radii)
-    return [(tuple(a + (b - a) * t), tuple(r * np.asarray(squash, float)), color) for t, r in zip(ts, thick)]
+def _hair_mat(name, dark, light, rough=0.46, coat=0.14):
+    mat, _, _, bsdf = material(name)
+    k = Nodes(mat.node_tree)
+    mp = k.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (18.0, 18.0, 2.5)
+    k.put(mp.inputs[0], k.new("ShaderNodeTexCoord").outputs["Object"])
+    tex = k.noise(mp.outputs[0], 4.0, 5)
+    k.put(bsdf.inputs["Base Color"], k.ramp(tex, [(0.25, dark), (0.78, light)]))
+    bsdf.inputs["Roughness"].default_value = rough
+    if "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = coat
+        bsdf.inputs["Coat Roughness"].default_value = 0.42
+    k.bump(tex, 0.12, 0.006, bsdf.inputs["Normal"])
+    return mat
 
 
-def stack(profile, color, step=0.035):
-    """Rumpf als dichter Stapel flacher Filzteile. profile: (Höhe, Radius quer, Radius längs) von unten nach oben."""
-    p = np.asarray(profile, float)
-    return [((0, 0, float(z)), (float(np.interp(z, p[:, 0], p[:, 1])), float(np.interp(z, p[:, 0], p[:, 2])), 0.06), color)
-            for z in np.arange(p[0, 0], p[-1, 0] + 1e-6, step)]
+def _fabric_mat(name, dark, light, rough=0.82, sheen=0.85, coat=0.0, scale=28.0, bump=0.14):
+    mat, _, _, bsdf = material(name)
+    k = Nodes(mat.node_tree)
+    tex = k.noise(k.new("ShaderNodeTexCoord").outputs["Object"], scale, 4)
+    k.put(bsdf.inputs["Base Color"], k.ramp(tex, [(0.25, dark), (0.78, light)]))
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Sheen Weight"].default_value = sheen
+    if coat and "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = coat
+        bsdf.inputs["Coat Roughness"].default_value = 0.25
+    if bump:
+        k.bump(tex, bump, 0.006, bsdf.inputs["Normal"])
+    return mat
 
 
-def _part(name, blobs, voxel, loc, parent, rot=(0, 0, 0)):
-    ob = felt(name, blobs, voxel, loc, rot)
-    ob.parent = parent
+SKIN_MAT = _skin_mat()
+HAIR_SHE = _hair_mat("Haar Kastanie", (0.14, 0.038, 0.012), (0.34, 0.11, 0.032), 0.45, 0.16)
+HAIR_HE = _hair_mat("Haar Espresso", (0.025, 0.015, 0.01), (0.072, 0.042, 0.024), 0.5, 0.1)
+GOWN_MAT = _fabric_mat("Abendkleid Smaragd", (0.006, 0.105, 0.062), (0.02, 0.21, 0.125), 0.78, 0.95, 0.0, 32.0, 0.12)
+STOLE_MAT = _fabric_mat("Stola Champagner", (0.72, 0.5, 0.2), (0.94, 0.74, 0.36), 0.48, 0.8, 0.1, 40.0, 0.08)
+TUX_MAT = _fabric_mat("Smoking Wolle", (0.012, 0.02, 0.062), (0.028, 0.042, 0.11), 0.8, 0.45, 0.0, 48.0, 0.1)
+SATIN_MAT = _fabric_mat("Smoking Revers", (0.008, 0.014, 0.048), (0.02, 0.03, 0.08), 0.24, 0.25, 0.3, 36.0, 0.03)
+SHIRT_MAT = _fabric_mat("Hemd Weiß", (0.86, 0.82, 0.75), (0.96, 0.92, 0.86), 0.54, 0.2, 0.0, 50.0, 0.04)
+PANTS_MAT = _fabric_mat("Anzughose", (0.012, 0.016, 0.042), (0.026, 0.032, 0.068), 0.76, 0.35, 0.0, 45.0, 0.08)
+STOCK_MAT = plain("Strumpf", (0.04, 0.028, 0.03), 0.6, sheen=0.4)
+PUMP_MAT = plain("Abendschuh", (0.28, 0.018, 0.035), 0.22, 0.05)
+SHOE_MAT = plain("Lackschuh", (0.02, 0.014, 0.01), 0.16, 0.05)
+PEARL_MAT = plain("Perle", (0.95, 0.92, 0.84), 0.12, 0.05, sheen=0.4)
+JEWEL_GOLD = plain("Schmuckgold", (0.9, 0.64, 0.22), 0.18, 0.95)
+EYE_MAT = plain("Auge dunkel", (0.012, 0.01, 0.014), 0.06)
+GLINT_MAT = plain("Glanzlicht", (1.0, 1.0, 1.0), 1, 0, 2.5)
+LIP_MAT = plain("Lippen", (0.48, 0.13, 0.12), 0.45)
+
+FIG_MATS = [SKIN_MAT, HAIR_SHE, HAIR_HE, GOWN_MAT, STOLE_MAT, TUX_MAT, SATIN_MAT, SHIRT_MAT, PANTS_MAT,
+            STOCK_MAT, PUMP_MAT, SHOE_MAT, PEARL_MAT, JEWEL_GOLD, EYE_MAT, GLINT_MAT, LIP_MAT]
+FM = {k: i for i, k in enumerate(("skin", "hair_f", "hair_m", "gown", "stole", "tux", "satin", "shirt", "pants",
+                                  "stock", "pump", "shoe", "pearl", "gold", "eye", "glint", "lip"))}
+FIG_SMOOTH = tuple(range(len(FIG_MATS)))
+
+
+def loft(out, sections, mat, seg=24, cap=(True, True)):
+    """Glatter Körper durch eine Reihe elliptischer Querschnitte: (cx, cy, cz, rx, ry) optional mit (back_pinch, tilt_x).
+    Rein aus Vierecken aufgebaut, damit Subdivision Surface ohne Pol-Falten sauber glättet."""
+    secs = list(sections)
+    if cap[0]:
+        s = secs[0]
+        secs.insert(0, (s[0], s[1], s[2], s[3] * 0.02, s[4] * 0.02, 0.0, s[6] if len(s) > 6 else 0.0))
+    if cap[1]:
+        s = secs[-1]
+        secs.append((s[0], s[1], s[2], s[3] * 0.02, s[4] * 0.02, 0.0, s[6] if len(s) > 6 else 0.0))
+    th = np.linspace(0, 2 * math.pi, seg, endpoint=False)
+    ct, st = np.cos(th), np.sin(th)
+    rings = []
+    for sec in secs:
+        cx, cy, cz, rx, ry = sec[:5]
+        back_pinch = sec[5] if len(sec) > 5 else 0.0
+        tilt_x = sec[6] if len(sec) > 6 else 0.0
+        r_mod = 1.0 - back_pinch * np.maximum(st, 0.0) * (1.0 - np.abs(ct))
+        x = cx + rx * ct * r_mod
+        dy = ry * st * r_mod
+        y = cy + dy * math.cos(tilt_x)
+        z = cz + dy * math.sin(tilt_x)
+        rings.append(np.stack([x, y, z], -1))
+    rings = np.array(rings)
+    n = len(rings)
+    idx = np.arange(n * seg).reshape(n, seg)
+    nxt = np.roll(idx, -1, 1)
+    quads = np.stack([idx[:-1], nxt[:-1], nxt[1:], idx[1:]], -1).reshape(-1, 4)
+    out.add(rings.reshape(-1, 3), quads, mat)
+
+
+def smooth_part(name, mesh, loc, parent, subdiv=1):
+    """Baut ein weich unterteiltes Teilobjekt ohne scharfe Kanten."""
+    ob = place(mesh.build(name, FIG_MATS, FIG_SMOOTH), loc, parent=parent)
+    if subdiv > 0:
+        mod = ob.modifiers.new("sub", "SUBSURF")
+        mod.levels = mod.render_levels = subdiv
+        bpy.context.view_layer.update()
+        me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        ob.modifiers.clear()
+        ob.data = me
     return ob
 
 
@@ -329,154 +411,411 @@ def _empty(name, loc, parent):
     return ob
 
 
-def seated(name, female, size):
-    """Sitzende Filzfigur in Abendgarderobe, Blick nach -y, der Ursprung liegt auf der Sitzfläche unter dem Becken.
+def _sculpt_hand(out, z_wrist, sx, scale=1.0):
+    """Fein modellierte Hand (flache Handfläche, sanft gekrümmte Finger, Daumen) am Ende des Unterarms."""
+    s = scale
+    # Handfläche
+    loft(out, [
+        (0.0, 0.0, z_wrist, 0.024 * s, 0.018 * s),
+        (0.0, -0.004 * s, z_wrist - 0.032 * s, 0.033 * s, 0.017 * s),
+        (0.0, -0.01 * s, z_wrist - 0.068 * s, 0.034 * s, 0.015 * s),
+        (0.0, -0.022 * s, z_wrist - 0.095 * s, 0.024 * s, 0.011 * s),
+    ], FM["skin"], seg=14)
+    # Vier zart gebogene Finger
+    for k, (fx, fl, fr) in enumerate(((-0.022, 0.056, 0.0068), (-0.007, 0.064, 0.0072), (0.009, 0.061, 0.007), (0.023, 0.048, 0.0062))):
+        pts = [
+            (fx * s, -0.012 * s, z_wrist - 0.066 * s),
+            (fx * s, -0.024 * s, z_wrist - (0.066 + fl * 0.55) * s),
+            (fx * s, -0.038 * s, z_wrist - (0.066 + fl) * s),
+        ]
+        tube(out, pts, [fr * s, fr * 0.88 * s, fr * 0.65 * s], 8, FM["skin"], steps=3)
+        ball(out, pts[-1], fr * 0.65 * s, FM["skin"], 8)
+    # Daumen auf der Innenseite (Richtung -sx)
+    t_pts = [
+        (-sx * 0.024 * s, -0.014 * s, z_wrist - 0.026 * s),
+        (-sx * 0.038 * s, -0.03 * s, z_wrist - 0.054 * s),
+        (-sx * 0.032 * s, -0.044 * s, z_wrist - 0.074 * s),
+    ]
+    tube(out, t_pts, [0.01 * s, 0.0085 * s, 0.0068 * s], 8, FM["skin"], steps=3)
+    ball(out, t_pts[-1], 0.0068 * s, FM["skin"], 8)
 
-    Gelenke drehen um ihre x-Achse: Ein negativer Wert hebt den Arm nach vorn. Liefert root, up (Oberkörper), head,
-    eyes und arms (je shoulder, elbow). Die rechte Hand der Figur liegt bei -x.
+
+def seated(name, female):
+    """Anatomisch fein proportionierte sitzende Figur in Abendgarderobe, Blick nach -y, Ursprung auf der Sitzfläche.
+
+    Verwendet weiche Loft-Körper, nahtlose Schulter-/Ellbogenübergänge ohne Gliederpuppen-Absätze, echte
+    Gewanddetails (Smaragd-Samtkleid, warme Champagner-Seidenstola, hochgesteckter Chignon mit Gold-Perlen-Kamm;
+    Mitternachts-Smoking mit Satinkragen, weißem Hemdkragen und Manschetten) sowie analytische 2-Gelenk-IK.
     """
-    cloth = EMERALD if female else MIDNIGHT
     root = _empty(name, (0, 0, 0), None)
-    root.scale = (size,) * 3
-    up = _empty(name + " Oberkörper", (0, 0, 0.1), root)
-    fig = dict(root=root, up=up, size=size, arms=[], eyes=[])
+    root.scale = (1.07, 1.07, 1.07)  # volle, stattliche Sitzpräsenz über der Sofalehne
+    up_z = 0.09
+    up = _empty(name + " Oberkörper", (0, 0, up_z), root)
+    l1, l2 = (0.255, 0.235) if female else (0.285, 0.255)
+    sh_at = (0.142, 0.006, 0.432) if female else (0.176, 0.005, 0.456)
+    neck_z = 0.545 if female else 0.592
+    fig = dict(root=root, up=up, female=female, arms=[], eyes=[], l1=l1, l2=l2, sh_at=sh_at)
 
-    legs = []
-    for sx in (-1, 1):
-        legs += _along((sx * 0.09, 0.0, 0.1), (sx * 0.1, -0.4, 0.105), [0.09, 0.082, 0.07], cloth if female else TROUSERS)
-        legs += _along((sx * 0.1, -0.43, 0.07), (sx * 0.09, -0.48, -0.33), [0.062, 0.055, 0.048], STOCKING if female else TROUSERS)
-        legs.append(((sx * 0.09, -0.54, -0.4), (0.052, 0.11, 0.042), PUMPS if female else SHOES))
-    if female:  # der Rock fällt über die Knie
-        legs += [((0, -0.2, 0.1), (0.2, 0.25, 0.1), cloth), ((0, -0.44, -0.02), (0.19, 0.075, 0.15), cloth)]
-    _part(name + " Beine", legs, 0.014, (0, 0, 0), root)
-
+    # ---- Beine und Rock/Hose
+    legs = Mesh()
     if female:
-        body = stack([(-0.08, 0.2, 0.17), (0.0, 0.19, 0.16), (0.18, 0.135, 0.11), (0.32, 0.155, 0.118), (0.42, 0.165, 0.115), (0.5, 0.15, 0.105), (0.555, 0.09, 0.08)], cloth)
-        body += [((-0.16, 0, 0.5), (0.075, 0.08, 0.065), cloth), ((0.16, 0, 0.5), (0.075, 0.08, 0.065), cloth), ((0, 0, 0.59), (0.062, 0.062, 0.05), SKIN)]
-        body += _along((-0.2, 0.05, 0.49), (0.2, 0.05, 0.49), [0.05, 0.062, 0.05], STOLE, (1, 0.9, 0.75))  # Stola über den Schultern
-        shoulder_at, arm_r = (0.2, 0, 0.5), [0.062, 0.056, 0.05]
+        loft(legs, [
+            (0.0, 0.02, 0.0, 0.18, 0.145),
+            (0.0, -0.1, 0.07, 0.195, 0.17),
+            (0.0, -0.28, 0.06, 0.188, 0.145),
+            (0.0, -0.41, -0.02, 0.175, 0.105),
+            (0.0, -0.45, -0.22, 0.165, 0.095),
+            (0.0, -0.47, -0.35, 0.185, 0.105),
+        ], FM["gown"], seg=24)
+        for sx in (-1, 1):
+            tube(legs, [(sx * 0.075, -0.44, -0.28), (sx * 0.07, -0.47, -0.42)], [0.044, 0.034], 12, FM["stock"])
+            loft(legs, [
+                (sx * 0.07, -0.46, -0.42, 0.034, 0.045),
+                (sx * 0.07, -0.52, -0.435, 0.036, 0.075),
+                (sx * 0.07, -0.59, -0.435, 0.022, 0.032),
+            ], FM["pump"], seg=12)
     else:
-        body = stack([(-0.08, 0.2, 0.165), (0.06, 0.2, 0.15), (0.22, 0.195, 0.142), (0.4, 0.215, 0.148), (0.51, 0.2, 0.132), (0.585, 0.11, 0.1)], cloth)
-        body += [((-0.19, 0, 0.53), (0.09, 0.09, 0.075), cloth), ((0.19, 0, 0.53), (0.09, 0.09, 0.075), cloth), ((0, 0, 0.6), (0.085, 0.085, 0.04), SHIRT)]
-        shoulder_at, arm_r = (0.235, 0, 0.53), [0.074, 0.068, 0.062]
-    fig["torso"] = _part(name + " Rumpf", body, 0.014, (0, 0, 0), up)
+        for sx in (-1, 1):
+            tube(legs, [(sx * 0.095, 0.02, 0.08), (sx * 0.102, -0.22, 0.088), (sx * 0.105, -0.42, 0.075)], [0.086, 0.078, 0.068], 14, FM["pants"], steps=3)
+            tube(legs, [(sx * 0.105, -0.43, 0.065), (sx * 0.10, -0.46, -0.2), (sx * 0.095, -0.47, -0.4)], [0.066, 0.056, 0.048], 14, FM["pants"], steps=3)
+            loft(legs, [
+                (sx * 0.095, -0.46, -0.41, 0.042, 0.055),
+                (sx * 0.095, -0.54, -0.425, 0.044, 0.088),
+                (sx * 0.095, -0.62, -0.428, 0.03, 0.035),
+            ], FM["shoe"], seg=12)
+    smooth_part(name + " Beine", legs, (0, 0, 0), root, subdiv=1)
 
+    # ---- Oberkörper (Rumpf, Kleid / Smoking, fließende Stola / Hemdkragen, schlanker Hals)
+    torso = Mesh()
+    if female:
+        # Tailliertes Smaragd-Samtkleid mit sanftem V-Rücken
+        loft(torso, [
+            (0.0, 0.0, -0.04, 0.168, 0.125, 0.0),
+            (0.0, -0.005, 0.06, 0.148, 0.108, 0.05),
+            (0.0, -0.008, 0.18, 0.118, 0.088, 0.09),
+            (0.0, -0.005, 0.30, 0.138, 0.102, 0.07),
+            (0.0, -0.008, 0.39, 0.152, 0.106, 0.04),
+        ], FM["gown"], seg=26)
+        # Feine goldene Rücken-Dekolleté-Kante
+        trim = [(0.148 * math.sin(a), 0.09 * math.cos(a) - 0.004, 0.382 + 0.055 * abs(math.sin(a))) for a in np.linspace(-1.25, 1.25, 17)]
+        tube(torso, trim, [0.0055] * 17, 6, FM["gold"])
+        # Natürliche sanft abfallende Schultern und schlanker Hals (Haut, ohne vorstehende Kugeln)
+        loft(torso, [
+            (0.0, -0.004, 0.36, 0.144, 0.096, 0.05),
+            (0.0, 0.002, 0.435, 0.162, 0.084, 0.03),
+            (0.0, 0.004, 0.48, 0.132, 0.068, 0.0),
+            (0.0, 0.004, 0.506, 0.055, 0.052, 0.0),
+            (0.0, 0.002, 0.552, 0.045, 0.046, 0.0),
+            (0.0, -0.002, 0.598, 0.044, 0.045, 0.0),
+        ], FM["skin"], seg=24)
+        # Fließende goldwarme Champagner-Seidenstola (schmiegt sich weich und eng an Schultern und Rücken an)
+        u_s = np.linspace(-1.0, 1.0, 31)
+        v_s = np.linspace(0.0, 1.0, 10)
+        top_g, bot_g = np.zeros((len(v_s), len(u_s), 3)), np.zeros((len(v_s), len(u_s), 3))
+        for j, u in enumerate(u_s):
+            ang = u * 1.82
+            rad_x = 0.168 + 0.008 * math.cos(u * math.pi * 2)
+            rad_y = 0.098 + 0.01 * (1 - u * u)
+            for i, v in enumerate(v_s):
+                # Oben und unten sanft an den Körper herangezogen, weiche Querfalten dazwischen
+                tuck = 1.0 - 0.07 * ((2 * v - 1) ** 2)
+                pleat = 0.004 * math.sin(v * math.pi * 3.5 + u * 2.0)
+                dip = -0.052 * (1 - u * u) ** 1.35
+                zc = 0.445 + dip - 0.175 * v - 0.02 * (u * u) * v
+                expand = tuck + pleat * 3.0
+                px = math.sin(ang) * rad_x * expand
+                py = math.cos(ang) * rad_y * expand + 0.004
+                nx, ny = math.sin(ang), math.cos(ang)
+                top_g[i, j] = (px + nx * 0.009, py + ny * 0.009, zc)
+                bot_g[i, j] = (px - nx * 0.003, py - ny * 0.003, zc)
+        shell(torso, top_g, bot_g, FM["stole"])
+        for sx in (-1, 1):
+            tube(torso, [(sx * 0.096, 0.064, 0.385), (sx * 0.096, 0.018, 0.472), (sx * 0.09, -0.066, 0.42)], [0.0065] * 3, 6, FM["gown"], steps=4)
+    else:
+        # Maßgeschneiderter Mitternachts-Smoking mit glatter, nahtloser Schulterlinie
+        loft(torso, [
+            (0.0, 0.0, -0.04, 0.18, 0.128, 0.0),
+            (0.0, -0.004, 0.08, 0.174, 0.122, 0.03),
+            (0.0, -0.006, 0.21, 0.168, 0.114, 0.045),
+            (0.0, -0.004, 0.36, 0.198, 0.122, 0.025),
+            (0.0, 0.0, 0.458, 0.224, 0.112, 0.012),
+            (0.0, 0.003, 0.505, 0.186, 0.096, 0.0),
+            (0.0, 0.005, 0.538, 0.112, 0.082, 0.0),
+            (0.0, 0.006, 0.556, 0.078, 0.076, 0.0),
+        ], FM["tux"], seg=28)
+        collar = [(0.084 * math.sin(a), 0.082 * math.cos(a) + 0.004, 0.55 - 0.028 * max(-math.cos(a), 0.0)) for a in np.linspace(-2.2, 2.2, 23)]
+        tube(torso, collar, [0.015] * 23, 8, FM["satin"])
+        loft(torso, [
+            (0.0, 0.004, 0.54, 0.072, 0.072),
+            (0.0, 0.004, 0.578, 0.066, 0.066),
+            (0.0, 0.002, 0.584, 0.06, 0.06),
+        ], FM["shirt"], seg=22)
+        loft(torso, [
+            (0.0, 0.002, 0.556, 0.056, 0.058),
+            (0.0, 0.0, 0.606, 0.054, 0.056),
+            (0.0, -0.003, 0.642, 0.054, 0.056),
+        ], FM["skin"], seg=20)
+    fig["torso"] = smooth_part(name + " Rumpf", torso, (0, 0, 0), up, subdiv=1)
+
+    # ---- Arme: tief in der Schulter verankert ohne oben abstehende Kugeln!
     for sx in (-1, 1):
-        shoulder = _part(name + " Oberarm", _along((0, 0, 0), (0, 0, -0.24), arm_r, cloth), 0.012, (sx * shoulder_at[0], 0, shoulder_at[2]), up)
-        fore = _along((0, 0, 0), (0, 0, -0.19), [arm_r[2], arm_r[2] - 0.004, arm_r[2] - 0.006], cloth)
-        fore += [((0, 0, -0.2), (arm_r[2] - 0.004, arm_r[2] - 0.004, 0.025), cloth if female else SHIRT), ((0, 0, -0.262), (0.046, 0.04, 0.058), SKIN), ((0, -0.036, -0.245), (0.018, 0.028, 0.02), SKIN)]
-        elbow = _part(name + " Unterarm", fore, 0.01, (0, 0, -0.24), shoulder)
+        u_mesh = Mesh()
+        if female:
+            loft(u_mesh, [
+                (0, 0, 0.012, 0.028, 0.028),
+                (0, 0, -0.01, 0.039, 0.039),
+                (0, 0, -l1 * 0.5, 0.036, 0.036),
+                (0, 0, -l1 + 0.01, 0.032, 0.032),
+                (0, 0, -l1 - 0.02, 0.028, 0.028),
+            ], FM["skin"], seg=16)
+        else:
+            loft(u_mesh, [
+                (0, 0, 0.018, 0.038, 0.04),
+                (0, 0, -0.012, 0.054, 0.056),
+                (0, 0, -l1 * 0.5, 0.05, 0.051),
+                (0, 0, -l1 + 0.01, 0.046, 0.047),
+                (0, 0, -l1 - 0.028, 0.041, 0.042),
+            ], FM["tux"], seg=16)
+        shoulder = smooth_part(name + " Oberarm", u_mesh, (sx * sh_at[0], sh_at[1], sh_at[2]), up, subdiv=1)
+
+        f_mesh = Mesh()
+        if female:
+            loft(f_mesh, [
+                (0, 0, 0.028, 0.027, 0.027),
+                (0, 0, 0.008, 0.033, 0.033),
+                (0, 0, -l2 * 0.48, 0.03, 0.029),
+                (0, 0, -l2 + 0.01, 0.023, 0.021),
+            ], FM["skin"], seg=16)
+            ring = [(0.027 * math.cos(a), 0.024 * math.sin(a), -l2 + 0.022) for a in np.linspace(0, 2 * math.pi, 19)]
+            tube(f_mesh, ring, [0.0045] * 19, 6, FM["gold"])
+            _sculpt_hand(f_mesh, -l2 + 0.005, sx, 0.92)
+        else:
+            loft(f_mesh, [
+                (0, 0, 0.036, 0.038, 0.038),
+                (0, 0, 0.012, 0.047, 0.047),
+                (0, 0, -l2 * 0.5, 0.042, 0.042),
+                (0, 0, -l2 + 0.026, 0.038, 0.036),
+            ], FM["tux"], seg=16)
+            loft(f_mesh, [
+                (0, 0, -l2 + 0.032, 0.036, 0.034),
+                (0, 0, -l2 + 0.004, 0.034, 0.032),
+            ], FM["shirt"], seg=16)
+            ball(f_mesh, (sx * 0.035, 0.006, -l2 + 0.018), 0.006, FM["gold"], 8)
+            _sculpt_hand(f_mesh, -l2 + 0.004, sx, 1.05)
+        elbow = smooth_part(name + " Unterarm", f_mesh, (0, 0, -l1), shoulder, subdiv=1)
         fig["arms"].append(dict(shoulder=shoulder, elbow=elbow))
 
-    # Kopf: Gesicht nach -y, Haare
-    face = [((0, 0, 0.13), (0.15, 0.155, 0.155), SKIN), ((0, -0.152, 0.105), (0.024, 0.024, 0.022), NOSE),
-            ((-0.085, -0.112, 0.085), (0.042, 0.032, 0.036), BLUSH), ((0.085, -0.112, 0.085), (0.042, 0.032, 0.036), BLUSH)]
-    if female:  # hochgestecktes Haar mit einem Knoten im Nacken
-        face += [((0, 0.035, 0.165), (0.16, 0.156, 0.15), COPPER), ((-0.138, 0.03, 0.07), (0.045, 0.08, 0.11), COPPER), ((0.138, 0.03, 0.07), (0.045, 0.08, 0.11), COPPER),
-                 ((0, 0.1, 0.05), (0.115, 0.07, 0.1), COPPER), ((0, 0.175, 0.13), (0.085, 0.075, 0.085), COPPER), ((0.03, 0.2, 0.19), (0.018, 0.018, 0.018), STOLE)]
+    # ---- Kopf & Frisur (weich verlaufender Nackenansatz, seidige Haarwellen, zarter Chignon)
+    hm = Mesh()
+    if female:
+        loft(hm, [
+            (0.0, -0.018, 0.012, 0.036, 0.042),
+            (0.0, -0.014, 0.048, 0.062, 0.072),
+            (0.0, -0.006, 0.095, 0.078, 0.092),
+            (0.0, 0.0, 0.145, 0.082, 0.097),
+            (0.0, 0.004, 0.188, 0.074, 0.088),
+            (0.0, 0.006, 0.214, 0.042, 0.052),
+        ], FM["skin"], seg=24)
+        loft(hm, [(0, -0.092, 0.104, 0.011, 0.012), (0, -0.108, 0.092, 0.01, 0.011), (0, -0.094, 0.082, 0.012, 0.008)], FM["skin"], seg=10)
+        for sx in (-1, 1):
+            ball(hm, (sx * 0.08, 0.002, 0.105), (0.014, 0.02, 0.027), FM["skin"], 10)
+            ball(hm, (sx * 0.084, -0.002, 0.074), 0.0065, FM["pearl"], 10)
+        # Weich anliegendes Haarvolumen
+        loft(hm, [
+            (0.0, 0.022, 0.052, 0.071, 0.072),
+            (0.0, 0.016, 0.105, 0.086, 0.095),
+            (0.0, 0.012, 0.158, 0.09, 0.102),
+            (0.0, 0.01, 0.202, 0.081, 0.093),
+            (0.0, 0.008, 0.226, 0.044, 0.052),
+        ], FM["hair_f"], seg=24)
+        # Feine anliegende Haarsträhnen in den Chignon
+        for k, ang in enumerate(np.linspace(-1.35, 1.35, 14)):
+            sa, ca = math.sin(ang), math.cos(ang)
+            lift = 0.042 * (1 - abs(ang) / 1.55)
+            pts = [
+                (sa * 0.082, -0.042 + 0.042 * abs(sa), 0.165 + lift),
+                (sa * 0.088, 0.022 + 0.02 * ca, 0.155 + 0.5 * lift),
+                (sa * 0.054, 0.088 + 0.01 * ca, 0.118 + 0.01 * math.cos(k)),
+                (sa * 0.018, 0.106, 0.088),
+            ]
+            tube(hm, pts, [0.012, 0.015, 0.014, 0.011], 8, FM["hair_f"], steps=4)
+        # Kompakter, eleganter geflochtener Chignon (symmetrisch und eng am Hinterkopf!)
+        for twist, rad_b, z_b, phase_b in ((0.0, 0.039, 0.088, 0.0), (0.25, 0.032, 0.101, 1.5), (-0.25, 0.029, 0.076, 3.0)):
+            loop = [(rad_b * math.cos(a), 0.109 + 0.018 * math.sin(a + phase_b), z_b + 0.025 * math.sin(a) + twist * 0.007 * math.cos(a))
+                    for a in np.linspace(0, 2 * math.pi, 19)]
+            tube(hm, loop, [0.0175] * 19, 8, FM["hair_f"])
+        for sx in (-1, 1):
+            tube(hm, [(sx * 0.05, 0.072, 0.068), (sx * 0.058, 0.054, 0.026), (sx * 0.052, 0.042, -0.01)], [0.0065, 0.005, 0.003], 6, FM["hair_f"], steps=4)
+        # Gebogener Gold-und-Perlen-Haarkamm über dem Chignon
+        comb = [(0.048 * math.sin(a), 0.116 + 0.014 * math.cos(a), 0.128 + 0.012 * math.cos(a)) for a in np.linspace(-1.05, 1.05, 13)]
+        tube(hm, comb, [0.0042] * 13, 6, FM["gold"])
+        for a in np.linspace(-0.85, 0.85, 7):
+            ball(hm, (0.049 * math.sin(a), 0.121 + 0.014 * math.cos(a), 0.132 + 0.013 * math.cos(a)), 0.0056 if abs(a) < 0.2 else 0.0042, FM["pearl"], 8)
     else:
-        face[1] = ((0, -0.155, 0.1), (0.028, 0.028, 0.026), NOSE)
-        face += [((0, 0.03, 0.175), (0.158, 0.152, 0.142), DARK_HAIR), ((0, 0.1, 0.07), (0.128, 0.075, 0.105), DARK_HAIR), ((0, -0.05, 0.235), (0.12, 0.09, 0.06), DARK_HAIR),
-                 ((-0.15, 0.0, 0.1), (0.02, 0.03, 0.04), SKIN), ((0.15, 0.0, 0.1), (0.02, 0.03, 0.04), SKIN)]
-    head = _part(name + " Kopf", face, 0.008, (0, 0, NECK), up)
+        loft(hm, [
+            (0.0, -0.018, 0.008, 0.044, 0.048),
+            (0.0, -0.014, 0.048, 0.07, 0.078),
+            (0.0, -0.006, 0.1, 0.084, 0.098),
+            (0.0, 0.0, 0.155, 0.088, 0.104),
+            (0.0, 0.004, 0.2, 0.08, 0.094),
+            (0.0, 0.006, 0.228, 0.046, 0.056),
+        ], FM["skin"], seg=24)
+        loft(hm, [(0, -0.098, 0.11, 0.013, 0.014), (0, -0.116, 0.095, 0.012, 0.012), (0, -0.1, 0.084, 0.014, 0.009)], FM["skin"], seg=10)
+        for sx in (-1, 1):
+            ball(hm, (sx * 0.087, 0.004, 0.112), (0.015, 0.022, 0.03), FM["skin"], 10)
+        # Gepflegter, natürlich in den Nacken auslaufender Herrenschnitt (ohne scharfe Topf-Kante!)
+        loft(hm, [
+            (0.0, 0.025, 0.026, 0.053, 0.045),
+            (0.0, 0.026, 0.058, 0.068, 0.068),
+            (0.0, 0.022, 0.098, 0.084, 0.088),
+            (0.0, 0.014, 0.148, 0.091, 0.102),
+            (0.0, 0.006, 0.195, 0.088, 0.103),
+            (0.0, -0.004, 0.226, 0.07, 0.084),
+            (0.0, -0.006, 0.24, 0.032, 0.04),
+        ], FM["hair_m"], seg=24)
+        # Sanft konturierte Deckhaar-Wellen (flach anliegend statt dicker Rippen)
+        for ang in np.linspace(-1.15, 1.15, 9):
+            sa, ca = math.sin(ang), math.cos(ang)
+            pts = [
+                (sa * 0.075, -0.052 + 0.028 * abs(sa), 0.188 + 0.036 * ca),
+                (sa * 0.085, 0.018 + 0.014 * ca, 0.188 + 0.028 * ca),
+                (sa * 0.068, 0.082 + 0.012 * ca, 0.125 + 0.018 * ca),
+                (sa * 0.05, 0.078, 0.064),
+            ]
+            tube(hm, pts, [0.009, 0.011, 0.01, 0.0065], 7, FM["hair_m"], steps=3)
+    head = smooth_part(name + " Kopf", hm, (0, 0, neck_z), up, subdiv=1)
+
+    # Feine Augen und dezenter Mund (im Dreiviertelprofil sichtbar)
+    ey_x, ey_y, ey_z = (0.032, -0.086, 0.118) if female else (0.035, -0.092, 0.124)
     for sx in (-1, 1):
         eye = Mesh()
-        ball(eye, (0, 0, 0), 0.0175, 0, 14)
-        ball(eye, (sx * 0.003 + 0.005, -0.014, 0.007), 0.005, 1, 6)
-        fig["eyes"].append(place(eye.build(name + " Auge", [BEAD, GLINT], (0, 1)), (sx * 0.056, -0.141, 0.14), parent=head))
-    smile, line = Mesh(), []
-    for t in np.linspace(-1, 1, 9):
-        x, z = 0.03 * t, 0.058 - 0.012 * (1 - t * t)
-        line.append((x, -0.155 * math.sqrt(1 - (x / 0.15) ** 2 - ((z - 0.13) / 0.155) ** 2) - 0.002, z))
-    tube(smile, line, [0.002] + [0.0045] * 7 + [0.002], 6)
-    place(smile.build(name + " Mund", [LIPS], (0,)), parent=head)
+        ball(eye, (0, 0, 0), 0.0095, FM["eye"], 12)
+        ball(eye, (sx * 0.002 + 0.0025, -0.008, 0.003), 0.0028, FM["glint"], 6)
+        fig["eyes"].append(place(eye.build(name + " Auge", FIG_MATS, FIG_SMOOTH), (sx * ey_x, ey_y, ey_z), parent=head))
+    smile = Mesh()
+    m_z, m_y = (0.064, -0.084) if female else (0.066, -0.09)
+    line = [(0.018 * t, m_y + 0.005 * t * t, m_z - 0.004 * (1 - t * t)) for t in np.linspace(-1, 1, 9)]
+    tube(smile, line, [0.0018] + [0.0036] * 7 + [0.0018], 6, FM["lip"])
+    place(smile.build(name + " Mund", FIG_MATS, FIG_SMOOTH), parent=head)
     fig["head"] = head
     return fig
 
 
-def sit(fig, f, x, y, z, heading, lean=(0, 0, 0), head=(0, 0, 0), arms=None, closed=0.0):
-    """Setzt die Figur ins Bild f. lean: Oberkörper (vor, zur Seite, gedreht), arms: je Arm (Schulter x, y, z, Ellbogen)."""
-    fig["root"].location, fig["root"].rotation_euler = (x, y, z), (0, 0, heading)
-    fig["up"].rotation_euler, fig["head"].rotation_euler = lean, head
-    for arm, (ax, ay, az, bend) in zip(fig["arms"], arms or [(-0.5, 0, 0.12, -1.1), (-0.5, 0, -0.12, -1.1)]):
-        arm["shoulder"].rotation_euler, arm["elbow"].rotation_euler = (ax, ay, az), (bend, 0, 0)
-    for eye in fig["eyes"]:
-        eye.scale = (1 + 0.12 * closed, 1, 1 - 0.84 * closed)
-        key(eye, "scale", f)
-    key(fig["root"], "location", f)
-    for ob in (fig["root"], fig["up"], fig["head"], *(p for arm in fig["arms"] for p in arm.values())):
-        key(ob, "rotation_euler", f)
-
-
-def mix3(a, b, t):
-    return tuple(np.asarray(a, float) * (1 - t) + np.asarray(b, float) * t)
-
-
-she, he = seated("Sie", True, 1.0), seated("Er", False, 1.1)
-
-# ---------------------------------------------------------------- Das Paar auf dem Sofa
-SOFA = (FIRE_X + 0.1, HY0 + 3.65)  # Mitte des Sofas vor dem Kamin
-SOFA_FACE = 0.0  # Drehung des Sofas: Es schaut zum Kamin nach -y
-REST = ((0.1, -0.35, -0.93), (-0.4, -0.88, -0.25))  # Arm im Schoß: Richtung von Oberarm und Unterarm (linker Arm, der rechte ist gespiegelt)
-
-
-def reach(upper, fore):
-    """Gelenkwinkel (Schulter x, y, z, Ellbogen) für einen Arm, dessen Oberarm nach upper und dessen Unterarm nach fore zeigt."""
-    u, w = Vector(upper).normalized(), Vector(fore).normalized()
-    c = max(min(u.dot(w), 0.9995), -0.9995)
+def _solve_arm_ik(fig, arm_idx, hand_world, pole_local):
+    """Exakte analytische 2-Gelenk-IK für einen Arm: berechnet exakte Schulter- und Ellbogenwinkel, sodass die Hand
+    präzise auf dem Weltpunkt hand_world landet (kein Durchdringen, kein steifes Abstehen)."""
+    up_mat = fig["root"].matrix_world @ Matrix.Translation(fig["up"].location) @ fig["up"].rotation_euler.to_matrix().to_4x4()
+    sx = -1 if arm_idx == 0 else 1
+    sh = Vector((sx * fig["sh_at"][0], fig["sh_at"][1], fig["sh_at"][2]))
+    target = up_mat.inverted() @ Vector(hand_world)
+    d = target - sh
+    l1, l2 = fig["l1"], fig["l2"]
+    dist = max(abs(l1 - l2) + 0.015, min(d.length, l1 + l2 - 0.008))
+    u_dir = d.normalized()
+    # Ebene der Armbeugung über den Polvektor bestimmen
+    p_dir = Vector(pole_local)
+    perp = p_dir - u_dir * p_dir.dot(u_dir)
+    if perp.length < 1e-4:
+        perp = Vector((sx, 0.4, -0.2)) - u_dir * Vector((sx, 0.4, -0.2)).dot(u_dir)
+    perp.normalize()
+    cos_a = max(-0.999, min(0.999, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)))
+    sin_a = math.sqrt(max(0.0, 1.0 - cos_a * cos_a))
+    elbow_pos = sh + u_dir * (l1 * cos_a) + perp * (l1 * sin_a)
+    u = (elbow_pos - sh).normalized()
+    w = (target - elbow_pos).normalized()
+    # Gelenk-Konvention: Oberarm zeigt entlang lokal -Z, Ellbogen dreht um lokal +X (negativer Winkel beugt nach vorn -Y)
+    c = max(-0.9995, min(0.9995, u.dot(w)))
     bend = -math.acos(c)
     v = (w - c * u) / math.sin(bend)
     e = Matrix((v.cross(-u), v, -u)).transposed().to_euler("XYZ")
     return (e.x, e.y, e.z, bend)
 
 
-def arm(a, b, t, via=None):
-    """Arm zwischen zwei Haltungen (je Oberarm, Unterarm), auf Wunsch im Bogen über eine dritte."""
-    if via is not None:
-        return reach(*(mix3(mix3(a[i], via[i], t), mix3(via[i], b[i], t), t) for i in range(2)))
-    return reach(mix3(a[0], b[0], t), mix3(a[1], b[1], t))
+def sit_ik(fig, f, x, y, z, heading, lean, head, hand_targets, poles, closed=0.0):
+    """Setzt die Figur ins Bild f und löst die beiden Arme über analytische 2-Gelenk-IK auf exakte Weltziele."""
+    fig["root"].location, fig["root"].rotation_euler = (x, y, z), (0, 0, heading)
+    fig["up"].rotation_euler, fig["head"].rotation_euler = lean, head
+    sc = fig["root"].scale[0]
+    fig["root"].matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(heading, 4, "Z") @ Matrix.Scale(sc, 4)
+    for idx, (arm_ob, target, pole) in enumerate(zip(fig["arms"], hand_targets, poles)):
+        ax, ay, az, bend = _solve_arm_ik(fig, idx, target, pole)
+        arm_ob["shoulder"].rotation_euler = (ax, ay, az)
+        arm_ob["elbow"].rotation_euler = (bend, 0, 0)
+    for eye in fig["eyes"]:
+        eye.scale = (1 + 0.1 * closed, 1, 1 - 0.85 * closed)
+        key(eye, "scale", f)
+    key(fig["root"], "location", f)
+    for ob in (fig["root"], fig["up"], fig["head"], *(p for a in fig["arms"] for p in a.values())):
+        key(ob, "rotation_euler", f)
 
 
-def flip(pose):
-    return tuple((-x, y, z) for x, y, z in pose)
+she, he = seated("Sie", True), seated("Er", False)
+
+# ---------------------------------------------------------------- Das Paar auf dem Sofa vor dem West-Kamin
+SOFA = (HX0 + 3.45, FIRE_Y)  # Mitte des Sofas vor dem Kamin an der Westwand (x = -1.95, y = 4.55)
+SOFA_FACE = -math.pi / 2  # Blick nach -x (Westen, zum Kamin); +lx liegt Richtung Süden (-y, Bogenfenster), -lx nach Norden (+y)
 
 
-def on_sofa(lx, ly=0.0):
-    """Ort auf dem Sofa: lx nach links der Sitzenden, ly nach hinten."""
+def on_sofa(lx, ly=0.0, lz=0.0):
+    """Weltkoordinaten relativ zur Sofamitte: lx nach links der Sitzenden (-y, Fenster), ly nach hinten (+x, Kamera), lz nach oben."""
     c, s = math.cos(SOFA_FACE), math.sin(SOFA_FACE)
-    return SOFA[0] + lx * c - ly * s, SOFA[1] + lx * s + ly * c
-
-
-def animate_couple(f, phase):
-    near = sm(EMBRACE[0], EMBRACE[0] + 34, f)  # sie rücken zusammen
-    turn = sm(EMBRACE[0] + 6, EMBRACE[1] - 6, f)  # vom Blick zum Fenster zueinander
-    hold = sm(EMBRACE[0] + 10, EMBRACE[1], f)  # sein Arm legt sich um sie
-    watch = 1 - turn
-    rock, rock2, breath = math.sin(phase), math.sin(phase + 0.9), math.sin(2 * phase)
-    gaze = 0.04 * math.sin(3 * phase + 1.0) * watch  # beim Zuschauen wandert der Blick ein wenig
-    closed = sm(EMBRACE[1] - 16, EMBRACE[1] - 2, f)
-    sway = 0.014 * rock * turn
-
-    # Sie sitzt rechts von ihm und lehnt sich an seine Schulter
-    x, y = on_sofa(-0.37 + 0.12 * near)
-    lean = (0.03 + 0.012 * breath, 0.03 + 0.2 * turn + sway, 0.3 * watch + 0.2 * turn)
-    head = (-0.1 * watch + 0.04 * turn, 0.3 * turn + 0.014 * rock2, 0.72 * watch + gaze + 0.25 * turn)
-    left = arm(REST, ((0.2, -0.5, -0.84), (0.75, -0.5, 0.45)), turn)  # ihre Hand liegt auf seiner Brust
-    right = reach(*flip(REST))
-    sit(she, f, x, y, F + SEAT, SOFA_FACE, lean, head, [right, left], max(closed, blink(f, 30, 121, 190)))
-
-    # Er legt den rechten Arm um sie und neigt den Kopf zu ihr
-    x, y = on_sofa(0.37 - 0.12 * near)
-    lean = (0.02 + 0.012 * breath, -0.02 - 0.08 * turn + sway, 0.3 * watch - 0.2 * turn)
-    head = (-0.1 * watch + 0.2 * turn, -0.18 * turn + 0.014 * rock2, 0.78 * watch + gaze - 0.5 * turn)
-    around = ((-0.92, 0.36, 0.1), (-0.75, -0.6, -0.28))
-    right = arm(flip(REST), around, hold, via=((-0.45, 0.75, 0.2), (-0.9, 0.3, 0.0)))
-    left = arm(REST, ((0.1, -0.5, -0.86), (-0.75, -0.6, -0.1)), turn)
-    sit(he, f, x, y, F + SEAT, SOFA_FACE, lean, head, [right, left], max(closed, blink(f, 64, 150)))
+    return np.array([SOFA[0] + lx * c - ly * s, SOFA[1] + lx * s + ly * c, F + SEAT + lz], float)
 
 
 def blink(f, *frames):
     return max(math.exp(-((f - b) / 2.2) ** 2) for b in frames)
+
+
+def animate_couple(f, phase):
+    """Zuerst schauen beide nach links (Süden) durch das Bogenfenster zum Feuerwerk. Während die Kamera um 90° zum
+    Kamin schwenkt (EMBRACE), rücken sie zusammen: Er legt den rechten Arm sanft über ihre Schulter (Hand ruht auf
+    ihrer äußeren Schulter/Stola), sie lehnt ihren Kopf an seine Schulter und legt die linke Hand auf seine Brust."""
+    near = sm(EMBRACE[0], EMBRACE[0] + 32, f)
+    turn = sm(EMBRACE[0] + 4, EMBRACE[1] - 4, f)
+    hold = sm(EMBRACE[0] + 8, EMBRACE[1], f)
+    watch = 1.0 - turn
+    rock, rock2, breath = math.sin(phase), math.sin(phase + 0.85), math.sin(2 * phase)
+    gaze = 0.035 * math.sin(3 * phase + 1.0) * watch
+    closed = sm(EMBRACE[1] - 14, EMBRACE[1], f)
+    sway = 0.011 * rock * turn
+
+    # Er sitzt links (näher zum Fenster, +lx), sie sitzt rechts von ihm (-lx)
+    he_lx = 0.27 - 0.075 * near
+    she_lx = -0.27 + 0.075 * near
+    he_pos = on_sofa(he_lx, 0.05, 0.0)
+    she_pos = on_sofa(she_lx, 0.06, 0.0)
+
+    # Ihr Oberkörper neigt sich sanft nach links zu seiner Schulter (+y-Roll = Neigung nach +lx/links)
+    she_lean = (0.04 + 0.01 * breath, 0.02 + 0.21 * turn + sway, 0.26 * watch + 0.14 * turn)
+    she_head = (-0.06 * watch + 0.05 * turn, 0.24 * turn + 0.012 * rock2, 0.68 * watch + gaze + 0.22 * turn)
+    # Seine Haltung: aufrecht und beschützend, neigt den Kopf zärtlich nach rechts an ihr Haar
+    he_lean = (0.02 + 0.01 * breath, -0.02 - 0.07 * turn + sway, 0.24 * watch - 0.16 * turn)
+    he_head = (-0.06 * watch + 0.12 * turn, -0.17 * turn + 0.012 * rock2, 0.72 * watch + gaze - 0.34 * turn)
+
+    # Exakte Welt-Handziele (weich interpoliert zwischen entspannter Haltung und Umarmung)
+    # Ihre Hände: Rechte Hand ruht entspannt im Schoß; linke Hand gleitet von Schoß an seine Brust/Schulter
+    she_r_hand = on_sofa(she_lx - 0.12, -0.22, 0.13)
+    she_l_rest = on_sofa(she_lx + 0.12, -0.22, 0.13)
+    she_l_hug = on_sofa(he_lx - 0.09, -0.14, 0.34)
+    she_l_hand = she_l_rest * (1 - turn) + she_l_hug * turn
+    sit_ik(she, f, she_pos[0], she_pos[1], she_pos[2], SOFA_FACE, she_lean, she_head,
+           [she_r_hand, she_l_hand], [(-0.7, 0.55, -0.25), (0.65, 0.45, -0.35)],
+           max(closed, blink(f, 34, 126, 194)))
+
+    # Seine Hände: Linke Hand ruht entspannt am Oberschenkel / leicht zu ihr gewandt;
+    # Rechter Arm (Index 0, sx=-1) legt sich im Bogen hinter ihren Schultern entlang und ruht genau auf ihrer äußeren Schulter!
+    he_l_rest = on_sofa(he_lx + 0.14, -0.24, 0.14)
+    he_l_hug = on_sofa(he_lx + 0.06, -0.26, 0.15)
+    he_l_hand = he_l_rest * (1 - turn) + he_l_hug * turn
+
+    he_r_rest = on_sofa(he_lx - 0.15, -0.24, 0.15)
+    he_r_mid = on_sofa(she_lx + 0.04, 0.19, 0.45)  # schwingt sauber hinter ihrem Rücken vorbei
+    he_r_hug = on_sofa(she_lx - 0.165, 0.02, 0.435)  # ruht weich genau auf ihrer äußeren Schulter/Stola
+    he_r_hand = (1 - hold) ** 2 * he_r_rest + 2 * (1 - hold) * hold * he_r_mid + hold ** 2 * he_r_hug
+    he_r_pole = (-0.32, 0.88, 0.02 * hold - 0.25 * (1 - hold))
+    sit_ik(he, f, he_pos[0], he_pos[1], he_pos[2], SOFA_FACE, he_lean, he_head,
+           [he_r_hand, he_l_hand], [he_r_pole, (0.48, 0.55, -0.58)],
+           max(closed, blink(f, 68, 152)))
 
 
 # ---------------------------------------------------------------- Materialien
@@ -742,7 +1081,7 @@ def castle():
     w0, w1, d0, d1 = WIN_X - WIN_HW, WIN_X + WIN_HW, DOOR_X - DOOR_HW, DOOR_X + DOOR_HW
 
     # ---- Hauptbau: Außenmauern mit den Öffnungen für Bogenfenster und Portal, Decke über dem Erdgeschoss
-    pierced(out, south, (MX0, MX1), (-2.0, H_TOP + 0.6), (-THICK, 0.0), [(w0, w1, WIN_SILL, WIN_SPRING, WIN_RISE), (d0, d1, F, DOOR_H, DOOR_RISE)], M["wall"])
+    pierced(out, south, (MX0, MX1), (-2.0, H_TOP + 0.6), (-THICK, 0.0), [(w0, w1, WIN_SILL, WIN_SPRING, WIN_RISE), (d0, d1, F, DOOR_H, DOOR_RISE)], M["wall"], steps=32)
     south.slab(out, (MX0, MX1), (H_TOP + 0.6, M_EAVE), (-THICK, 0.0), M["wall"])
     box(out, (MX0, MX1), (MY1 - THICK, MY1), (-2.0, M_EAVE), M["wall"])
     for x in ((MX0, MX0 + THICK), (MX1 - THICK, MX1)):
@@ -754,22 +1093,34 @@ def castle():
     band(out, (MX0, MX1), (MY0, MY1), (M_EAVE - 0.25, M_EAVE), 0.16, M["sand"])
     quoins(out, MX1, MY0, 1, -1, 1.0, M_EAVE - 0.25)
 
-    # Bogenfenster der Halle: Rahmen aus Sandstein, steinerne Pfosten und Kämpfer, dazwischen Bleisprossen ohne Glas
-    arch_band(out, south, w0, w1, WIN_SPRING, WIN_RISE, 0.34, (-THICK - 0.1, 0.12), M["dry"], seg=28, key=M["dry"])
-    for a, b in ((w0 - 0.34, w0), (w1, w1 + 0.34)):
+    # Bogenfenster der Halle: Rahmen aus Sandstein, viergeteilte dunkle Eichenpfosten und Kämpfer, Bleisprossen ohne Glas
+    arch_band(out, south, w0, w1, WIN_SPRING, WIN_RISE, 0.36, (-THICK - 0.1, 0.12), M["dry"], seg=28, key=M["dry"])
+    for a, b in ((w0 - 0.36, w0), (w1, w1 + 0.36)):
         south.slab(out, (a, b), (WIN_SILL - 0.1, WIN_SPRING), (0.0, 0.12), M["sand"])
-    south.slab(out, (w0 - 0.45, w1 + 0.45), (WIN_SILL - 0.24, WIN_SILL), (0.0, 0.24), M["sand"])
+    south.slab(out, (w0 - 0.46, w1 + 0.46), (WIN_SILL - 0.24, WIN_SILL), (0.0, 0.24), M["sand"])
     for u in np.arange(w0 + 0.5, w1, 1.0):
         ball(out, south.at(u, WIN_SILL + 0.02, 0.1), (0.52, 0.13, 0.07), M["snow"], 8)
-    for u in WIN_X + np.array([-1.74, -0.58, 0.58, 1.74]):
-        south.slab(out, (u - 0.07, u + 0.07), (WIN_SILL, arch_top(w0, w1, WIN_SPRING, WIN_RISE, u)), (-0.44, -0.26), M["dry"])
-    for v in (WIN_SILL + 1.45, WIN_SPRING):
-        south.slab(out, (w0, w1), (v - 0.06, v + 0.06), (-0.44, -0.26), M["dry"])
-    for u in np.arange(w0 + 0.29, w1 - 0.1, 0.29):
-        south.slab(out, (u - 0.011, u + 0.011), (WIN_SILL, arch_top(w0, w1, WIN_SPRING, WIN_RISE, u)), (-0.36, -0.335), M["iron"])
-    for v in np.arange(WIN_SILL + 0.3625, WIN_SPRING + WIN_RISE - 0.1, 0.3625):
-        half = WIN_HW * math.sqrt(max(1 - max(v - WIN_SPRING, 0) ** 2 / WIN_RISE ** 2, 0))
-        south.slab(out, (WIN_X - half, WIN_X + half), (v - 0.011, v + 0.011), (-0.36, -0.335), M["iron"])
+    # 4-teilige dunkle Eichen-Fensterteilung (wie im Kaminzimmer von Schlosshotel Kronberg), sauber innerhalb des Steinbogens gekappt
+    bay_w = (w1 - w0) / 4.0
+    aw0, aw1, ar = w0 + 0.16, w1 - 0.16, WIN_RISE - 0.14
+    for k in range(1, 4):
+        u = w0 + k * bay_w
+        top_u = arch_top(aw0, aw1, WIN_SPRING, ar, u)
+        south.slab(out, (u - 0.065, u + 0.065), (WIN_SILL, top_u), (-0.45, -0.25), M["door"])
+    for a, b in ((w0, w0 + 0.08), (w1 - 0.08, w1)):
+        south.slab(out, (a, b), (WIN_SILL, WIN_SPRING), (-0.45, -0.25), M["door"])
+    for v in (WIN_SILL + 1.4, WIN_SPRING):
+        south.slab(out, (w0, w1), (v - 0.06, v + 0.06), (-0.45, -0.25), M["door"])
+    for u in np.arange(w0 + bay_w / 4, w1 - 0.1, bay_w / 4):
+        if not (aw0 + 0.06 < u < aw1 - 0.06):
+            continue
+        top_u = arch_top(aw0, aw1, WIN_SPRING, ar, u) - 0.03
+        if top_u > WIN_SILL + 0.1:
+            south.slab(out, (u - 0.011, u + 0.011), (WIN_SILL, top_u), (-0.36, -0.335), M["iron"])
+    for v in np.arange(WIN_SILL + 0.35, WIN_SPRING + ar - 0.12, 0.35):
+        half = max(0.0, (WIN_HW - 0.22) * math.sqrt(max(1 - max(v - WIN_SPRING, 0) ** 2 / ar ** 2, 0)) - 0.05)
+        if half > 0.12:
+            south.slab(out, (WIN_X - half, WIN_X + half), (v - 0.011, v + 0.011), (-0.36, -0.335), M["iron"])
 
     # Fenster des Hauptbaus
     window(out, south, -7.7, 3.4, 1.1, 2.3, "dim")
@@ -804,7 +1155,7 @@ def castle():
         window(out, east, u, 9.9, 1.2, 2.6, bars=(1, 2))
     for x in (-7.4, 8.2, 11.4):
         dormer(out, x, 3.6, M_MID, M_PEAK, tan_m)
-    chimney(out, FIRE_X, MY0 + 1.1, M_EAVE - 0.5, M_EAVE + 8.0, 1.5, 0.95)  # der Schornstein des Kamins in der Halle
+    chimney(out, HX0 + 0.3, FIRE_Y, M_EAVE - 0.5, M_PEAK + 3.2, 1.5, 1.05)  # Schornstein des Kamins an der Westwand
     chimney(out, 4.6, M_MID - 1.6, M_EAVE, M_PEAK + 2.6, 1.2, 0.85, 2)
     chimney(out, 10.4, M_MID + 1.8, M_EAVE, M_PEAK + 3.0, 1.4, 0.9)
     chimney(out, TX1 + 1.1, 5.4, M_EAVE, M_PEAK + 5.6, 1.3, 1.0, 2)
@@ -1019,31 +1370,158 @@ tube(chain, [(DOOR_X, PY / 2, F + 4.25), (DOOR_X, PY / 2, F + 4.25 - 0.1)], [0.0
 place(chain.build("Kette", [IRON]))
 
 
-# ---------------------------------------------------------------- Kaminhalle und Vorhalle
-def picture(name, shade, mid, light):
-    """Nachgedunkeltes Ölbild: nur Farbwolken, kein Motiv."""
+# ---------------------------------------------------------------- Kaminhalle und Vorhalle (nach Vorbild Schlosshotel Kronberg)
+def portrait_mat(name, bg, mid, hi, kind="portrait", axis="y"):
+    """Malerisches altmeisterliches Ölgemälde oder klassisches Sepia-Relief mit feiner Pinsel- und Leinwandstruktur."""
     mat, _, _, bsdf = material(name)
     k = Nodes(mat.node_tree)
-    tex = k.noise(k.new("ShaderNodeTexCoord").outputs["Object"], 2.3, 4)
-    k.put(bsdf.inputs["Base Color"], k.ramp(tex, [(0.3, shade), (0.78, light), (0.55, mid)]))
-    bsdf.inputs["Roughness"].default_value = 0.45
+    coord = k.new("ShaderNodeTexCoord").outputs["Generated"]
+    x, y, z = k.xyz(coord)
+    h_coord = y if axis == "y" else x
+    dh = k.math("SUBTRACT", h_coord, 0.5)
+    dz = k.math("SUBTRACT", z, 0.54 if kind == "portrait" else 0.48)
+    rad = k.math("SQRT", k.math("ADD", k.math("MULTIPLY", dh, dh), k.math("MULTIPLY", dz, dz)))
+    vig = k.remap(rad, 0.1, 0.56, 0.82, 0.12)
+    coarse = k.noise(coord, 3.8 if kind == "portrait" else 5.2, 6)
+    detail = k.noise(coord, 14.0, 5)
+    weave = k.noise(coord, 75.0, 3)
+    paint = k.math("MULTIPLY_ADD", coarse, 0.58, k.math("MULTIPLY", detail, 0.28))
+    val = k.math("MULTIPLY_ADD", paint, 0.72, k.math("MULTIPLY", vig, 0.48))
+    k.put(bsdf.inputs["Base Color"], k.ramp(val, [(0.22, bg), (0.56, mid), (0.88, hi)]))
+    bsdf.inputs["Roughness"].default_value = 0.42 if kind == "portrait" else 0.58
+    k.bump(k.math("MULTIPLY_ADD", detail, 0.5, weave), 0.22 if kind == "portrait" else 0.42, 0.015, bsdf.inputs["Normal"])
+    return mat
+
+
+def tapestry_mat(name):
+    """Antiker Verdure-Wandteppich: tiefes Waldgrün, Indigoblau, Moos und gealtertes Gold mit feiner Webstruktur."""
+    mat, _, _, bsdf = material(name)
+    k = Nodes(mat.node_tree)
+    gen = k.new("ShaderNodeTexCoord").outputs["Generated"]
+    x, _, z = k.xyz(gen)
+    foliage = k.noise(gen, 5.5, 6)
+    fine = k.noise(gen, 42.0, 4)
+    # Dunkler Rahmen am Teppichrand
+    edge_x = k.math("ABSOLUTE", k.math("SUBTRACT", x, 0.5))
+    edge_z = k.math("ABSOLUTE", k.math("SUBTRACT", z, 0.5))
+    border = k.remap(k.math("MAXIMUM", edge_x, edge_z), 0.41, 0.45, 0.0, 1.0)
+    field = k.ramp(foliage, [(0.24, (0.015, 0.032, 0.055)), (0.48, (0.04, 0.085, 0.06)), (0.68, (0.14, 0.14, 0.065)), (0.86, (0.28, 0.22, 0.11))])
+    trim = k.ramp(fine, [(0.3, (0.06, 0.03, 0.02)), (0.7, (0.26, 0.18, 0.08))])
+    k.put(bsdf.inputs["Base Color"], k.mix(border, field, trim))
+    bsdf.inputs["Roughness"].default_value = 0.94
+    bsdf.inputs["Sheen Weight"].default_value = 0.72
+    k.bump(fine, 0.28, 0.015, bsdf.inputs["Normal"])
+    return mat
+
+
+def persian_rug_mat(name):
+    """Fein gewebter antiker Perserteppich: schieferblaues Feld, karmesinrotes Mittelmedaillon, cremefarbene Bordüre."""
+    mat, _, _, bsdf = material(name)
+    k = Nodes(mat.node_tree)
+    gen = k.new("ShaderNodeTexCoord").outputs["Generated"]
+    x, y, _ = k.xyz(gen)
+    dx = k.math("ABSOLUTE", k.math("SUBTRACT", x, 0.5))
+    dy = k.math("ABSOLUTE", k.math("SUBTRACT", y, 0.5))
+    # Bordüre am Außenrand
+    outer = k.math("MAXIMUM", dx, dy)
+    is_border = k.remap(outer, 0.36, 0.38, 0.0, 1.0)
+    is_stripe = k.remap(k.math("ABSOLUTE", k.math("SUBTRACT", outer, 0.42)), 0.0, 0.025, 1.0, 0.0)
+    # Rautenförmiges Zentralmedaillon
+    diamond = k.math("ADD", k.math("MULTIPLY", dx, 1.35), k.math("MULTIPLY", dy, 1.15))
+    is_med = k.remap(diamond, 0.24, 0.21, 0.0, 1.0)
+    is_core = k.remap(diamond, 0.12, 0.095, 0.0, 1.0)
+    # Feines florales Webmuster (symmetrisch gespiegelt)
+    sym = k.join(dx, dy, 0.5)
+    orn = k.noise(sym, 22.0, 6)
+    weave = k.noise(gen, 95.0, 3)
+    slate_field = k.ramp(orn, [(0.28, (0.014, 0.032, 0.062)), (0.62, (0.038, 0.072, 0.115)), (0.84, (0.24, 0.145, 0.075))])
+    red_med = k.ramp(orn, [(0.28, (0.12, 0.012, 0.018)), (0.66, (0.28, 0.036, 0.028)), (0.86, (0.42, 0.26, 0.12))])
+    cream_b = k.ramp(orn, [(0.3, (0.22, 0.16, 0.095)), (0.72, (0.38, 0.3, 0.19))])
+    c = k.mix(is_med, slate_field, red_med)
+    c = k.mix(is_core, c, cream_b)
+    c = k.mix(is_border, c, k.mix(is_stripe, red_med, cream_b))
+    k.put(bsdf.inputs["Base Color"], c)
+    bsdf.inputs["Roughness"].default_value = 0.95
+    bsdf.inputs["Sheen Weight"].default_value = 0.65
+    k.bump(k.math("MULTIPLY_ADD", orn, 0.4, weave), 0.25, 0.012, bsdf.inputs["Normal"])
+    return mat
+
+
+def fresco_hood_mat(name):
+    """Bemalte Kaminhaube nach dem Kronberger Vorbild: gealterter Ocker-Freskoputz mit dunkler Ziertafel und
+    klassischer warmer Ornamentik (ohne lesbare Schrift)."""
+    mat, _, _, bsdf = material(name)
+    k = Nodes(mat.node_tree)
+    gen = k.new("ShaderNodeTexCoord").outputs["Generated"]
+    x, y, z = k.xyz(gen)
+    # Hinweis: Kaminhaube liegt an der Westwand (y = Breite, z = Höhe)
+    dy = k.math("ABSOLUTE", k.math("SUBTRACT", y, 0.5))
+    patina = k.noise(gen, 4.5, 5)
+    fresco_fig = k.noise(k.join(dy, z, 0.2), 9.5, 5)
+    # Warmer, gedeckter Freskoputz (dunkel genug für gute Textlesbarkeit im Hochformat!)
+    base = k.ramp(patina, [(0.22, (0.11, 0.088, 0.052)), (0.55, (0.2, 0.155, 0.088)), (0.84, (0.28, 0.22, 0.125))])
+    # Klassische figurale Ocker-/Terrakotta-Malerei im unteren Mittelbereich der Haube
+    mural_zone = k.math("MULTIPLY", k.remap(dy, 0.34, 0.25, 0.0, 1.0), k.remap(z, 0.05, 0.18, 0.0, 1.0))
+    mural = k.ramp(fresco_fig, [(0.3, (0.09, 0.06, 0.032)), (0.62, (0.24, 0.15, 0.075)), (0.84, (0.36, 0.24, 0.11))])
+    col = k.mix(k.math("MULTIPLY", mural_zone, 0.55), base, mural)
+    k.put(bsdf.inputs["Base Color"], col)
+    bsdf.inputs["Roughness"].default_value = 0.84
+    k.bump(patina, 0.14, 0.02, bsdf.inputs["Normal"])
+    return mat
+
+
+def firebrick_mat(name):
+    """Gemauerter dunkler, rußgealterter roter Schamotte-Feuerraum (warm und historisch statt grell)."""
+    mat, _, _, bsdf = material(name)
+    k = Nodes(mat.node_tree)
+    pos = k.new("ShaderNodeNewGeometry").outputs["Position"]
+    p = k.xyz(pos)
+    brick = k.new("ShaderNodeTexBrick")
+    k.put(brick.inputs["Vector"], k.join(p[1], p[2], p[0]))
+    for s_name, val in (("Scale", 1.0), ("Mortar Size", 0.012), ("Mortar Smooth", 0.35), ("Brick Width", 0.22), ("Row Height", 0.075)):
+        brick.inputs[s_name].default_value = val
+    k.put(brick.inputs["Color1"], (0.065, 0.018, 0.01))
+    k.put(brick.inputs["Color2"], (0.115, 0.032, 0.016))
+    k.put(brick.inputs["Mortar"], (0.025, 0.018, 0.014))
+    soot = k.remap(p[2], F + 0.38, F + 1.25, 0.12, 0.88)
+    tex = k.noise(pos, 7.0, 5)
+    k.put(bsdf.inputs["Base Color"], k.mix(k.math("MULTIPLY_ADD", tex, 0.22, soot), brick.outputs["Color"], (0.01, 0.008, 0.007)))
+    bsdf.inputs["Roughness"].default_value = 0.94
+    k.bump(k.math("SUBTRACT", k.math("MULTIPLY", tex, 0.35), brick.outputs["Fac"]), 0.45, 0.025, bsdf.inputs["Normal"])
+    return mat
+
+
+def damask_mat(name, dark, light):
+    """Gemusterter Damast-Polsterstoff mit zartem Seidenglanz."""
+    mat, _, _, bsdf = material(name)
+    k = Nodes(mat.node_tree)
+    coord = k.new("ShaderNodeTexCoord").outputs["Object"]
+    pat = k.noise(coord, 18.0, 5)
+    fine = k.noise(coord, 48.0, 3)
+    k.put(bsdf.inputs["Base Color"], k.ramp(pat, [(0.34, dark), (0.68, light)]))
+    bsdf.inputs["Roughness"].default_value = 0.85
+    bsdf.inputs["Sheen Weight"].default_value = 0.85
+    k.bump(k.math("MULTIPLY_ADD", pat, 0.6, fine), 0.16, 0.01, bsdf.inputs["Normal"])
     return mat
 
 
 def checker(name):
-    """Schachbrett aus hellem und schwarzem Marmor, über Eck verlegt."""
+    """Polierter Schachbrett-Marmorboden über Eck mit feiner Marmoräderung und spiegelnder Politur."""
     mat, _, _, bsdf = material(name)
     k = Nodes(mat.node_tree)
     pos = k.new("ShaderNodeNewGeometry").outputs["Position"]
     p = k.xyz(pos)
     node = k.new("ShaderNodeTexChecker")
-    node.inputs["Scale"].default_value = 1.1
+    node.inputs["Scale"].default_value = 1.15
     k.put(node.inputs["Vector"], k.join(k.math("ADD", p[0], p[1]), k.math("SUBTRACT", p[0], p[1]), 0.5))
-    vein = k.noise(pos, 6.0, 6)
-    white = k.ramp(vein, [(0.35, (0.24, 0.225, 0.2)), (0.7, (0.44, 0.42, 0.37))])
-    black = k.ramp(vein, [(0.3, (0.012, 0.012, 0.014)), (0.75, (0.06, 0.06, 0.065))])
+    vein = k.noise(pos, 5.5, 6)
+    white = k.ramp(vein, [(0.32, (0.28, 0.27, 0.245)), (0.72, (0.5, 0.48, 0.44))])
+    black = k.ramp(vein, [(0.28, (0.01, 0.011, 0.014)), (0.76, (0.055, 0.058, 0.068))])
     k.put(bsdf.inputs["Base Color"], k.mix(node.outputs["Fac"], white, black))
-    bsdf.inputs["Roughness"].default_value = 0.2
+    bsdf.inputs["Roughness"].default_value = 0.16
+    if "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = 0.35
+        bsdf.inputs["Coat Roughness"].default_value = 0.12
     return mat
 
 
@@ -1054,10 +1532,10 @@ def flame_material(name, strength):
     k = Nodes(mat.node_tree)
     k.n.clear()
     h = k.xyz(k.new("ShaderNodeTexCoord").outputs["Object"])[2]
-    color = k.ramp(h, [(0.0, (1.0, 0.6, 0.18)), (1.0, (0.5, 0.02, 0.0)), (0.3, (1.0, 0.34, 0.04)), (0.65, (1.0, 0.12, 0.01))])
+    color = k.ramp(h, [(0.0, (1.0, 0.62, 0.2)), (1.0, (0.5, 0.02, 0.0)), (0.3, (1.0, 0.36, 0.045)), (0.65, (1.0, 0.12, 0.01))])
     fire, clear, both, out = (k.new(kind) for kind in ("ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeAddShader", "ShaderNodeOutputMaterial"))
     k.put(fire.inputs["Color"], color)
-    edge = k.math("POWER", k.math("SUBTRACT", 1.0, k.new("ShaderNodeLayerWeight").outputs["Facing"]), 1.6)  # zum Rand hin dünner
+    edge = k.math("POWER", k.math("SUBTRACT", 1.0, k.new("ShaderNodeLayerWeight").outputs["Facing"]), 1.6)
     k.put(fire.inputs["Strength"], k.math("MULTIPLY", k.math("MULTIPLY", k.remap(h, 0.05, 1.0, 1.0, 0.0), edge), strength))
     k.put(both.inputs[0], clear.outputs[0]), k.put(both.inputs[1], fire.outputs[0])
     k.put(out.inputs["Surface"], both.outputs[0])
@@ -1066,247 +1544,541 @@ def flame_material(name, strength):
     return mat
 
 
-PLASTER_IN = mottled("Wandputz", (0.3, 0.2, 0.085), (0.43, 0.3, 0.135), 1.6, 0.08, 0.85)
-STONE_IN = mottled("Werkstein", (0.2, 0.17, 0.13), (0.34, 0.3, 0.23), 4.0, 0.3, 0.8)
-FRESCO = mottled("Kaminhaube", (0.2, 0.2, 0.11), (0.42, 0.36, 0.19), 3.2, 0.1, 0.8)
-WOOD = mottled("Nussbaum", (0.03, 0.014, 0.007), (0.085, 0.04, 0.018), 3.0, 0.25, 0.55, (6, 6, 0.6))
-BEAMWOOD = mottled("Deckenbalken", (0.028, 0.016, 0.009), (0.075, 0.04, 0.02), 2.0, 0.3, 0.6, (5, 0.5, 5))
-LEATHER = mottled("Leder", (0.19, 0.055, 0.018), (0.36, 0.13, 0.045), 9.0, 0.35, 0.36)
-VELVET = plain("Samt", (0.1, 0.006, 0.014), 1.0, sheen=0.7)
-MARBLE = mottled("Marmor", (0.008, 0.06, 0.035), (0.1, 0.3, 0.2), 5.0, 0.0, 0.12)
-RUG_RED = mottled("Teppich rot", (0.2, 0.012, 0.02), (0.42, 0.06, 0.04), 26.0, 0.2, 1.0, sheen=0.5)
-RUG_BLUE = mottled("Teppich blau", (0.02, 0.035, 0.1), (0.06, 0.1, 0.2), 26.0, 0.2, 1.0, sheen=0.5)
-RUG_CREAM = mottled("Teppich hell", (0.5, 0.4, 0.26), (0.7, 0.6, 0.42), 26.0, 0.2, 1.0, sheen=0.5)
-CANVAS = [picture("Bild 1", (0.02, 0.018, 0.015), (0.1, 0.06, 0.03), (0.35, 0.24, 0.13)), picture("Bild 2", (0.015, 0.03, 0.035), (0.06, 0.09, 0.07), (0.32, 0.3, 0.2)),
-          picture("Bild 3", (0.03, 0.02, 0.012), (0.14, 0.07, 0.03), (0.4, 0.3, 0.2))]
-SHADE = plain("Lampenschirm", (1.0, 0.66, 0.34), 1, 0, 1.5)
-SOOT = plain("Ruß", (0.012, 0.01, 0.01), 0.95)
-FIREBRICK = mottled("Schamotte", (0.02, 0.009, 0.006), (0.06, 0.024, 0.013), 8.0, 0.4, 0.95)
+PLASTER_IN = mottled("Wandputz", (0.28, 0.21, 0.115), (0.4, 0.31, 0.175), 1.8, 0.09, 0.86)
+STONE_IN = mottled("Werkstein", (0.24, 0.205, 0.155), (0.39, 0.34, 0.265), 3.8, 0.32, 0.8)
+FRESCO = fresco_hood_mat("Kaminhaube Fresko")
+TABLET = mottled("Freskotafel", (0.022, 0.042, 0.058), (0.048, 0.078, 0.095), 8.0, 0.08, 0.65)
+WOOD = mottled("Nussbaum", (0.026, 0.012, 0.006), (0.078, 0.036, 0.016), 3.2, 0.24, 0.46, (6, 6, 0.6))
+BEAMWOOD = mottled("Deckenbalken", (0.022, 0.012, 0.007), (0.062, 0.032, 0.015), 2.2, 0.28, 0.56, (5, 0.5, 5))
+LEATHER = mottled("Leder Cognac", (0.14, 0.042, 0.014), (0.31, 0.105, 0.035), 10.0, 0.28, 0.32)
+DAMASK_RED = damask_mat("Damast Rot", (0.11, 0.008, 0.015), (0.28, 0.028, 0.038))
+VELVET_TEAL = damask_mat("Samt Petrol", (0.012, 0.052, 0.068), (0.035, 0.115, 0.135))
+PILLOW_GOLD = damask_mat("Kissen Brokat", (0.36, 0.24, 0.09), (0.62, 0.45, 0.2))
+MARBLE = mottled("Marmor Grün", (0.007, 0.055, 0.032), (0.09, 0.26, 0.17), 5.2, 0.04, 0.11)
+BLACK_MARBLE = mottled("Marmor Schwarz", (0.008, 0.009, 0.011), (0.035, 0.038, 0.044), 6.0, 0.0, 0.15)
+PERSIAN = persian_rug_mat("Perserteppich")
+RUG_RED = mottled("Läufer Rot", (0.24, 0.012, 0.02), (0.4, 0.038, 0.035), 32.0, 0.18, 0.96, sheen=0.55)
+RUG_BLUE = mottled("Läufer Blau", (0.015, 0.035, 0.09), (0.042, 0.075, 0.15), 32.0, 0.18, 0.96, sheen=0.55)
+RUG_CREAM = mottled("Franse Hell", (0.48, 0.39, 0.27), (0.65, 0.55, 0.39), 28.0, 0.15, 0.95, sheen=0.4)
+TAPESTRY = tapestry_mat("Verdure Wandteppich")
+CANVAS = [
+    portrait_mat("Porträt 1", (0.018, 0.014, 0.012), (0.18, 0.095, 0.042), (0.62, 0.43, 0.25), "portrait", "y"),
+    portrait_mat("Porträt 2", (0.016, 0.02, 0.024), (0.14, 0.095, 0.06), (0.56, 0.41, 0.24), "portrait", "y"),
+    portrait_mat("Relief Sepia", (0.04, 0.028, 0.018), (0.18, 0.135, 0.082), (0.48, 0.38, 0.25), "relief", "y"),
+]
+CANVAS_X = [
+    portrait_mat("Porträt 1 X", (0.018, 0.014, 0.012), (0.18, 0.095, 0.042), (0.62, 0.43, 0.25), "portrait", "x"),
+    portrait_mat("Porträt 2 X", (0.016, 0.02, 0.024), (0.14, 0.095, 0.06), (0.56, 0.41, 0.24), "portrait", "x"),
+    portrait_mat("Relief Sepia X", (0.04, 0.028, 0.018), (0.18, 0.135, 0.082), (0.48, 0.38, 0.25), "relief", "x"),
+]
+SHADE = plain("Lampenschirm", (1.0, 0.72, 0.42), 0.9, 0, 1.45)
+SHADE_WARM = plain("Lampenschirm Warm", (1.0, 0.52, 0.24), 0.9, 0, 1.35)
+SOOT = plain("Ruß", (0.012, 0.01, 0.01), 0.94)
+CAST_IRON = plain("Gusseisen", (0.018, 0.017, 0.018), 0.42, 0.85)
+FIREBRICK = firebrick_mat("Schamotte")
 LOG = mottled("Scheit", (0.02, 0.012, 0.008), (0.12, 0.06, 0.03), 14.0, 0.6, 0.9, (1, 6, 6))
-GREEN = plain("Tannengrün", (0.012, 0.06, 0.025), 0.8)
-BULB = plain("Lichterkette", (1.0, 0.66, 0.3), 1, 0, 16)
-PORCELAIN = mottled("Porzellan", (0.04, 0.1, 0.38), (0.72, 0.78, 0.85), 16.0, 0.0, 0.15)
-WAX = plain("Kerze", (0.85, 0.76, 0.6), 0.6, 0, 0.3)
-EMBER = plain("Glut", (1.0, 0.22, 0.02), 1, 0, 5)
-FACE_GOLD = plain("Zifferblatt innen", (1.0, 0.9, 0.7), 0.5, 0, 0.8)
-BLOSSOM = plain("Orchidee", (0.85, 0.5, 0.66), 0.6, sheen=0.5)
-LEAF = plain("Blatt", (0.03, 0.12, 0.04), 0.5)
-CURTAIN = plain("Vorhang", (0.11, 0.006, 0.014), 1.0, sheen=0.6)
-SILVER = plain("Silber", (0.62, 0.6, 0.56), 0.28, 0.0)
-SEKT = plain("Sekt", (0.95, 0.72, 0.3), 0.1, 0, 0.7)
-BOTTLE = plain("Flasche", (0.01, 0.05, 0.02), 0.12)
+WICKER = mottled("Weidenkorb", (0.14, 0.075, 0.028), (0.32, 0.19, 0.085), 24.0, 0.45, 0.85, (1, 1, 5))
+GREEN = plain("Tannengrün", (0.01, 0.055, 0.022), 0.82)
+BULB = plain("Lichterkette", (1.0, 0.68, 0.32), 1, 0, 13)
+PORCELAIN = mottled("Delfter Porzellan", (0.03, 0.085, 0.34), (0.76, 0.8, 0.86), 14.0, 0.04, 0.12)
+VITRINE_GLASS = plain("Vitrinenglas", (0.12, 0.14, 0.16), 0.08, 0.05)
+CRYSTAL = plain("Kristall", (1.0, 0.94, 0.82), 0.08, 0.25, 0.85)
+BRONZE = plain("Bronze", (0.08, 0.055, 0.032), 0.32, 0.88)
+WAX = plain("Kerze", (0.86, 0.78, 0.62), 0.55, 0, 0.32)
+EMBER = plain("Glut", (1.0, 0.22, 0.02), 1, 0, 5.5)
+FACE_GOLD = plain("Zifferblatt innen", (0.95, 0.84, 0.6), 0.45, 0, 0.65)
+BLOSSOM = plain("Orchidee", (0.86, 0.52, 0.68), 0.55, sheen=0.55)
+ROSE_WHITE = plain("Winterrose", (0.92, 0.86, 0.78), 0.55, sheen=0.45)
+LEAF = plain("Blatt", (0.028, 0.11, 0.038), 0.48)
+CURTAIN = plain("Samt Weinrot", (0.12, 0.008, 0.016), 0.92, sheen=0.75)
+SILVER = plain("Silber", (0.72, 0.71, 0.68), 0.18, 0.95)
+SEKT = plain("Sekt", (0.98, 0.78, 0.35), 0.08, 0, 0.55)
+BOTTLE = plain("Flasche", (0.012, 0.055, 0.02), 0.1)
+BOOK_RED = plain("Lederbuch", (0.16, 0.022, 0.024), 0.55)
 FLOOR = checker("Marmorboden")
-FIRE = flame_material("Kaminfeuer", 1.7)
-FIRE_GLOW = flame_material("Feuerschein", 0.55)
+FIRE = flame_material("Kaminfeuer", 2.2)
+FIRE_GLOW = flame_material("Feuerschein", 0.65)
+
 H = dict(plaster=0, stone=1, wood=2, beam=3, brass=4, soot=5, brick=6, green=7, bulb=8, vase=9, iron=10, wax=11, flame=12, curtain=13, ember=14,
-         gold=15, red=16, blue=17, cream=18, canvas0=19, canvas1=20, canvas2=21, log=22, dial=23, orchid=24, leaf=25, marble=26, fresco=27)
+         gold=15, red=16, blue=17, cream=18, canvas0=19, canvas1=20, canvas2=21, log=22, dial=23, orchid=24, leaf=25, marble=26, fresco=27,
+         tablet=28, persian=29, tapestry=30, cast=31, wicker=32, bronze=33, bmarble=34, silver=35, crystal=36, shade=37, shade_w=38, rose=39)
 HALL_MATS = [PLASTER_IN, STONE_IN, WOOD, BEAMWOOD, BRASS, SOOT, FIREBRICK, GREEN, BULB, PORCELAIN, IRON, WAX, FLAME, CURTAIN, EMBER, GOLD, RUG_RED, RUG_BLUE,
-             RUG_CREAM, *CANVAS, LOG, FACE_GOLD, BLOSSOM, LEAF, MARBLE, FRESCO]
-HALL_SMOOTH = (H["brass"], H["green"], H["bulb"], H["vase"], H["wax"], H["flame"], H["curtain"], H["ember"], H["log"], H["orchid"], H["leaf"])
-FIRE_U = -FIRE_X  # die Südwand zählt von innen gesehen nach rechts, also gegen x
-FIRE_B0, FIRE_B1, FIRE_O0, FIRE_O1, FIRE_OH, FIRE_DEEP = FIRE_U - 1.75, FIRE_U + 1.75, FIRE_U - 0.95, FIRE_U + 0.95, F + 1.35, 0.55
+             RUG_CREAM, *CANVAS, LOG, FACE_GOLD, BLOSSOM, LEAF, MARBLE, FRESCO, TABLET, PERSIAN, TAPESTRY, CAST_IRON, WICKER, BRONZE, BLACK_MARBLE,
+             SILVER, CRYSTAL, SHADE, SHADE_WARM, ROSE_WHITE]
+HALL_SMOOTH = (H["brass"], H["green"], H["bulb"], H["vase"], H["wax"], H["flame"], H["curtain"], H["ember"], H["log"], H["orchid"], H["leaf"],
+               H["wicker"], H["bronze"], H["silver"], H["crystal"], H["shade"], H["shade_w"], H["rose"])
+FIRE_B0, FIRE_B1 = FIRE_Y - 1.62, FIRE_Y + 1.62
+FIRE_O0, FIRE_O1, FIRE_OH, FIRE_DEEP = FIRE_Y - 0.92, FIRE_Y + 0.92, F + 1.42, 0.64
 
 
-def painting(out, wall, u, v, w, h, canvas):
-    """Bild im Goldrahmen."""
-    wall.slab(out, (u - w / 2, u + w / 2), (v - h / 2, v + h / 2), (0.0, 0.04), H[canvas])
-    for a, b, c, d in ((u - w / 2 - 0.1, u + w / 2 + 0.1, v + h / 2, v + h / 2 + 0.1), (u - w / 2 - 0.1, u + w / 2 + 0.1, v - h / 2 - 0.1, v - h / 2),
-                       (u - w / 2 - 0.1, u - w / 2, v - h / 2, v + h / 2), (u + w / 2, u + w / 2 + 0.1, v - h / 2, v + h / 2)):
-        wall.slab(out, (a, b), (c, d), (0.0, 0.08), H["gold"])
+def painting(out, wall, u, v, w, h, canvas, ornate=True):
+    """Ölgemälde als eigenes Leinwand-Objekt mit korrekter Wand-Achse im tief profilierten Goldrahmen."""
+    cm = Mesh()
+    wall.slab(cm, (u - w / 2, u + w / 2), (v - h / 2, v + h / 2), (0.0, 0.032), 0)
+    idx_c = int(canvas[-1])
+    mat_c = CANVAS_X[idx_c] if abs(wall.right[0]) > 0.5 else CANVAS[idx_c]
+    place(cm.build("Gemälde", [mat_c]))
+    # Äußerer gestufter Prunkrahmen
+    for pad, depth, mat in ((0.125, 0.088, "gold"), (0.065, 0.066, "brass"), (0.025, 0.052, "gold")):
+        for a, b, c, d in (
+            (u - w / 2 - pad, u + w / 2 + pad, v + h / 2 + pad - 0.045, v + h / 2 + pad),
+            (u - w / 2 - pad, u + w / 2 + pad, v - h / 2 - pad, v - h / 2 - pad + 0.045),
+            (u - w / 2 - pad, u - w / 2 - pad + 0.045, v - h / 2 - pad, v + h / 2 + pad),
+            (u + w / 2 + pad - 0.045, u + w / 2 + pad, v - h / 2 - pad, v + h / 2 + pad),
+        ):
+            wall.slab(out, (a, b), (c, d), (0.0, depth), H[mat])
+    if ornate:
+        for su in (-1, 1):
+            for sv in (-1, 1):
+                ball(out, wall.at(u + su * (w / 2 + 0.09), v + sv * (h / 2 + 0.09), 0.085), 0.045, H["gold"], 10)
+        ball(out, wall.at(u, v + h / 2 + 0.16, 0.07), (0.14, 0.14, 0.065), H["gold"], 12)
+        ball(out, wall.at(u, v + h / 2 + 0.22, 0.075), 0.045, H["brass"], 10)
 
 
-def rug(out, cx, cy, w, d):
-    """Teppich mit dunkler Bordüre, hellem Band, rotem Feld und einem Medaillon."""
-    for i, (inset, mat) in enumerate(((0.0, "blue"), (0.22, "cream"), (0.34, "red"))):
-        box(out, (cx - w / 2 + inset, cx + w / 2 - inset), (cy - d / 2 + inset, cy + d / 2 - inset), (F, F + 0.012 + 0.003 * i), H[mat])
-    ball(out, (cx, cy, F + 0.012), (w * 0.2, d * 0.2, 0.008), H["blue"], 16)
-    ball(out, (cx, cy, F + 0.014), (w * 0.12, d * 0.12, 0.008), H["cream"], 16)
+def wainscoting(out, wall, u0, u1, h=1.25):
+    """Dunkle Nussbaum-Wandvertäfelung mit Sockelleiste, profiliertem Kranz und echten Kassettenfeldern."""
+    wall.slab(out, (u0, u1), (F, F + h), (0.0, 0.036), H["wood"])
+    wall.slab(out, (u0, u1), (F, F + 0.16), (0.036, 0.062), H["wood"])
+    wall.slab(out, (u0, u1), (F + h - 0.06, F + h + 0.05), (0.036, 0.078), H["wood"])
+    wall.slab(out, (u0, u1), (F + h + 0.05, F + h + 0.085), (0.0, 0.095), H["wood"])
+    n_pan = max(1, int(round((u1 - u0) / 0.72)))
+    pw = (u1 - u0) / n_pan
+    for k in range(n_pan):
+        a, b = u0 + k * pw + 0.08, u0 + (k + 1) * pw - 0.08
+        if b - a < 0.2:
+            continue
+        wall.slab(out, (a, b), (F + 0.24, F + h - 0.16), (0.036, 0.056), H["wood"])
+        wall.slab(out, (a + 0.055, b - 0.055), (F + 0.295, F + h - 0.215), (0.056, 0.068), H["wood"])
 
 
-def candle(out, p, high=0.16, radius=0.028):
-    """Kerze mit Flamme auf dem Punkt p."""
+def sconce(out, lights, wall, u, v, energy=26, reach=5.5):
+    """Dreiarmiger geschwungener Messing-Wandleuchter mit Kerzen und warmem Schein."""
+    c = wall.at(u, v, 0.025)
+    disc(out, wall, u, v, 0.12, 0.022, H["brass"], 14)
+    ball(out, wall.at(u, v, 0.035), (0.06, 0.06, 0.14), H["gold"], 10)
+    for du, dn in ((-0.16, 0.17), (0.0, 0.23), (0.16, 0.17)):
+        tip = wall.at(u + du, v + 0.05, dn)
+        mid = wall.at(u + du * 0.55, v - 0.07, dn * 0.55)
+        tube(out, [c, mid, tip], [0.011, 0.009, 0.009], 6, H["brass"], steps=4)
+        lathe(out, [(0.018, 0.0), (0.038, 0.025)], tip, 8, H["brass"])
+        candle(out, tip + UP * 0.025, 0.125, 0.013)
+    lights.append((tuple(wall.at(u, v + 0.28, 0.36)), energy, reach, False))
+
+
+def persian_rug(out, cx, cy, w, d):
+    """Antiker Perserteppich als eigenes Objekt (damit das symmetrische Medaillon- und Bordürenmuster exakt sitzt!)."""
+    rm = Mesh()
+    box(rm, (cx - w / 2, cx + w / 2), (cy - d / 2, cy + d / 2), (F, F + 0.015), 0)
+    place(rm.build("Perserteppich", [PERSIAN]))
+    for sx in (-1, 1):
+        box(out, (cx + sx * w / 2, cx + sx * (w / 2 + 0.07)), (cy - d / 2 + 0.04, cy + d / 2 - 0.04), (F, F + 0.006), H["cream"])
+
+
+def runner_rug(out, x0, x1, y0, y1, along_x=True):
+    """Karmesinroter Teppichläufer mit breiter schieferblauer Bordüre (wie im Kronberger Kaminzimmer)."""
+    box(out, (x0, x1), (y0, y1), (F, F + 0.011), H["blue"])
+    if along_x:
+        box(out, (x0, x1), (y0 + 0.2, y1 - 0.2), (F, F + 0.015), H["red"])
+    else:
+        box(out, (x0 + 0.2, x1 - 0.2), (y0, y1), (F, F + 0.015), H["red"])
+
+
+def candle(out, p, high=0.16, radius=0.026):
+    """Kerze mit Tropfrand und leuchtender Flamme auf dem Punkt p."""
     p = np.asarray(p, float)
-    tube(out, [p, p + UP * high], [radius, radius], 8, H["wax"])
-    ball(out, p + UP * (high + 0.035), (0.013, 0.013, 0.032), H["flame"], 8)
+    tube(out, [p, p + UP * high], [radius, radius * 0.96], 10, H["wax"])
+    ball(out, p + UP * (high + 0.034), (0.012, 0.012, 0.032), H["flame"], 8)
+
+
+def delft_jar(out, c, scale=1.0):
+    """Blau-weiße Delfter Deckelvase (Baluster-Ingwergefäß mit Kuppeldeckel und Knauf)."""
+    s = scale
+    lathe(out, [
+        (0.065 * s, 0.0), (0.08 * s, 0.04 * s), (0.135 * s, 0.14 * s), (0.142 * s, 0.24 * s),
+        (0.082 * s, 0.34 * s), (0.068 * s, 0.37 * s), (0.095 * s, 0.39 * s),
+        (0.088 * s, 0.44 * s), (0.035 * s, 0.48 * s), (0.022 * s, 0.51 * s), (0.0, 0.53 * s),
+    ], c, 14, H["vase"])
 
 
 def orchid(out, c, seed):
+    """Feine blühende Topf-Orchidee mit geschwungenen Rispen und mehrblättrigen Blüten."""
     r = np.random.default_rng(seed)
     c = np.asarray(c, float)
-    lathe(out, [(0.07, 0.0), (0.1, 0.14), (0.105, 0.15), (0.0, 0.15)], c, 10, H["vase"])
-    for k in range(4):
-        a = k * 1.6 + r.uniform(0, 1)
-        ball(out, c + np.array([0.09 * math.cos(a), 0.09 * math.sin(a), 0.18]), (0.04 + 0.08 * abs(math.cos(a)), 0.04 + 0.08 * abs(math.sin(a)), 0.016), H["leaf"], 8)
-    a = r.uniform(0, 6.28)
-    d = np.array([math.cos(a), math.sin(a) * 0.4, 0])
-    stem = [c + UP * 0.15, c + UP * 0.42 + d * 0.03, c + UP * 0.6 + d * 0.13, c + UP * 0.64 + d * 0.26]
-    tube(out, stem, [0.006] * 4, 4, H["leaf"], steps=5)
-    for t in np.linspace(0.45, 1.0, 6):
-        p = c + UP * (0.15 + 0.49 * t ** 0.6) + d * 0.26 * t ** 2.2
-        ball(out, p + r.normal(0, 0.015, 3), (0.04, 0.04, 0.03), H["orchid"], 8)
+    lathe(out, [(0.07, 0.0), (0.105, 0.13), (0.11, 0.15), (0.0, 0.15)], c, 12, H["vase"])
+    for k in range(5):
+        a = k * 1.26 + r.uniform(0, 0.5)
+        ball(out, c + np.array([0.09 * math.cos(a), 0.09 * math.sin(a), 0.17]), (0.038 + 0.07 * abs(math.cos(a)), 0.038 + 0.07 * abs(math.sin(a)), 0.014), H["leaf"], 8)
+    for stem_i in range(2):
+        a = r.uniform(0, 6.28) + stem_i * 2.4
+        d = np.array([math.cos(a), math.sin(a) * 0.45, 0])
+        h_s = 0.56 if stem_i == 0 else 0.44
+        stem = [c + UP * 0.15, c + UP * (0.15 + h_s * 0.55) + d * 0.03, c + UP * (0.15 + h_s * 0.92) + d * 0.14, c + UP * (0.15 + h_s) + d * 0.25]
+        tube(out, stem, [0.005] * 4, 5, H["leaf"], steps=5)
+        for t in np.linspace(0.48, 1.0, 5):
+            p = c + UP * (0.15 + h_s * t ** 0.65) + d * 0.25 * t ** 2.0
+            for pet in range(3):
+                pa = pet * 2.09 + stem_i
+                ball(out, p + np.array([0.018 * math.cos(pa), 0.018 * math.sin(pa), 0.008 * math.sin(pa)]), (0.024, 0.022, 0.016), H["orchid"], 6)
+
+
+def stone_pier(out, wall, u0, u1, z0, z1):
+    """Rustizierter Sandstein-Wandpfeiler mit abwechselnd vorstehenden Eckquadern (wie am Kronberger Kamin)."""
+    wall.slab(out, (u0, u1), (z0, z1), (0.0, 0.11), H["stone"])
+    for k, z in enumerate(np.arange(z0 + 0.05, z1 - 0.35, 0.42)):
+        pad = 0.05 if k % 2 == 0 else 0.0
+        wall.slab(out, (u0 - pad, u1 + pad), (z, z + 0.34), (0.0, 0.145 if k % 2 == 0 else 0.115), H["stone"])
 
 
 def hall():
-    """Liefert das Netz der beiden Räume und ihre Lichter (Ort, Stärke, Reichweite, Schatten)."""
+    """Baut die detailreiche Kaminhalle (nach Vorbild Schlosshotel Kronberg) und die Vorhalle.
+    Liefert das Netz und die Lichter (Ort, Stärke, Reichweite, Schatten)."""
     out, lights = Mesh(), []
-    west, north = Wall((HX0, 0, 0), (0, 1, 0)), Wall((0, HY1, 0), (1, 0, 0))  # u ist y, u ist x
-    east, inside = Wall((HX1, 0, 0), (0, -1, 0)), Wall((0, HY0, 0), (-1, 0, 0))  # u ist -y, u ist -x
+    west, north = Wall((HX0, 0, 0), (0, 1, 0)), Wall((0, HY1, 0), (1, 0, 0))
+    east, inside = Wall((HX1, 0, 0), (0, -1, 0)), Wall((0, HY0, 0), (-1, 0, 0))
     w0, w1 = WIN_X - WIN_HW, WIN_X + WIN_HW
+    # Korridorbogen im nördlichen Teil der Westwand (rechts vom Kamin, wie im Original!)
+    CA0, CA1, CA_SP, CA_RISE = 9.05, 10.75, F + 2.55, 0.85
 
-    # ---- Wände, Balkendecke, Bogen zur Vorhalle
-    west.slab(out, (HY0, HY1), (F, H_TOP), (-0.3, 0.0), H["plaster"])
-    north.slab(out, (HX0, HX1), (F, H_TOP), (-0.3, 0.0), H["plaster"])
-    pierced(out, east, (-HY1, -HY0), (F, H_TOP), (-0.3, 0.0), [(-ARCH_Y - ARCH_HW, -ARCH_Y + ARCH_HW, F, ARCH_SPRING, ARCH_RISE)], H["plaster"])
-    pierced(out, inside, (-HX1, -HX0), (F, H_TOP), (0.0, 0.03), [(-w1, -w0, WIN_SILL, WIN_SPRING, WIN_RISE)], H["plaster"])
-    arch_band(out, east, -ARCH_Y - ARCH_HW, -ARCH_Y + ARCH_HW, ARCH_SPRING, ARCH_RISE, 0.28, (-0.34, 0.04), H["stone"], seg=16, key=H["stone"])
-    for a, b in ((-ARCH_Y - ARCH_HW - 0.28, -ARCH_Y - ARCH_HW), (-ARCH_Y + ARCH_HW, -ARCH_Y + ARCH_HW + 0.28)):
-        east.slab(out, (a, b), (F, ARCH_SPRING), (-0.34, 0.04), H["stone"])
-    box(out, (HX0, HX1), (HY0, HY1), (H_TOP, H_TOP + 0.3), H["beam"])
-    for x in np.arange(HX0 + 0.85, HX1, 1.45):
-        box(out, (x - 0.12, x + 0.12), (HY0, HY1), (H_TOP - 0.3, H_TOP), H["beam"])
-    for y in (HY0 + 3.3, HY0 + 6.6):
-        box(out, (HX0, HX1), (y - 0.16, y + 0.16), (H_TOP - 0.44, H_TOP), H["beam"])
-    for wall, spans in ((west, [(HY0, HY1)]), (north, [(HX0, HX1)]), (east, [(-HY1, -ARCH_Y - ARCH_HW - 0.28), (-ARCH_Y + ARCH_HW + 0.28, -HY0)])):  # Vertäfelung
-        for span in spans:
-            wall.slab(out, span, (F, F + 1.2), (0.0, 0.04), H["wood"])
-            wall.slab(out, span, (F + 1.2, F + 1.27), (0.0, 0.07), H["wood"])
-            wall.slab(out, span, (F, F + 0.2), (0.04, 0.06), H["wood"])
+    # ---- Wände, Korridordurchgang, Kassettendecke auf Steinkonsolen
+    pierced(out, west, (HY0, HY1), (F, H_TOP), (-0.34, 0.0), [(CA0, CA1, F, CA_SP, CA_RISE)], H["plaster"])
+    north.slab(out, (HX0, HX1), (F, H_TOP), (-0.32, 0.0), H["plaster"])
+    pierced(out, east, (-HY1, -HY0), (F, H_TOP), (-0.32, 0.0), [(-ARCH_Y - ARCH_HW, -ARCH_Y + ARCH_HW, F, ARCH_SPRING, ARCH_RISE)], H["plaster"])
+    pierced(out, inside, (-HX1, -HX0), (F, H_TOP), (0.0, 0.03), [(-w1, -w0, WIN_SILL, WIN_SPRING, WIN_RISE)], H["plaster"], steps=32)
 
-    # ---- Bogenfenster von innen: Gewände, Fensterbank mit Orchideen und Kerzen, schwere Vorhänge
-    for a, b in ((-w1 - 0.3, -w1), (-w0, -w0 + 0.3)):
-        inside.slab(out, (a, b), (WIN_SILL - 0.1, WIN_SPRING), (0.03, 0.1), H["stone"])
-    inside.slab(out, (-w1 - 0.3, -w0 + 0.3), (F + 0.22, WIN_SILL - 0.03), (0.03, 0.2), H["wood"])
-    box(out, (w0, w1), (0.46, HY0 + 0.26), (WIN_SILL - 0.03, WIN_SILL + 0.04), H["wood"])
-    for i, x in enumerate((WIN_X - 2.0, WIN_X + 0.2, WIN_X + 2.1)):
-        orchid(out, (x, 0.68, WIN_SILL + 0.04), 5 + i)
-    for i, x in enumerate((WIN_X - 2.55, WIN_X - 1.2, WIN_X - 0.75, WIN_X + 1.15, WIN_X + 1.5, WIN_X + 2.6)):
-        candle(out, (x, 0.74 + 0.05 * (i % 2), WIN_SILL + 0.04), 0.12 + 0.05 * (i % 3), 0.032)
-    for x in (WIN_X - 1.5, WIN_X + 1.6):
-        lights.append(((x, 0.95, WIN_SILL + 0.4), 9, 3.5, False))
-    rod = WIN_SPRING + WIN_RISE + 0.4
-    for side, edge in ((-1, w0), (1, w1)):
-        for i in range(4 if side < 0 else 2):
-            x, y = edge + side * (0.14 + 0.17 * i), HY0 + 0.17 + 0.05 * (i % 2)
-            tube(out, [(x, y, F + 0.04), (x + side * 0.03, y, F + 2.6), (x, y, rod)], [0.105, 0.085, 0.09], 8, H["curtain"])
-    tube(out, [(w0 - 0.85, HY0 + 0.19, rod), (HX1 - 0.03, HY0 + 0.19, rod)], [0.03, 0.03], 8, H["brass"])
-    for x in (w0 - 0.85,):
-        ball(out, (x, HY0 + 0.19, rod), 0.06, H["brass"], 8)
+    # Ostbogen zur Vorhalle (rustizierter Sandstein + Schlussstein-Schild)
+    arch_band(out, east, -ARCH_Y - ARCH_HW, -ARCH_Y + ARCH_HW, ARCH_SPRING, ARCH_RISE, 0.3, (-0.36, 0.06), H["stone"], seg=18, key=H["stone"])
+    for a, b in ((-ARCH_Y - ARCH_HW - 0.3, -ARCH_Y - ARCH_HW), (-ARCH_Y + ARCH_HW, -ARCH_Y + ARCH_HW + 0.3)):
+        east.slab(out, (a, b), (F, ARCH_SPRING), (-0.36, 0.06), H["stone"])
 
-    # ---- Kamin an der Südwand links vom Fenster: Gewände und Sims aus Werkstein, darüber die Haube mit einem Kranz
-    fp = inside
+    # Westlicher Korridorbogen + vertiefter Holz-Korridor + farbiges Adelswappen über dem Bogen!
+    arch_band(out, west, CA0, CA1, CA_SP, CA_RISE, 0.28, (-0.38, 0.07), H["stone"], seg=18, key=H["stone"])
+    stone_pier(out, west, CA0 - 0.34, CA0, F, CA_SP + 0.1)
+    stone_pier(out, west, CA1, CA1 + 0.34, F, CA_SP + 0.1)
+    # Korridor-Nische sauber hinter der Westwand (x = HX0 - 2.8 .. HX0 - 0.36, durchstößt die Westwand nie!)
+    CX0 = HX0 - 2.8
+    box(out, (CX0, HX0 - 0.36), (8.6, 8.78), (F, F + 4.3), H["plaster"])
+    box(out, (CX0, HX0 - 0.36), (11.02, 11.2), (F, F + 4.3), H["plaster"])
+    box(out, (CX0, HX0 - 0.36), (8.6, 11.2), (F + 4.2, F + 4.45), H["beam"])
+    box(out, (CX0, CX0 + 0.15), (8.6, 11.2), (F, F + 4.3), H["wood"])
+    for y0, y1 in ((9.1, 9.82), (9.98, 10.7)):
+        for z0, z1 in ((F + 0.25, F + 1.3), (F + 1.48, F + 2.75)):
+            box(out, (CX0 + 0.15, CX0 + 0.21), (y0, y1), (z0, z1), H["wood"])
+    # Farbige Wappenkartusche über dem Korridorbogen (sauber modelliert, Schild + Helmzier)
+    cu, cv = (CA0 + CA1) / 2, CA_SP + CA_RISE + 0.72
+    ball(out, west.at(cu, cv, 0.05), (0.06, 0.34, 0.42), H["gold"], 16)
+    for du0, du1, dv0, dv1, mat_k in ((-0.19, 0.0, 0.0, 0.24, "red"), (0.0, 0.19, 0.0, 0.24, "blue"), (-0.19, 0.0, -0.24, 0.0, "blue"), (0.0, 0.19, -0.24, 0.0, "red")):
+        west.slab(out, (cu + du0, cu + du1), (cv + dv0, cv + dv1), (0.06, 0.12), H[mat_k])
+    ball(out, west.at(cu, cv + 0.4, 0.07), (0.065, 0.16, 0.12), H["gold"], 14)
+    lights.append(((HX0 - 1.4, 9.9, F + 3.4), 14, 4.8, False))  # sanftes, gedämpftes Tiefenlicht im Korridor
+
+    # Dunkle Kassettendecke mit eng gestellten Querträgern, Längsrippen und geschnitzten Steinkonsolen
+    box(out, (HX0, HX1), (HY0, HY1), (H_TOP, H_TOP + 0.32), H["beam"])
+    beam_xs = np.arange(HX0 + 0.55, HX1 - 0.2, 1.12)
+    for x in beam_xs:
+        box(out, (x - 0.11, x + 0.11), (HY0, HY1), (H_TOP - 0.34, H_TOP), H["beam"])
+        box(out, (x - 0.15, x + 0.15), (HY0, HY1), (H_TOP - 0.08, H_TOP), H["beam"])  # Deckenprofil
+        # Gestufte Steinkonsolen an Nord- und Südwand unter jedem Balken
+        for y_wall, sy in ((HY0, 1), (HY1, -1)):
+            if y_wall == HY0 and w0 - 0.3 < x < w1 + 0.3:
+                continue
+            box(out, (x - 0.13, x + 0.13), (y_wall, y_wall + sy * 0.34), (H_TOP - 0.52, H_TOP - 0.34), H["stone"])
+            box(out, (x - 0.1, x + 0.1), (y_wall, y_wall + sy * 0.2), (H_TOP - 0.72, H_TOP - 0.52), H["stone"])
+    for y in np.arange(HY0 + 2.1, HY1 - 1.2, 2.25):
+        box(out, (HX0, HX1), (y - 0.14, y + 0.14), (H_TOP - 0.42, H_TOP), H["beam"])
+    # Umlaufendes dunkles Holzkranzgesims unter der Decke
+    for x0, x1, y0, y1 in ((HX0, HX0 + 0.12, HY0, HY1), (HX1 - 0.12, HX1, HY0, HY1), (HX0, HX1, HY0, HY0 + 0.12), (HX0, HX1, HY1 - 0.12, HY1)):
+        box(out, (x0, x1), (y0, y1), (H_TOP - 0.34, H_TOP), H["beam"])
+
+    # Profilierte Kassetten-Wandvertäfelung
+    wainscoting(out, west, HY0, 2.35, 1.25)
+    wainscoting(out, west, 6.75, CA0 - 0.34, 1.25)
+    wainscoting(out, north, HX0, 1.9, 1.25)
+    wainscoting(out, north, 3.55, HX1, 1.25)
+    wainscoting(out, east, -HY1, -ARCH_Y - ARCH_HW - 0.3, 1.25)
+    wainscoting(out, east, -ARCH_Y + ARCH_HW + 0.3, -HY0, 1.25)
+    wainscoting(out, inside, -w0 + 0.35, -HX0, 1.25)
+    wainscoting(out, inside, -HX1, -w1 - 0.35, 1.25)
+
+    # ---- Bogenfenster von innen (Südwand): rustiziertes Sandsteingewände, dunkle Eichensprossen, Orchideen, Kerzen
+    arch_band(out, inside, -w1, -w0, WIN_SPRING, WIN_RISE, 0.34, (0.02, 0.12), H["stone"], seg=26, key=H["stone"])
+    stone_pier(out, inside, -w1 - 0.36, -w1, WIN_SILL - 0.12, WIN_SPRING + 0.15)
+    stone_pier(out, inside, -w0, -w0 + 0.36, WIN_SILL - 0.12, WIN_SPRING + 0.15)
+    # Vertäfelte Brüstung und breite Eichen-Fensterbank
+    wainscoting(out, inside, -w1 - 0.34, -w0 + 0.34, WIN_SILL - F - 0.08)
+    box(out, (w0 - 0.12, w1 + 0.12), (0.42, HY0 + 0.28), (WIN_SILL - 0.04, WIN_SILL + 0.045), H["wood"])
+    for i, x in enumerate((WIN_X - 2.05, WIN_X + 0.1, WIN_X + 2.05)):
+        orchid(out, (x, 0.72, WIN_SILL + 0.045), 11 + i)
+    for i, x in enumerate((WIN_X - 2.48, WIN_X - 1.15, WIN_X - 0.72, WIN_X + 1.08, WIN_X + 1.48, WIN_X + 2.48)):
+        c_p = (x, 0.78 + 0.04 * (i % 2), WIN_SILL + 0.045)
+        lathe(out, [(0.042, 0.0), (0.015, 0.02), (0.036, 0.045)], c_p, 8, H["brass"])
+        candle(out, (c_p[0], c_p[1], c_p[2] + 0.045), 0.11 + 0.045 * (i % 3), 0.026)
+    for x in (WIN_X - 1.4, WIN_X + 1.4):
+        lights.append(((x, 1.0, WIN_SILL + 0.42), 10, 3.6, False))
+
+    # Geschnitzter 4-flügeliger dunkler Holz-Paravent rechts neben dem Fenster (wie im Original!)
+    pv_pts = [(3.45, 1.15), (3.12, 1.52), (3.42, 1.95), (3.12, 2.38), (3.35, 2.75)]
+    for (x0, y0), (x1, y1) in zip(pv_pts[:-1], pv_pts[1:]):
+        dx, dy = x1 - x0, y1 - y0
+        ln = math.hypot(dx, dy)
+        pw = Wall((x0, y0, 0), (dx / ln, dy / ln, 0))
+        pw.slab(out, (0.0, ln), (F, F + 2.1), (-0.018, 0.018), H["wood"])
+        pw.slab(out, (0.06, ln - 0.06), (F + 0.12, F + 1.45), (-0.028, 0.028), H["wood"])
+        for u_bar in np.linspace(0.1, ln - 0.1, 4):
+            pw.slab(out, (u_bar - 0.012, u_bar + 0.012), (F + 1.48, F + 2.02), (-0.012, 0.012), H["wood"])
+
+    # ---- MONUMENTALER RENAISSANCE-KAMIN AN DER WESTWAND (90° versetzt, nach Vorbild Schlosshotel Kronberg!)
+    fp = west
     b0, b1, o0, o1, oh, deep = FIRE_B0, FIRE_B1, FIRE_O0, FIRE_O1, FIRE_OH, FIRE_DEEP
+    # Flankierende hohe rustizierte Sandstein-Wandpfeiler links und rechts vom Kamin
+    stone_pier(out, fp, b0 - 0.58, b0, F, H_TOP - 0.32)
+    stone_pier(out, fp, b1, b1 + 0.58, F, H_TOP - 0.32)
+
+    # Kaminwangen und Sturz aus hellem Werkstein
     for a, b in ((b0, o0), (o1, b1)):
-        fp.slab(out, (a, b), (F, oh + 0.45), (0.0, deep), H["stone"])
-    fp.slab(out, (o0, o1), (oh, oh + 0.45), (0.0, deep), H["stone"])
-    fp.slab(out, (b0 - 0.16, b1 + 0.16), (oh + 0.45, oh + 0.58), (0.0, deep + 0.24), H["stone"])
-    fp.slab(out, (b0 - 0.08, b1 + 0.08), (oh + 0.37, oh + 0.45), (0.0, deep + 0.12), H["stone"])
-    for u in (o0 - 0.34, o1 + 0.34):
-        fp.slab(out, (u - 0.16, u + 0.16), (oh - 0.25, oh + 0.37), (deep, deep + 0.16), H["stone"])
-        fp.slab(out, (u - 0.16, u + 0.16), (F, F + 0.32), (deep, deep + 0.1), H["stone"])
-        fp.slab(out, (u - 0.11, u + 0.11), (F + 0.32, oh - 0.25), (deep, deep + 0.05), H["stone"])
-    for v in (oh + 0.05, oh + 0.33):  # Fries: zwei feine Leisten, dazwischen kleine vergoldete Rosetten
-        fp.slab(out, (o0 - 0.1, o1 + 0.1), (v, v + 0.035), (deep, deep + 0.025), H["stone"])
-    for u in np.linspace(o0 + 0.1, o1 - 0.1, 9):
-        disc(out, fp, u, oh + 0.2, 0.045, deep + 0.014, H["gold"], 8)
-    fp.slab(out, (o0, o1), (F, oh), (0.0, 0.05), H["brick"])
+        fp.slab(out, (a, b), (F, oh + 0.48), (0.0, deep), H["stone"])
+    fp.slab(out, (o0, o1), (oh, oh + 0.48), (0.0, deep), H["stone"])
+    # Kräftige architektonisch gestufte Renaissance-Konsolen und kannelierte Pfeiler (saubere Steinmetzarbeit, keine groben Kugeln!)
+    for u in (o0 - 0.35, o1 + 0.35):
+        fp.slab(out, (u - 0.23, u + 0.23), (F, F + 0.28), (deep, deep + 0.16), H["stone"])
+        fp.slab(out, (u - 0.2, u + 0.2), (F + 0.28, F + 0.36), (deep, deep + 0.13), H["stone"])
+        fp.slab(out, (u - 0.18, u + 0.18), (F + 0.36, oh - 0.36), (deep, deep + 0.09), H["stone"])
+        for k in (-0.1, -0.033, 0.033, 0.1):  # vier feine Kanneluren
+            fp.slab(out, (u + k - 0.016, u + k + 0.016), (F + 0.4, oh - 0.4), (deep + 0.09, deep + 0.118), H["stone"])
+        # Gestufte Voluten-Konsole mit profiliertem Kapitell und vergoldeter Zierrosette
+        fp.slab(out, (u - 0.19, u + 0.19), (oh - 0.36, oh - 0.14), (deep, deep + 0.15), H["stone"])
+        fp.slab(out, (u - 0.21, u + 0.21), (oh - 0.14, oh + 0.1), (deep, deep + 0.2), H["stone"])
+        fp.slab(out, (u - 0.23, u + 0.23), (oh + 0.1, oh + 0.36), (deep, deep + 0.25), H["stone"])
+        fp.slab(out, (u - 0.14, u + 0.14), (oh - 0.06, oh + 0.28), (deep + 0.25, deep + 0.28), H["stone"])
+        disc(out, fp, u, oh + 0.12, 0.065, deep + 0.285, H["gold"], 16)
+    # Relief-Fries mit sauber profilierten Kassetten, Mittelkartusche und echtem Zahnschnitt-Gesims (28 Dentils!)
+    for v0, v1, n1 in ((oh + 0.02, oh + 0.07, deep + 0.09), (oh + 0.36, oh + 0.43, deep + 0.15), (oh + 0.43, oh + 0.56, deep + 0.3)):
+        fp.slab(out, (b0 - 0.18, b1 + 0.18), (v0, v1), (0.0, n1), H["stone"])
+    fp.slab(out, (o0 - 0.04, o1 + 0.04), (oh + 0.07, oh + 0.36), (deep, deep + 0.04), H["stone"])
+    # Zentrale geschnitzte Renaissance-Kartusche + gerahmte Relief-Kassetten im Fries
+    fp.slab(out, (FIRE_Y - 0.22, FIRE_Y + 0.22), (oh + 0.1, oh + 0.33), (deep + 0.04, deep + 0.095), H["stone"])
+    disc(out, fp, FIRE_Y, oh + 0.215, 0.095, deep + 0.1, H["gold"], 20)
+    for du0, du1 in ((-0.82, -0.32), (0.32, 0.82)):
+        fp.slab(out, (FIRE_Y + du0, FIRE_Y + du1), (oh + 0.12, oh + 0.31), (deep + 0.04, deep + 0.075), H["stone"])
+        fp.slab(out, (FIRE_Y + du0 + 0.05, FIRE_Y + du1 - 0.05), (oh + 0.16, oh + 0.27), (deep + 0.075, deep + 0.09), H["stone"])
+    for u in np.linspace(b0 - 0.1, b1 + 0.1, 28):  # Zahnschnitt unter der Simsplatte
+        fp.slab(out, (u - 0.032, u + 0.032), (oh + 0.37, oh + 0.43), (deep + 0.13, deep + 0.23), H["stone"])
+
+    # Feuerraum: rotes Ziegelmauerwerk, dunkle Herdplatte, schräge gusseiserne Haube innen, geschmiedetes Funkengitter
+    fp.slab(out, (o0, o1), (F, oh), (0.0, 0.08), H["brick"])
     for u in (o0, o1):
-        fp.slab(out, (u - 0.015, u + 0.015), (F, oh), (0.0, deep - 0.02), H["soot"])
+        fp.slab(out, (u - 0.02, u + 0.02), (F, oh), (0.0, deep - 0.02), H["brick"])
     fp.slab(out, (o0, o1), (oh - 0.02, oh), (0.0, deep - 0.02), H["soot"])
-    fp.slab(out, (o0 - 0.5, o1 + 0.5), (F, F + 0.05), (0.0, deep + 0.7), H["soot"])
-    hb = oh + 0.58
-    hood_n = lambda v: deep + (0.22 - deep) * (v - hb) / (H_TOP - hb)  # noqa: E731
-    out.add([fp.at((b0 + 0.12, b1 - 0.12)[a] if b == 0 else (FIRE_U - 0.9, FIRE_U + 0.9)[a], (hb, H_TOP)[b], (0.0, hood_n((hb, H_TOP)[b]))[c])
-             for a in (0, 1) for b in (0, 1) for c in (0, 1)], CUBE, H["fresco"])
-    for sx in (-1, 1):  # Kanten der Haube aus Werkstein
-        out.add([fp.at(FIRE_U + sx * ((1.63, 0.9)[b] - (0.0, 0.2)[a]), (hb, H_TOP)[b], hood_n((hb, H_TOP)[b]) + (-0.05, 0.04)[c])
+    fp.slab(out, (b0 - 0.18, b1 + 0.18), (F, F + 0.045), (0.0, deep + 0.65), H["bmarble"])  # dunkle Herdplatte
+    # Schräge schwarze Gusseisen-Haube oben im Feuerraum (ikonisches Detail aus dem Foto!)
+    out.add([fp.at((o0 + 0.08, o1 - 0.08)[a], (oh - 0.36, oh - 0.02)[b], (0.28, deep - 0.02)[b] + (0.0, 0.035)[c])
+             for a in (0, 1) for b in (0, 1) for c in (0, 1)], CUBE, H["cast"])
+    fp.slab(out, (o0 + 0.08, o1 - 0.08), (oh - 0.4, oh - 0.35), (0.25, deep - 0.02), H["cast"])
+    # Ornamentales schmiedeeisernes Kamingitter / Feuerkorb mit S-Schnörkeln
+    for u in np.linspace(o0 + 0.18, o1 - 0.18, 9):
+        fp.slab(out, (u - 0.011, u + 0.011), (F + 0.05, F + 0.56), (deep - 0.04, deep - 0.01), H["cast"])
+    for v in (F + 0.12, F + 0.52):
+        fp.slab(out, (o0 + 0.14, o1 - 0.14), (v - 0.012, v + 0.012), (deep - 0.04, deep - 0.01), H["cast"])
+    for du in (-0.36, 0.0, 0.36):  # geschwungene Schmiedeeisen-Schnörkel in der Mitte
+        ring = [fp.at(FIRE_Y + du + 0.11 * math.cos(a), F + 0.34 + 0.13 * math.sin(a), deep - 0.02) for a in np.linspace(0, 2 * math.pi, 13)]
+        tube(out, ring, [0.01] * 13, 5, H["cast"])
+    for u in (FIRE_Y - 0.56, FIRE_Y + 0.56):  # Feuerböcke mit Messingkugeln
+        fp.slab(out, (u - 0.022, u + 0.022), (F + 0.05, F + 0.14), (0.14, deep + 0.12), H["cast"])
+        fp.slab(out, (u - 0.022, u + 0.022), (F + 0.05, F + 0.64), (deep + 0.07, deep + 0.12), H["cast"])
+        ball(out, fp.at(u, F + 0.69, deep + 0.095), 0.052, H["brass"], 10)
+    # Holzscheite und reiches Glutbett
+    for n, v, half, r_, skew in ((0.2, F + 0.21, 0.72, 0.088, 0.04), (0.4, F + 0.21, 0.66, 0.082, -0.05), (0.31, F + 0.36, 0.6, 0.076, 0.07), (0.26, F + 0.44, 0.48, 0.064, -0.06)):
+        tube(out, [fp.at(FIRE_Y - half, v, n - skew), fp.at(FIRE_Y, v + 0.015, n), fp.at(FIRE_Y + half, v, n + skew)], [r_, r_ * 1.06, r_ * 0.94], 8, H["log"], ridges=0.14, seed=n * 11)
+    balls(out, [fp.at(FIRE_Y + rng.uniform(-0.62, 0.62), F + rng.uniform(0.06, 0.3), rng.uniform(0.14, 0.46)) for _ in range(56)], 0.036, H["ember"])
+
+    # Hohe trapezförmige Fresko-Kaminhaube als eigenes Objekt (damit das Fresko-Muster exakt 0..1 sitzt!)
+    hb = oh + 0.56
+    hood_n = lambda v: deep + (0.22 - deep) * (v - hb) / (H_TOP - 0.32 - hb)  # noqa: E731
+    hood_w = lambda v: 1.54 + (0.82 - 1.54) * (v - hb) / (H_TOP - 0.32 - hb)  # noqa: E731
+    hm_hood = Mesh()
+    hm_hood.add([fp.at(FIRE_Y + (-1, 1)[a] * hood_w((hb, H_TOP - 0.32)[b]), (hb, H_TOP - 0.32)[b], (0.0, hood_n((hb, H_TOP - 0.32)[b]))[c])
+                 for a in (0, 1) for b in (0, 1) for c in (0, 1)], CUBE, 0)
+    place(hm_hood.build("Kaminhaube", [FRESCO]))
+    for sx in (-1, 1):  # profilierte Werkstein-Kanten der Haube
+        out.add([fp.at(FIRE_Y + sx * (hood_w((hb, H_TOP - 0.32)[b]) - (0.0, 0.16)[a]), (hb, H_TOP - 0.32)[b], hood_n((hb, H_TOP - 0.32)[b]) + (-0.04, 0.045)[c])
                  for a in (0, 1) for b in (0, 1) for c in (0, 1)], CUBE, H["stone"])
-    fp.slab(out, (b0 + 0.12, b1 - 0.12), (hb, hb + 0.14), (0.0, deep + 0.05), H["stone"])
-    wc = F + 3.75
-    for a, b, c, d in ((-0.95, 0.95, wc + 0.86, wc + 0.9), (-0.95, 0.95, wc - 0.9, wc - 0.86), (-0.95, -0.91, wc - 0.9, wc + 0.9), (0.91, 0.95, wc - 0.9, wc + 0.9)):
-        out.add([fp.at(FIRE_U + (a, b)[i], (c, d)[j], hood_n((c, d)[j]) + (0.0, 0.03)[k]) for i in (0, 1) for j in (0, 1) for k in (0, 1)], CUBE, H["gold"])
-    ring = [fp.at(FIRE_U + 0.52 * math.cos(a), wc + 0.52 * math.sin(a), hood_n(wc + 0.52 * math.sin(a)) + 0.08) for a in np.linspace(0, 2 * math.pi, 25)]
-    tube(out, ring, [0.09] * 25, 8, H["green"], ridges=0.4)
-    balls(out, [fp.at(FIRE_U + 0.52 * math.cos(a) + rng.uniform(-0.04, 0.04), wc + 0.52 * math.sin(a) + rng.uniform(-0.04, 0.04), hood_n(wc + 0.52 * math.sin(a)) + 0.17)
-                for a in np.linspace(0, 2 * math.pi, 20, endpoint=False)], 0.02, H["bulb"])
-    for du in (-0.11, 0.11):  # rote Schleife
-        ball(out, fp.at(FIRE_U + du, wc - 0.52, hood_n(wc - 0.52) + 0.18), (0.03, 0.11, 0.07), H["curtain"], 8)
-    # Im Feuerraum: Feuerböcke, Scheite, Glut
-    for u in (FIRE_U - 0.5, FIRE_U + 0.5):
-        fp.slab(out, (u - 0.02, u + 0.02), (F + 0.05, F + 0.14), (0.12, deep + 0.1), H["iron"])
-        fp.slab(out, (u - 0.02, u + 0.02), (F + 0.05, F + 0.62), (deep + 0.06, deep + 0.1), H["iron"])
-        ball(out, fp.at(u, F + 0.66, deep + 0.08), 0.05, H["brass"], 8)
-    for n, v, half, r_, skew in ((0.2, F + 0.22, 0.72, 0.085, 0.04), (0.4, F + 0.22, 0.66, 0.08, -0.05), (0.3, F + 0.37, 0.6, 0.075, 0.07)):
-        tube(out, [fp.at(FIRE_U - half, v, n - skew), fp.at(FIRE_U, v + 0.01, n), fp.at(FIRE_U + half, v, n + skew)], [r_, r_ * 1.05, r_ * 0.95], 8, H["log"], ridges=0.12, seed=n * 7)
-    balls(out, [fp.at(FIRE_U + rng.uniform(-0.6, 0.6), F + rng.uniform(0.07, 0.3), rng.uniform(0.14, 0.46)) for _ in range(46)], 0.035, H["ember"])
-    # Auf dem Sims: Girlande mit Lichtern, Vasen, Leuchter, eine Uhr, die auf zwölf steht
-    top = oh + 0.58
-    us = np.linspace(b0 - 0.1, b1 + 0.1, 15)
-    tube(out, [fp.at(u, top + 0.07 + 0.02 * math.sin(u * 5), deep + 0.14) for u in us], [0.085] * 15, 8, H["green"], ridges=0.4, steps=3)
-    balls(out, [fp.at(u, top + 0.09 + rng.uniform(-0.04, 0.06), deep + 0.2 + rng.uniform(-0.02, 0.03)) for u in np.linspace(b0, b1, 26)], 0.019, H["bulb"])
-    for u in (FIRE_U - 1.42, FIRE_U + 1.42):
-        lathe(out, [(0.07, 0.0), (0.14, 0.12), (0.15, 0.24), (0.08, 0.37), (0.06, 0.41), (0.09, 0.43), (0.0, 0.5)], fp.at(u, top, 0.26), 14, H["vase"])
-    for u in (FIRE_U - 0.85, FIRE_U + 0.85):
-        c = fp.at(u, top, 0.24)
-        lathe(out, [(0.075, 0.0), (0.02, 0.04), (0.02, 0.3), (0.055, 0.33), (0.0, 0.33)], c, 10, H["brass"])
-        candle(out, c + UP * 0.33, 0.22, 0.022)
-    fp.slab(out, (FIRE_U - 0.19, FIRE_U + 0.19), (top, top + 0.46), (0.12, 0.34), H["wood"])
-    fp.slab(out, (FIRE_U - 0.23, FIRE_U + 0.23), (top + 0.46, top + 0.5), (0.1, 0.36), H["gold"])
-    disc(out, fp, FIRE_U, top + 0.26, 0.14, 0.345, H["dial"], 20)
-    fp.slab(out, (FIRE_U - 0.008, FIRE_U + 0.008), (top + 0.26, top + 0.37), (0.346, 0.35), H["iron"])
-    for u in (b0 - 0.32, b1 + 0.28):  # hohe Messingleuchter neben dem Kamin
-        c = fp.at(u, F, 0.5)
-        lathe(out, [(0.17, 0.0), (0.05, 0.08), (0.035, 0.5), (0.07, 0.56), (0.03, 0.62), (0.03, 1.1), (0.1, 1.18), (0.0, 1.18)], c, 12, H["brass"])
-        candle(out, c + UP * 1.18, 0.34, 0.04)
-        lights.append((tuple(c + UP * 1.75 + fp.normal * 0.3), 16, 4.0, False))
+    fp.slab(out, (FIRE_Y - 1.56, FIRE_Y + 1.56), (hb, hb + 0.12), (0.0, deep + 0.05), H["stone"])
+    # Dunkle gerahmte Ziertafel im oberen Mittelteil der Haube (ohne Schrift, rein dekorative goldene Rahmenleisten)
+    t_v0, t_v1, t_hw = F + 3.48, F + 4.58, 0.52
+    out.add([fp.at(FIRE_Y + (-t_hw, t_hw)[a], (t_v0, t_v1)[b], hood_n((t_v0, t_v1)[b]) + (0.0, 0.025)[c])
+             for a in (0, 1) for b in (0, 1) for c in (0, 1)], CUBE, H["tablet"])
+    for a, b, c, d in ((-t_hw - 0.05, t_hw + 0.05, t_v1, t_v1 + 0.05), (-t_hw - 0.05, t_hw + 0.05, t_v0 - 0.05, t_v0),
+                       (-t_hw - 0.05, -t_hw, t_v0, t_v1), (t_hw, t_hw + 0.05, t_v0, t_v1)):
+        out.add([fp.at(FIRE_Y + (a, b)[i], (c, d)[j], hood_n((c, d)[j]) + (0.0, 0.042)[k]) for i in (0, 1) for j in (0, 1) for k in (0, 1)], CUBE, H["gold"])
+    # Feine dekorative Goldlinien auf der Tafel (Ornament-Raute, keine Buchstaben!)
+    tc_v = (t_v0 + t_v1) / 2
+    diam = [fp.at(FIRE_Y + du, tc_v + dv, hood_n(tc_v + dv) + 0.032) for du, dv in ((0, 0.28), (0.28, 0), (0, -0.28), (-0.28, 0), (0, 0.28))]
+    tube(out, diam, [0.008] * 5, 5, H["gold"])
+    ball(out, fp.at(FIRE_Y, tc_v, hood_n(tc_v) + 0.034), (0.018, 0.042, 0.042), H["gold"], 8)
 
-    # ---- Bilder, Tür zum Nebenraum, Teppiche
-    painting(out, west, 3.5, F + 3.1, 1.5, 2.0, "canvas0")
-    painting(out, west, 7.3, F + 3.1, 1.3, 1.7, "canvas2")
-    painting(out, north, -3.7, F + 3.0, 2.2, 1.5, "canvas1")
-    painting(out, east, -8.3, F + 3.0, 1.5, 1.9, "canvas2")
-    north.slab(out, (0.7, 2.5), (F, F + 2.8), (0.0, 0.06), H["wood"])
-    for a, b in ((0.82, 1.54), (1.66, 2.38)):
-        for c, d in ((F + 0.2, F + 1.2), (F + 1.35, F + 2.65)):
-            north.slab(out, (a, b), (c, d), (0.06, 0.09), H["wood"])
-    for a, b, c, d in ((0.45, 0.7, F, F + 3.05), (2.5, 2.75, F, F + 3.05), (0.45, 2.75, F + 2.8, F + 3.05)):
-        north.slab(out, (a, b), (c, d), (0.0, 0.11), H["stone"])
-    painting(out, north, 1.6, F + 3.95, 1.1, 0.8, "canvas0")
-    rug(out, SOFA[0], HY0 + 3.25, 4.2, 3.7)
-    rug(out, WIN_X + 0.1, 2.45, 4.3, 2.4)
+    # Auf dem Kaminsims: Delfter Blau-Weiß-Porzellanvasen, goldene Kaminuhr, Messingleuchter, natürliche Tannenzweige
+    top = oh + 0.56
+    for u, sc in ((FIRE_Y - 1.46, 0.92), (FIRE_Y - 0.88, 0.72), (FIRE_Y + 0.88, 0.72), (FIRE_Y + 1.46, 0.92)):
+        delft_jar(out, fp.at(u, top, deep + 0.02), sc)
+    # Antike vergoldete Kaminuhr in der Mitte (Zeiger auf zwölf)
+    fp.slab(out, (FIRE_Y - 0.21, FIRE_Y + 0.21), (top, top + 0.06), (deep - 0.06, deep + 0.18), H["gold"])
+    fp.slab(out, (FIRE_Y - 0.16, FIRE_Y + 0.16), (top + 0.06, top + 0.44), (deep - 0.04, deep + 0.16), H["bronze"])
+    ball(out, fp.at(FIRE_Y, top + 0.47, deep + 0.06), (0.06, 0.13, 0.07), H["gold"], 10)
+    disc(out, fp, FIRE_Y, top + 0.25, 0.115, deep + 0.165, H["dial"], 20)
+    fp.slab(out, (FIRE_Y - 0.007, FIRE_Y + 0.007), (top + 0.25, top + 0.34), (deep + 0.166, deep + 0.172), H["iron"])
+    for u in (FIRE_Y - 0.52, FIRE_Y + 0.52):  # zierliche Simsleuchter
+        c = fp.at(u, top, deep + 0.06)
+        lathe(out, [(0.065, 0.0), (0.018, 0.04), (0.018, 0.26), (0.048, 0.29), (0.0, 0.29)], c, 10, H["brass"])
+        candle(out, c + UP * 0.29, 0.18, 0.018)
+    # Natürliche kleine Tannenzweig-Gestecke mit winzigen Lichtern an den beiden Ecken des Simses (kein dicker Schlauch!)
+    for su in (-1, 1):
+        base_u = FIRE_Y + su * 1.18
+        for k in range(10):
+            du = rng.uniform(-0.34, 0.34)
+            dn = rng.uniform(0.05, 0.24)
+            dz = rng.uniform(0.02, 0.12)
+            p0 = fp.at(base_u, top + 0.02, deep + 0.08)
+            p1 = fp.at(base_u + du, top + dz, deep + 0.08 + dn)
+            tube(out, [p0, (p0 + p1) * 0.5 + UP * 0.03, p1], [0.024, 0.034, 0.012], 5, H["green"], ridges=0.55, seed=k * 3.1 + su)
+            if k % 2 == 0:
+                ball(out, p1 + UP * 0.015, 0.014, H["bulb"], 6)
 
-    # ---- Vorhalle: Vertäfelung, Wandleuchter, Konsole mit Tannenstrauß
+    # Hohe Messing-Kirchenleuchter beidseits des Kamins + geflochtener Weidenkorb voller Brennholz!
+    for u in (b0 - 0.28, b1 + 0.28):
+        c = fp.at(u, F, 0.52)
+        lathe(out, [(0.18, 0.0), (0.14, 0.06), (0.045, 0.14), (0.032, 0.52), (0.075, 0.58), (0.028, 0.66), (0.028, 1.12), (0.11, 1.22), (0.0, 1.22)], c, 14, H["brass"])
+        candle(out, c + UP * 1.22, 0.34, 0.038)
+        lights.append((tuple(c + UP * 1.72 + fp.normal * 0.25), 14, 3.8, False))
+    # Weidenkorb rechts neben der Feueröffnung mit gestapelten Holzscheiten
+    bk = fp.at(b1 - 0.1, F, 0.94)
+    lathe(out, [(0.24, 0.0), (0.28, 0.22), (0.31, 0.44), (0.28, 0.46), (0.25, 0.04)], bk, 16, H["wicker"])
+    for k in range(8):
+        ang = k * 0.78 + 0.3
+        r_l = 0.06 + 0.1 * (k % 2)
+        p0 = bk + np.array([r_l * math.cos(ang), r_l * math.sin(ang), 0.14])
+        p1 = p0 + np.array([0.07 * math.cos(ang), 0.07 * math.sin(ang), 0.44 + 0.06 * (k % 3)])
+        tube(out, [p0, p1], [0.052, 0.048], 7, H["log"], ridges=0.14, seed=k * 5.0)
+
+    # ---- Gemälde, Anrichte mit Delfter Tischlampe, Vitrine, Wandteppich, Büste, Standuhr
+    # Westwand links vom Kamin (Richtung Bogenfenster): großes Barockporträt + kleines Bild darunter
+    painting(out, west, 1.55, F + 3.45, 1.25, 1.95, "canvas0", ornate=True)
+    painting(out, west, 1.55, F + 1.85, 0.58, 0.68, "canvas2", ornate=False)
+    # Westwand rechts vom Kamin: zwei übereinander hängende Goldrahmengemälde (wie im Kronberg-Foto!)
+    painting(out, west, 7.62, F + 4.1, 1.15, 1.32, "canvas1", ornate=True)
+    painting(out, west, 7.62, F + 2.52, 1.12, 1.1, "canvas2", ornate=True)
+    # Dunkle Nussbaum-Konsole rechts vom Kamin mit blau-weißer Delfter Tischlampe und kleiner Bronzefigur
+    box(out, (HX0 + 0.04, HX0 + 0.58), (6.95, 8.35), (F + 0.86, F + 0.92), H["wood"])
+    box(out, (HX0 + 0.06, HX0 + 0.54), (7.02, 8.28), (F + 0.12, F + 0.86), H["wood"])
+    lamp_base = np.array([HX0 + 0.34, 7.28, F + 0.92])
+    delft_jar(out, lamp_base, 0.72)
+    lathe(out, [(0.23, 0.36), (0.14, 0.66)], lamp_base, 18, H["shade_w"])
+    lights.append((tuple(lamp_base + UP * 0.55 + np.array([0.22, 0, 0])), 11, 3.6, False))
+    # Kleine stehende Bronzestatue neben der Lampe
+    st_c = np.array([HX0 + 0.32, 7.95, F + 0.92])
+    box(out, (st_c[0] - 0.08, st_c[0] + 0.08), (st_c[1] - 0.08, st_c[1] + 0.08), (st_c[2], st_c[2] + 0.12), H["wood"])
+    lathe(out, [(0.055, 0.12), (0.04, 0.28), (0.052, 0.42), (0.03, 0.48), (0.038, 0.55), (0.0, 0.59)], st_c, 10, H["bronze"])
+
+    # Südwand links vom Fenster: Goldrahmengemälde & Wandleuchter
+    painting(out, inside, 4.05, F + 3.25, 1.2, 1.65, "canvas1", ornate=True)
+    sconce(out, lights, inside, 3.15, F + 2.7, 18, 4.8)
+
+    # Nordwand: ikonische 3-teilige dunkle Glasvitrine voller Porzellan + riesiger Verdure-Wandteppich darüber!
+    vx0, vx1, vd = -4.05, 0.85, 0.54
+    box(out, (vx0, vx1), (HY1 - vd, HY1 - 0.03), (F, F + 0.92), H["wood"])  # geschlossener Unterschrank
+    box(out, (vx0 - 0.06, vx1 + 0.06), (HY1 - vd - 0.05, HY1 - 0.02), (F + 2.58, F + 2.74), H["wood"])  # Gesims
+    box(out, (vx0, vx1), (HY1 - 0.08, HY1 - 0.02), (F + 0.92, F + 2.58), H["wood"])  # Rückwand
+    for x_p in np.linspace(vx0, vx1, 4):  # vier Ständer für 3 Vitrinenfelder
+        box(out, (x_p - 0.06, x_p + 0.06), (HY1 - vd, HY1 - 0.02), (F + 0.92, F + 2.58), H["wood"])
+    for z_sh in (F + 1.38, F + 1.82, F + 2.24):  # drei beleuchtete Fachböden voller Antiquitäten
+        box(out, (vx0 + 0.06, vx1 - 0.06), (HY1 - vd + 0.06, HY1 - 0.08), (z_sh - 0.02, z_sh), H["wood"])
+        for x_obj in np.linspace(vx0 + 0.25, vx1 - 0.25, 12):
+            if any(abs(x_obj - xp) < 0.14 for xp in np.linspace(vx0, vx1, 4)):
+                continue
+            c_obj = (x_obj, HY1 - 0.28, z_sh)
+            kind = int(abs(x_obj * 10 + z_sh * 7)) % 3
+            if kind == 0:
+                delft_jar(out, c_obj, 0.45)
+            elif kind == 1:
+                lathe(out, [(0.05, 0.0), (0.015, 0.08), (0.065, 0.18), (0.055, 0.24), (0.0, 0.24)], c_obj, 10, H["gold"])
+            else:
+                ball(out, (c_obj[0], c_obj[1] + 0.12, c_obj[2] + 0.14), (0.12, 0.025, 0.12), H["vase"], 10)  # Porzellanteller
+    for x_l in (-3.2, -1.6, 0.0):  # warmes, dezentes Innenlicht der Vitrine
+        lights.append(((x_l, HY1 - 0.34, F + 2.45), 11, 3.2, False))
+    # Großer Verdure-Wandteppich über der Vitrine (als eigenes Objekt für exakte 0..1-Bordürenkoordinaten!)
+    tm_tap = Mesh()
+    north.slab(tm_tap, (vx0 + 0.1, vx1 - 0.1), (F + 2.9, F + 5.25), (0.0, 0.045), 0)
+    place(tm_tap.build("Wandteppich", [TAPESTRY]))
+    tube(out, [(vx0, HY1 - 0.06, F + 5.3), (vx1, HY1 - 0.06, F + 5.3)], [0.022, 0.022], 8, H["brass"])
+    # Bronzebüste auf kanneliertem Holzsockel neben der Vitrine
+    bc = np.array([-4.78, HY1 - 0.56, F])
+    box(out, (bc[0] - 0.22, bc[0] + 0.22), (bc[1] - 0.22, bc[1] + 0.22), (F, F + 1.18), H["wood"])
+    box(out, (bc[0] - 0.26, bc[0] + 0.26), (bc[1] - 0.26, bc[1] + 0.26), (F + 1.18, F + 1.24), H["wood"])
+    lathe(out, [(0.09, 1.24), (0.06, 1.32), (0.2, 1.46), (0.065, 1.58), (0.09, 1.72), (0.065, 1.84), (0.0, 1.88)], bc, 12, H["bronze"])
+    # Standuhr an der Nordwand (wie im Kronberger Kaminzimmer!)
+    gc = np.array([1.42, HY1 - 0.32, F])
+    box(out, (gc[0] - 0.26, gc[0] + 0.26), (gc[1] - 0.22, gc[1] + 0.22), (F, F + 0.55), H["wood"])
+    box(out, (gc[0] - 0.2, gc[0] + 0.2), (gc[1] - 0.17, gc[1] + 0.17), (F + 0.55, F + 1.72), H["wood"])
+    box(out, (gc[0] - 0.25, gc[0] + 0.25), (gc[1] - 0.21, gc[1] + 0.21), (F + 1.72, F + 2.28), H["wood"])
+    disc(out, north, gc[0], F + 2.0, 0.155, 0.54, H["dial"], 18)
+    north.slab(out, (gc[0] - 0.008, gc[0] + 0.008), (F + 2.0, F + 2.12), (0.542, 0.55), H["iron"])
+    # Nebenraum-Tür an der Nordwand + Supraporte
+    north.slab(out, (2.05, 3.45), (F, F + 2.8), (0.0, 0.06), H["wood"])
+    for a, b in ((2.16, 2.7), (2.8, 3.34)):
+        for c_z, d_z in ((F + 0.22, F + 1.2), (F + 1.35, F + 2.64)):
+            north.slab(out, (a, b), (c_z, d_z), (0.06, 0.095), H["wood"])
+    for a, b, c_z, d_z in ((1.82, 2.05, F, F + 3.04), (3.45, 3.68, F, F + 3.04), (1.82, 3.68, F + 2.8, F + 3.04)):
+        north.slab(out, (a, b), (c_z, d_z), (0.0, 0.11), H["stone"])
+    painting(out, north, 2.75, F + 3.95, 1.15, 0.85, "canvas0", ornate=False)
+
+    # Ostwand: großes Porträt und dreiarmige Wandleuchter beidseits des Durchgangs
+    painting(out, east, -8.55, F + 3.2, 1.45, 1.95, "canvas0", ornate=True)
+    sconce(out, lights, east, -6.2, F + 2.65, 22, 5.2)
+    sconce(out, lights, east, -1.6, F + 2.65, 20, 5.0)
+    sconce(out, lights, north, -4.65, F + 2.8, 16, 4.8)
+
+    # Teppiche und eingelegte dunkle Marmorbordüren
+    persian_rug(out, -2.35, FIRE_Y, 4.7, 4.3)
+    persian_rug(out, WIN_X + 0.25, 2.45, 3.8, 2.15)
+    runner_rug(out, CX0 + 0.2, HX1 - 0.35, 9.25, 10.55, along_x=True)
+    # Schwarze Marmorbänder entlang des Läufers
+    for y_b in (9.02, 10.78):
+        box(out, (HX0, HX1), (y_b - 0.07, y_b + 0.07), (F, F + 0.004), H["bmarble"])
+
+    # ---- Vorhalle: Kassetten-Vertäfelung, Kassettendecke, Wandleuchter, Konsole mit üppigem Wintergesteck
     v_east, v_north, v_south, v_west = Wall((VX1, 0, 0), (0, -1, 0)), Wall((0, VY1, 0), (1, 0, 0)), Wall((0, HY0, 0), (-1, 0, 0)), Wall((VX0, 0, 0), (0, 1, 0))
     v_east.slab(out, (-VY1 - 0.3, -HY0), (F, V_TOP), (-0.3, 0.0), H["plaster"])
     v_north.slab(out, (VX0 - 0.3, VX1 + 0.3), (F, V_TOP), (-0.3, 0.0), H["plaster"])
     pierced(out, v_south, (-VX1, -VX0), (F, V_TOP), (0.0, 0.03), [(-DOOR_X - DOOR_HW, -DOOR_X + DOOR_HW, F, DOOR_H, DOOR_RISE)], H["plaster"])
     box(out, (VX0 - 0.3, VX1 + 0.3), (HY0, VY1 + 0.3), (V_TOP, V_TOP + 0.25), H["beam"])
-    for y in np.arange(HY0 + 0.9, VY1, 1.3):
-        box(out, (VX0, VX1), (y - 0.09, y + 0.09), (V_TOP - 0.18, V_TOP), H["beam"])
-    v_east.slab(out, (-VY1, -HY0), (F, F + 1.5), (0.0, 0.04), H["wood"])
-    v_north.slab(out, (VX0, VX1), (F, F + 1.5), (0.0, 0.04), H["wood"])
-    for a, b in ((HY0, ARCH_Y - ARCH_HW - 0.28), (ARCH_Y + ARCH_HW + 0.28, VY1)):
-        v_west.slab(out, (a, b), (F, F + 1.5), (0.0, 0.04), H["wood"])
-    for wall, span in ((v_east, (-VY1, -HY0)), (v_north, (VX0, VX1))):
-        wall.slab(out, span, (F + 1.5, F + 1.58), (0.0, 0.07), H["wood"])
-    for u in (-2.0, -4.9):
-        disc(out, v_east, u, F + 2.55, 0.14, 0.02, H["brass"], 12)
-        for du in (-0.1, 0.1):
-            c = v_east.at(u + du, F + 2.5, 0.16)
-            tube(out, [v_east.at(u, F + 2.5, 0.02), c], [0.012, 0.012], 5, H["brass"])
-            candle(out, c, 0.13, 0.016)
-        lights.append((tuple(v_east.at(u, F + 2.9, 0.5)), 55, 7.0, False))
-    box(out, (DOOR_X - 0.85, DOOR_X + 0.85), (VY1 - 0.52, VY1 - 0.04), (F + 0.84, F + 0.9), H["marble"])
+    for y in np.arange(HY0 + 0.85, VY1, 1.1):
+        box(out, (VX0, VX1), (y - 0.09, y + 0.09), (V_TOP - 0.2, V_TOP), H["beam"])
+    for x in (VX0 + 1.65, VX1 - 1.65):
+        box(out, (x - 0.08, x + 0.08), (HY0, VY1), (V_TOP - 0.16, V_TOP), H["beam"])
+    wainscoting(out, v_east, -VY1, -HY0, 1.52)
+    wainscoting(out, v_north, VX0, VX1, 1.52)
+    wainscoting(out, v_west, HY0, ARCH_Y - ARCH_HW - 0.3, 1.52)
+    wainscoting(out, v_west, ARCH_Y + ARCH_HW + 0.3, VY1, 1.52)
+    for u in (-2.05, -4.95):
+        sconce(out, lights, v_east, u, F + 2.55, 42, 6.8)
+    # Grüne Marmorkonsole auf gedrechselten Beinen + Delfter Vase mit feinem Tannen- und Winterrosen-Gesteck
+    box(out, (DOOR_X - 0.92, DOOR_X + 0.92), (VY1 - 0.56, VY1 - 0.04), (F + 0.86, F + 0.92), H["marble"])
+    box(out, (DOOR_X - 0.86, DOOR_X + 0.86), (VY1 - 0.52, VY1 - 0.08), (F + 0.78, F + 0.86), H["wood"])
     for sx in (-1, 1):
-        tube(out, [(DOOR_X + sx * 0.75, VY1 - 0.42, F), (DOOR_X + sx * 0.75, VY1 - 0.42, F + 0.84)], [0.03, 0.045], 6, H["brass"])
-    vc = np.array([DOOR_X, VY1 - 0.3, F + 0.9])
-    lathe(out, [(0.1, 0.0), (0.17, 0.16), (0.18, 0.3), (0.1, 0.44), (0.12, 0.5)], vc, 14, H["vase"])
-    for _ in range(26):  # Tannenzweige mit Lichtern
-        d = rng.normal(0, 1, 3) * (0.45, 0.25, 0.3) + (0, -0.05, 0.75)
-        tube(out, [vc + UP * 0.45, vc + UP * 0.45 + d * 0.55 + UP * 0.1, vc + UP * 0.45 + d], [0.03, 0.05, 0.02], 5, H["green"], ridges=0.5, seed=float(d[0]))
-        ball(out, vc + UP * 0.45 + d * rng.uniform(0.5, 1.0) + rng.normal(0, 0.03, 3), 0.02, H["bulb"], 6)
-    painting(out, v_north, DOOR_X, F + 3.05, 1.5, 1.0, "canvas2")
-    lights.append(((DOOR_X, VY1 - 0.9, F + 2.0), 30, 5.0, False))
-    rug(out, DOOR_X, 3.3, 1.7, 4.2)
+        for y_l in (VY1 - 0.48, VY1 - 0.14):
+            lathe(out, [(0.042, 0.0), (0.025, 0.18), (0.045, 0.45), (0.032, 0.78)], (DOOR_X + sx * 0.76, y_l, F), 10, H["brass"])
+    vc = np.array([DOOR_X, VY1 - 0.3, F + 0.92])
+    delft_jar(out, vc, 1.05)
+    for k in range(28):
+        d = rng.normal(0, 1, 3) * (0.42, 0.24, 0.28) + (0, -0.06, 0.68)
+        p_mid = vc + UP * 0.42 + d * 0.55 + UP * 0.08
+        p_end = vc + UP * 0.42 + d
+        tube(out, [vc + UP * 0.42, p_mid, p_end], [0.024, 0.038, 0.014], 5, H["green"], ridges=0.5, seed=float(d[0]) + k)
+        if k % 3 == 0:
+            ball(out, p_end + rng.normal(0, 0.02, 3), 0.038, H["rose"], 8)
+        elif k % 2 == 0:
+            ball(out, p_mid + rng.normal(0, 0.04, 3), 0.016, H["bulb"], 6)
+    painting(out, v_north, DOOR_X, F + 3.05, 1.55, 1.1, "canvas1", ornate=True)
+    lights.append(((DOOR_X, VY1 - 0.95, F + 2.2), 34, 5.5, False))
+    runner_rug(out, DOOR_X - 0.88, DOOR_X + 0.88, HY0 + 0.2, VY1 - 0.8, along_x=False)
     box(out, (DOOR_X - DOOR_HW, DOOR_X + DOOR_HW), (-0.02, HY0 + 0.06), (F - 0.012, F + 0.01), H["stone"])
     return out, lights
 
@@ -1314,162 +2086,297 @@ def hall():
 hall_mesh, hall_spots = hall()
 place(hall_mesh.build("Halle", HALL_MATS, HALL_SMOOTH))
 floor = Mesh()
-box(floor, (HX0, VX1), (HY0, HY1), (F - 0.06, F), 0)
+box(floor, (HX0 - 2.8, VX1), (HY0, HY1), (F - 0.06, F), 0)
 place(floor.build("Marmorboden", [FLOOR]))
 room_lights = [(glow(p, energy, radius=0.25, reach=far, shadow=shadow), energy) for p, energy, far, shadow in hall_spots]
 
 
-# ---------------------------------------------------------------- Möbel
-def chesterfield(length):
-    """Ledersofa mit gerollten Lehnen, Blick nach -y, der Ursprung liegt am Boden unter der Mitte."""
+# ---------------------------------------------------------------- Möbel & Requisiten (detailreiche Salon-Ausstattung)
+def chesterfield(length, with_pillows=True):
+    """Detailreiches Chesterfield-Ledersofa mit gerollten Lehnen, Rautenheftung, Ziernägeln, Keder-Sitzkissen und Zierkissen."""
     out, hl = Mesh(), length / 2
-    box(out, (-hl, hl), (-0.46, 0.44), (0.1, 0.33), 0)
+    # Korpus-Basis mit leicht profilierter Zarge
+    box(out, (-hl + 0.04, hl - 0.04), (-0.45, 0.44), (0.11, 0.31), 0)
+    # Gedrechselte Holz-Kugelfüße mit Messingrollen
+    for sx in (-1, 1):
+        for y in (-0.36, 0.36):
+            lathe(out, [(0.024, 0.0), (0.024, 0.03), (0.056, 0.075), (0.042, 0.115)], (sx * (hl - 0.14), y, 0.0), 10, 2)
+    # Prall gepolsterte Sitzkissen mit Keder-Kante
     n = 2 if length < 2.0 else 3
     for i in range(n):
-        a, b = -hl + 0.26 + (length - 0.52) * i / n, -hl + 0.26 + (length - 0.52) * (i + 1) / n
-        ball(out, ((a + b) / 2, -0.11, 0.35), ((b - a) / 2 * 1.03, 0.4, 0.11), 3, 14)
-    box(out, (-hl, hl), (0.22, 0.46), (0.1, 0.72), 0)
-    tube(out, [(-hl, 0.36, 0.74), (0, 0.36, 0.74), (hl, 0.36, 0.74)], [0.16] * 3, 14, 3)
+        a = -hl + 0.25 + (length - 0.5) * i / n
+        b = -hl + 0.25 + (length - 0.5) * (i + 1) / n
+        cx, rx = (a + b) / 2, (b - a) / 2 * 1.01
+        ball(out, (cx, -0.11, 0.345), (rx, 0.39, 0.105), 3, 18)
+        # Vordere Keder-Naht
+        tube(out, [(a + 0.02, -0.47, 0.39), (cx, -0.485, 0.395), (b - 0.02, -0.47, 0.39)], [0.011] * 3, 6, 3)
+    # Rückenlehne etwas schlanker (Krone bei 0,68 statt 0,74), damit das Paar dahinter voll und frei wirkt
+    box(out, (-hl + 0.02, hl - 0.02), (0.23, 0.45), (0.11, 0.67), 0)
+    tube(out, [(-hl, 0.36, 0.68), (0, 0.36, 0.685), (hl, 0.36, 0.68)], [0.145, 0.15, 0.145], 16, 3)
+    # Feine, flache Rautenheftung (weiche Lederkissen + Knöpfe, keine herausstehenden Kugeln)
+    for row, z in enumerate((0.46, 0.58)):
+        xs = np.arange(-hl + 0.38 + 0.1 * (row % 2), hl - 0.32, 0.2)
+        for x in xs:
+            ball(out, (x, 0.225, z), 0.013, 0, 8)
+            ball(out, (x + 0.1, 0.222, z + 0.055), (0.095, 0.024, 0.058), 3, 10)
+    # Gerollte Armlehnen mit vorderen Lederfalten und Messing-Ziernägeln
     for sx in (-1, 1):
-        box(out, (sx * (hl - 0.26), sx * hl), (-0.46, 0.46), (0.1, 0.66), 0)
-        tube(out, [(sx * (hl - 0.11), -0.5, 0.68), (sx * (hl - 0.11), 0, 0.7), (sx * (hl - 0.11), 0.36, 0.74)], [0.16] * 3, 14, 3)
-        ball(out, (sx * (hl - 0.11), -0.5, 0.68), (0.16, 0.05, 0.16), 3, 14)
-        ball(out, (sx * (hl - 0.11), -0.55, 0.68), 0.024, 1, 6)
-        ball(out, (sx * hl, 0.36, 0.74), (0.05, 0.16, 0.16), 3, 14)
-        for y in (-0.38, 0.38):
-            ball(out, (sx * (hl - 0.1), y, 0.05), 0.06, 2, 8)
-    for i, z in enumerate((0.5, 0.62)):  # Knöpfe der Heftung
-        balls(out, [(x, 0.21, z) for x in np.arange(-hl + 0.4 + 0.11 * (i % 2), hl - 0.35, 0.22)], 0.016, 1, 6)
-    balls(out, [(x, 0.465, 0.14) for x in np.arange(-hl + 0.05, hl, 0.075)], 0.012, 1, 6)  # Ziernägel am Rücken
-    return out.build("Sofa", [LEATHER, BRASS, WOOD, LEATHER], (1, 2, 3))
+        box(out, (sx * (hl - 0.25), sx * hl), (-0.45, 0.45), (0.11, 0.64), 0)
+        tube(out, [(sx * (hl - 0.11), -0.5, 0.66), (sx * (hl - 0.11), 0.0, 0.675), (sx * (hl - 0.11), 0.36, 0.68)], [0.15, 0.152, 0.145], 16, 3)
+        ball(out, (sx * (hl - 0.11), -0.5, 0.66), (0.15, 0.05, 0.15), 3, 16)
+        for a in np.linspace(-2.1, 2.1, 11):
+            ball(out, (sx * (hl - 0.11) + 0.135 * math.sin(a), -0.535, 0.66 + 0.135 * math.cos(a)), 0.01, 1, 6)
+        ball(out, (sx * hl, 0.36, 0.68), (0.05, 0.145, 0.145), 3, 16)
+    balls(out, [(x, 0.458, 0.145) for x in np.arange(-hl + 0.06, hl - 0.04, 0.068)], 0.011, 1, 6)
+    balls(out, [(x, 0.458, 0.64) for x in np.arange(-hl + 0.14, hl - 0.1, 0.08)], 0.009, 1, 6)
+    if with_pillows:
+        # Zwei weich angeschmiegte quadratisch-runde Brokat-/Damast-Zierkissen in den äußeren Sofaecken
+        for sx, mat_i in ((-1, 4), (1, 5)):
+            ball(out, (sx * (hl - 0.38), 0.09, 0.51), (0.17, 0.095, 0.155), mat_i, 14)
+    return out.build("Sofa", [LEATHER, BRASS, WOOD, LEATHER, PILLOW_GOLD, DAMASK_RED], (1, 2, 3, 4, 5))
 
 
-def armchair():
-    """Sessel mit rotem Samt und Holzgestell, Blick nach -y."""
+def armchair(fabric_mat, name="Sessel"):
+    """Geschnitzter Salonsessel mit Damast- oder Samtbezug, geschwungener Holzlehne und gepolsterten Armlehnen."""
     out = Mesh()
-    box(out, (-0.3, 0.3), (-0.3, 0.28), (0.34, 0.45), 0)
-    ball(out, (0, -0.02, 0.45), (0.29, 0.28, 0.055), 2, 12)
-    out.add([(x, y, z) for x in (-0.3, 0.3) for y, z in ((0.22, 0.45), (0.33, 1.02), (0.3, 0.45), (0.41, 1.0))], CUBE, 0)
-    tube(out, [(-0.31, 0.38, 1.03), (0, 0.39, 1.08), (0.31, 0.38, 1.03)], [0.03, 0.035, 0.03], 6, 1)
+    # Gestell & Zarge
+    box(out, (-0.31, 0.31), (-0.31, 0.29), (0.33, 0.43), 1)
+    ball(out, (0, -0.02, 0.445), (0.31, 0.3, 0.075), 2, 14)  # pralles Sitzkissen
+    # Geschwungene Rückenlehne mit geschnitztem Holzrahmen
+    out.add([(x, y, z) for x in (-0.3, 0.3) for y, z in ((0.22, 0.44), (0.35, 1.04), (0.3, 0.44), (0.43, 1.02))], CUBE, 0)
+    ball(out, (0, 0.29, 0.74), (0.28, 0.06, 0.27), 2, 14)  # weiches Rückenpolster
+    tube(out, [(-0.32, 0.3, 0.44), (-0.33, 0.38, 0.98), (0.0, 0.41, 1.1), (0.33, 0.38, 0.98), (0.32, 0.3, 0.44)], [0.026, 0.028, 0.036, 0.028, 0.026], 8, 1, steps=4)
     for sx in (-1, 1):
-        for y in (-0.27, 0.27):
-            tube(out, [(sx * 0.28, y, 0.0), (sx * 0.28, y, 0.36)], [0.022, 0.035], 6, 1)
-        tube(out, [(sx * 0.31, 0.33, 0.72), (sx * 0.34, 0.0, 0.69), (sx * 0.33, -0.27, 0.64), (sx * 0.3, -0.29, 0.42)], [0.026] * 4, 6, 1, steps=4)
-    return out.build("Sessel", [VELVET, WOOD, VELVET], (1, 2))
+        # Geschwungene Cabriole-Beine
+        tube(out, [(sx * 0.29, -0.28, 0.0), (sx * 0.31, -0.31, 0.18), (sx * 0.29, -0.27, 0.38)], [0.02, 0.028, 0.036], 8, 1, steps=3)
+        tube(out, [(sx * 0.28, 0.28, 0.0), (sx * 0.3, 0.3, 0.18), (sx * 0.29, 0.27, 0.38)], [0.02, 0.028, 0.036], 8, 1, steps=3)
+        # Geschwungene Armlehne mit kleinem Polster
+        tube(out, [(sx * 0.32, 0.34, 0.72), (sx * 0.35, 0.02, 0.69), (sx * 0.33, -0.27, 0.63), (sx * 0.3, -0.29, 0.4)], [0.025] * 4, 8, 1, steps=4)
+        ball(out, (sx * 0.345, 0.0, 0.705), (0.035, 0.14, 0.024), 2, 10)
+    return out.build(name, [fabric_mat, WOOD, fabric_mat], (1, 2))
 
 
-def table(w, d, high=0.45):
-    """Niedriger Tisch mit grüner Marmorplatte."""
+def coffee_table(w, d, high=0.45, hero=True):
+    """Grüner Marmor-Salontisch mit geschnitzter Holzzarge, Silber-Sektkühler, Sektgläsern, Winterrosen & Lederbuch."""
     out = Mesh()
-    box(out, (-w / 2, w / 2), (-d / 2, d / 2), (high - 0.05, high), 0)
-    box(out, (-w / 2 + 0.06, w / 2 - 0.06), (-d / 2 + 0.06, d / 2 - 0.06), (high - 0.13, high - 0.05), 1)
+    # Geaderte grüne Marmorplatte mit gestufter Kante
+    box(out, (-w / 2, w / 2), (-d / 2, d / 2), (high - 0.045, high), 0)
+    box(out, (-w / 2 + 0.045, w / 2 - 0.045), (-d / 2 + 0.045, d / 2 - 0.045), (high - 0.13, high - 0.045), 1)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            tube(out, [(sx * (w / 2 - 0.1), sy * (d / 2 - 0.1), 0), (sx * (w / 2 - 0.1), sy * (d / 2 - 0.1), high - 0.1)], [0.03, 0.045], 6, 1)
-    return out.build("Tisch", [MARBLE, WOOD], ())
+            lathe(out, [(0.022, 0.0), (0.032, 0.12), (0.028, 0.24), (0.044, high - 0.11)], (sx * (w / 2 - 0.1), sy * (d / 2 - 0.1), 0.0), 10, 1)
+    # Requisiten auf der Marmorplatte
+    if hero:
+        # Kleiner Blumenstrauß weißer Winterrosen in Kristallvase
+        vc = (-w * 0.24, -d * 0.08, high)
+        lathe(out, [(0.042, 0.0), (0.062, 0.08), (0.052, 0.16), (0.06, 0.18)], vc, 12, 8)
+        for k in range(6):
+            a = k * 1.05
+            r_r = 0.045 if k < 5 else 0.0
+            ball(out, (vc[0] + r_r * math.cos(a), vc[1] + r_r * math.sin(a), high + 0.2 + 0.025 * (k == 5)), 0.032, 9, 8)
+        # Gebundenes Lederbuch mit Goldprägung
+        box(out, (w * 0.08, w * 0.34), (-d * 0.22, d * 0.12), (high, high + 0.032), 10)
+        box(out, (w * 0.1, w * 0.32), (-d * 0.2, d * 0.1), (high + 0.032, high + 0.036), 5)
+        # Zwei niedrige Teelichter im Glas
+        for tx, ty in ((-w * 0.04, d * 0.16), (w * 0.18, -d * 0.3)):
+            lathe(out, [(0.032, 0.0), (0.036, 0.065)], (tx, ty, high), 10, 8)
+            ball(out, (tx, ty, high + 0.065), (0.011, 0.011, 0.024), 6, 8)
+    else:
+        # Fenster-Salontisch: Kristallvase mit Rosen, zwei Sektgläser, offene Mappe
+        vc = (0.0, 0.04, high)
+        lathe(out, [(0.05, 0.0), (0.075, 0.09), (0.06, 0.19), (0.07, 0.21)], vc, 12, 8)
+        for k in range(7):
+            a = k * 0.9
+            r_r = 0.055 if k < 6 else 0.0
+            ball(out, (vc[0] + r_r * math.cos(a), vc[1] + r_r * math.sin(a), high + 0.23 + 0.03 * (k == 6)), 0.035, 9, 8)
+        for gx, gy in ((-0.28, -0.1), (-0.18, 0.12)):
+            lathe(out, [(0.03, 0.0), (0.004, 0.01), (0.004, 0.1), (0.028, 0.14), (0.026, 0.22), (0.0, 0.22)], (gx, gy, high), 10, 3)
+        box(out, (0.16, 0.44), (-0.18, 0.14), (high, high + 0.028), 10)
+    return out.build("Salontisch", [MARBLE, WOOD, SILVER, SEKT, WAX, GOLD, FLAME, BOTTLE, CRYSTAL, ROSE_WHITE, BOOK_RED], (1, 2, 3, 4, 5, 6, 7, 8, 9))
 
 
 def side_table():
-    """Runder Beistelltisch mit Sektkühler, zwei Gläsern und einer Kerze."""
+    """Runder Mahagoni-Beistelltisch mit Silber-Sektkühler, gekühlter Champagnerflasche, zwei Sektflöten und Kerze."""
     out = Mesh()
-    lathe(out, [(0.22, 0.0), (0.05, 0.04), (0.035, 0.55), (0.3, 0.58), (0.3, 0.62), (0.0, 0.62)], (0, 0, 0), 18, 0)
-    lathe(out, [(0.085, 0.62), (0.12, 0.84), (0.125, 0.85), (0.11, 0.85), (0.0, 0.8)], (-0.08, 0.06, 0), 14, 1)
-    lathe(out, [(0.042, 0.72), (0.042, 0.93), (0.016, 1.03), (0.018, 1.1), (0.0, 1.1)], (-0.08, 0.06, 0), 10, 2)
-    lathe(out, [(0.02, 1.03), (0.02, 1.1), (0.0, 1.105)], (-0.08, 0.06, 0), 10, 5)
-    for x, y in ((0.13, -0.1), (0.2, 0.05)):
-        lathe(out, [(0.03, 0.62), (0.004, 0.63), (0.004, 0.72), (0.028, 0.76), (0.026, 0.84), (0.0, 0.84)], (x, y, 0), 10, 3)
-    tube(out, [(0.02, -0.19, 0.62), (0.02, -0.19, 0.72)], [0.028, 0.028], 8, 4)
-    ball(out, (0.02, -0.19, 0.755), (0.012, 0.012, 0.03), 6, 8)
+    lathe(out, [(0.23, 0.0), (0.19, 0.035), (0.052, 0.07), (0.036, 0.36), (0.055, 0.42), (0.034, 0.56), (0.31, 0.585), (0.31, 0.625), (0.0, 0.625)], (0, 0, 0), 20, 0)
+    # Silberner Sektkühler mit Griffen
+    lathe(out, [(0.088, 0.625), (0.125, 0.85), (0.132, 0.865), (0.115, 0.865), (0.0, 0.81)], (-0.075, 0.05, 0), 16, 1)
+    for sx in (-1, 1):
+        ball(out, (-0.075 + sx * 0.132, 0.05, 0.79), 0.018, 1, 8)
+    # Champagnerflasche mit Goldkapsel
+    lathe(out, [(0.044, 0.72), (0.044, 0.94), (0.017, 1.04), (0.019, 1.11), (0.0, 1.11)], (-0.075, 0.05, 0), 12, 2)
+    lathe(out, [(0.021, 1.03), (0.021, 1.11), (0.0, 1.116)], (-0.075, 0.05, 0), 12, 5)
+    # Zwei schlanke Kristall-Sektflöten
+    for x, y in ((0.125, -0.095), (0.195, 0.06)):
+        lathe(out, [(0.032, 0.625), (0.004, 0.635), (0.004, 0.73), (0.026, 0.77), (0.024, 0.86), (0.0, 0.86)], (x, y, 0), 12, 3)
+    # Kerze auf kleinem Messingteller
+    lathe(out, [(0.046, 0.625), (0.042, 0.64)], (0.02, -0.185, 0), 10, 5)
+    tube(out, [(0.02, -0.185, 0.64), (0.02, -0.185, 0.74)], [0.026, 0.026], 10, 4)
+    ball(out, (0.02, -0.185, 0.774), (0.011, 0.011, 0.028), 6, 8)
     return out.build("Beistelltisch", [WOOD, SILVER, BOTTLE, SEKT, WAX, GOLD, FLAME], (0, 1, 2, 3, 4, 5, 6))
 
 
 def floor_lamp():
+    """Hohe schlanke Messing-Stehlampe mit cremefarbenem Falten-Lampenschirm (wie im Kronberger Kaminzimmer)."""
     out = Mesh()
-    lathe(out, [(0.17, 0.0), (0.17, 0.03), (0.03, 0.08), (0.02, 1.0), (0.035, 1.05), (0.02, 1.1), (0.018, 1.5)], (0, 0, 0), 12, 0)
-    lathe(out, [(0.27, 1.42), (0.16, 1.78)], (0, 0, 0), 20, 1)
+    lathe(out, [(0.18, 0.0), (0.16, 0.035), (0.042, 0.08), (0.02, 0.95), (0.042, 1.02), (0.02, 1.08), (0.018, 1.54)], (0, 0, 0), 14, 0)
+    lathe(out, [(0.29, 1.4), (0.16, 1.8)], (0, 0, 0), 22, 1)
     return out.build("Stehlampe", [BRASS, SHADE], (0, 1))
 
 
-def chandelier():
-    """Messingleuchter mit zehn Kerzen, der Ursprung liegt unten in der Mitte, die Kette reicht 2,2 m hinauf."""
-    out = Mesh()
-    lathe(out, [(0.0, -0.06), (0.06, 0.0), (0.1, 0.08), (0.05, 0.2), (0.12, 0.34), (0.04, 0.5), (0.03, 0.9)], (0, 0, 0), 12, 0)
-    tube(out, [(0, 0, 0.9), (0, 0, 2.2)], [0.012, 0.012], 5, 0)
-    for k in range(10):
-        a = k * 2 * math.pi / 10
-        c, s = math.cos(a), math.sin(a)
-        r, z = (0.66, 0.12) if k % 2 == 0 else (0.44, 0.44)
-        tube(out, [(0.08 * c, 0.08 * s, z + 0.1), (0.5 * r * c, 0.5 * r * s, z - 0.12), (r * c, r * s, z)], [0.014] * 3, 6, 0, steps=4)
-        lathe(out, [(0.02, 0.0), (0.05, 0.04)], (r * c, r * s, z), 8, 0)
-        tube(out, [(r * c, r * s, z + 0.04), (r * c, r * s, z + 0.16)], [0.012, 0.012], 6, 1)
-        ball(out, (r * c, r * s, z + 0.2), (0.016, 0.016, 0.036), 2, 8)
-    return out.build("Kronleuchter", [BRASS, WAX, FLAME], (0, 1, 2))
+def chandelier(scale=1.0):
+    """Prächtiger zweistöckiger Kristall- und Messingkronleuchter mit 18 Kerzen, Kristallketten und Prismen."""
+    out, s = Mesh(), scale
+    # Zentraler gedrechselter Messing-Baluster + facettierte Kristallkugel unten
+    ball(out, (0, 0, -0.11 * s), 0.065 * s, 3, 12)
+    lathe(out, [(0.0, -0.06 * s), (0.075 * s, 0.0), (0.13 * s, 0.1 * s), (0.055 * s, 0.24 * s), (0.14 * s, 0.42 * s),
+                (0.05 * s, 0.62 * s), (0.09 * s, 0.8 * s), (0.032 * s, 1.0 * s)], (0, 0, 0), 14, 0)
+    tube(out, [(0, 0, 1.0 * s), (0, 0, 2.3 * s)], [0.015 * s, 0.015 * s], 6, 0)
+    # Zwei Etagen S-geschwungener Kerzenarme (12 unten, 6 oben)
+    arm_tips_lo = []
+    for tier, (count, rad, z0, lift) in enumerate(((12, 0.78 * s, 0.16 * s, 0.08 * s), (6, 0.46 * s, 0.56 * s, 0.08 * s))):
+        for k in range(count):
+            a = k * 2 * math.pi / count + tier * 0.52
+            c, sn = math.cos(a), math.sin(a)
+            p_end = (rad * c, rad * sn, z0)
+            if tier == 0:
+                arm_tips_lo.append(p_end)
+            tube(out, [(0.08 * s * c, 0.08 * s * sn, z0 + lift), (0.48 * rad * c, 0.48 * rad * sn, z0 - 0.14 * s), p_end], [0.013 * s] * 3, 6, 0, steps=4)
+            lathe(out, [(0.018 * s, 0.0), (0.055 * s, 0.035 * s)], p_end, 10, 3)  # Kristall-Tropfschale
+            tube(out, [(p_end[0], p_end[1], z0 + 0.035 * s), (p_end[0], p_end[1], z0 + 0.17 * s)], [0.012 * s, 0.011 * s], 6, 1)
+            ball(out, (p_end[0], p_end[1], z0 + 0.205 * s), (0.015 * s, 0.015 * s, 0.036 * s), 2, 8)
+            ball(out, (p_end[0], p_end[1], z0 - 0.05 * s), (0.018 * s, 0.018 * s, 0.034 * s), 3, 6)  # Kristallprisma
+    # Geschwungene Kristall-Perlenketten zwischen Krone und äußeren Armen + Kranz
+    for i, tip in enumerate(arm_tips_lo):
+        nxt = arm_tips_lo[(i + 1) % len(arm_tips_lo)]
+        for t in np.linspace(0.15, 0.85, 5):
+            px = tip[0] * (1 - t) + nxt[0] * t
+            py = tip[1] * (1 - t) + nxt[1] * t
+            pz = tip[2] - 0.09 * s * math.sin(t * math.pi)
+            ball(out, (px, py, pz), 0.014 * s, 3, 6)
+        if i % 2 == 0:
+            for t in np.linspace(0.12, 0.88, 6):
+                px, py = tip[0] * t, tip[1] * t
+                pz = 0.82 * s * (1 - t) + tip[2] * t - 0.1 * s * math.sin(t * math.pi)
+                ball(out, (px, py, pz), 0.013 * s, 3, 6)
+    return out.build("Kronleuchter", [BRASS, WAX, FLAME, CRYSTAL], (0, 1, 2, 3))
 
 
-sofa_mesh, chair_mesh, lamp_mesh, chandelier_mesh = chesterfield(2.3), armchair(), floor_lamp(), chandelier()
-place(sofa_mesh, (SOFA[0], SOFA[1], F), (0, 0, SOFA_FACE))
-place(chesterfield(2.7), (WIN_X + 0.1, HY0 + 0.82, F), (0, 0, math.pi))
-place(table(1.3, 0.65), (WIN_X + 0.1, 2.4, F))
-place(table(1.25, 0.6), (SOFA[0], SOFA[1] - 1.4, F))
-place(side_table(), (*on_sofa(-1.55, 0.05), F), (0, 0, SOFA_FACE))
-for x, y, turn in ((FIRE_X + 2.35, HY0 + 2.0, 0.75), (FIRE_X - 1.6, HY0 + 2.3, -0.5), (WIN_X + 2.3, 2.7, 2.3), (HX1 - 1.1, HY1 - 1.3, 2.6)):
-    place(chair_mesh, (x, y, F), (0, 0, turn))
-for x, y in ((HX1 - 0.6, HY1 - 0.6), (HX1 - 0.4, HY0 + 0.55), (-1.6, HY1 - 0.55)):
+sofa_hero = chesterfield(2.35, with_pillows=True)
+sofa_win = chesterfield(2.65, with_pillows=True)
+chair_red = armchair(DAMASK_RED, "Sessel Rot")
+chair_teal = armchair(VELVET_TEAL, "Sessel Petrol")
+lamp_mesh = floor_lamp()
+chandelier_big = chandelier(1.0)
+chandelier_sm = chandelier(0.62)
+
+# Hauptsofa vor dem West-Kamin (Blick nach -x), Fenster-Sofa vor dem Bogenfenster (Blick nach +y)
+place(sofa_hero, (SOFA[0], SOFA[1], F), (0, 0, SOFA_FACE))
+place(sofa_win, (WIN_X + 0.15, HY0 + 1.05, F), (0, 0, math.pi))
+place(coffee_table(1.25, 0.62, hero=True), (HX0 + 2.02, FIRE_Y, F), (0, 0, SOFA_FACE))
+place(coffee_table(1.35, 0.68, hero=False), (WIN_X + 0.15, 2.65, F))
+# Runder Beistelltisch mit Sektkühler rechts neben dem Hauptsofa (nördlich = -lx)
+st_xy = on_sofa(-1.58, 0.04)
+place(side_table(), (st_xy[0], st_xy[1], F), (0, 0, SOFA_FACE))
+
+# Salonsessel rund um Kamin und Fenster-Sitzgruppe
+for mesh_c, x, y, turn in (
+    (chair_red, HX0 + 2.25, FIRE_Y - 1.95, -0.55),  # links vom Kamin (Richtung Fenster)
+    (chair_red, HX0 + 2.35, FIRE_Y + 2.05, -2.55),  # rechts vom Kamin (Richtung Korridor)
+    (chair_teal, WIN_X + 2.05, 2.95, 2.35),
+    (chair_teal, WIN_X - 1.85, 2.55, -2.2),
+    (chair_red, 2.45, 7.6, 2.45),
+):
+    place(mesh_c, (x, y, F), (0, 0, turn))
+
+# Stehlampen (eine links vom Kamin neben dem großen Porträt wie im Original!)
+for x, y, e_l in ((HX0 + 0.72, 1.88, 28), (HX1 - 0.55, HY1 - 0.75, 24), (HX1 - 0.52, HY0 + 0.65, 26)):
     place(lamp_mesh, (x, y, F))
-    room_lights.append((glow((x, y, F + 1.55), 34, (1.0, 0.62, 0.3), 0.3, 7.0), 34))
-CHANDELIERS = [(-2.6, 5.2), (1.3, 4.8)]
-for i, (x, y) in enumerate(CHANDELIERS):
-    place(chandelier_mesh, (x, y, H_TOP - 2.2))
-    room_lights.append((glow((x, y, H_TOP - 2.45), 150, (1.0, 0.66, 0.34), 0.5, 13.0, shadow=i == 0), 150))
+    room_lights.append((glow((x, y, F + 1.56), e_l, (1.0, 0.64, 0.32), 0.3, 6.5), e_l))
 
-# Feuer: Flammenzungen, die je Bild züngeln, und sein Licht
+# Prächtige Kristall-Kronleuchter: Hauptleuchter zentral über der Halle, kleiner Leuchter in Vorhalle & Korridor
+place(chandelier_big, (-0.35, 5.2, H_TOP - 2.3))
+room_lights.append((glow((-0.35, 5.2, H_TOP - 2.48), 165, (1.0, 0.68, 0.36), 0.55, 14.0, shadow=True), 165))
+place(chandelier_sm, (DOOR_X, 3.4, V_TOP - 1.42))
+room_lights.append((glow((DOOR_X, 3.4, V_TOP - 1.55), 55, (1.0, 0.66, 0.34), 0.35, 8.0), 55))
+place(chandelier_sm, (HX0 - 1.4, 9.9, F + 4.25 - 1.4))
+
+# Warmes indirektes Kronleuchter-Streiflicht über dem Sofa, damit Rücken, Stola und Nacken des Paars golden-warm wirken
+room_lights.append((glow((SOFA[0] + 1.15, FIRE_Y, F + 2.35), 16, (1.0, 0.72, 0.42), 1.1, 6.0, shadow=False), 16))
+
+# Feuer im West-Kamin: 18 züngelnde Flammenzungen, weicher Feuerschein und warmes flackerndes Kaminlicht
 flame_mesh = Mesh()
 lathe(flame_mesh, [(0.0, 0.0), (0.16, 0.05), (0.21, 0.2), (0.16, 0.45), (0.07, 0.74), (0.0, 1.0)], (0, 0, 0), 10, 0)
 flame_mesh = flame_mesh.build("Flamme", [FIRE], (0,))
 flames = []
-for i in range(16):
-    x = FIRE_X + np.linspace(-0.66, 0.66, 16)[i] + rng.uniform(-0.03, 0.03)
-    size = (0.5 + 0.6 * math.cos((x - FIRE_X) * 1.9) ** 2) * rng.uniform(0.7, 1.15)
-    ob = place(flame_mesh, (x, HY0 + rng.uniform(0.16, 0.44), F + rng.uniform(0.2, 0.36)))
+for i in range(18):
+    fy = FIRE_Y + np.linspace(-0.64, 0.64, 18)[i] + rng.uniform(-0.025, 0.025)
+    size = (0.48 + 0.52 * math.cos((fy - FIRE_Y) * 2.0) ** 2) * rng.uniform(0.72, 1.08)
+    ob = place(flame_mesh, (HX0 + rng.uniform(0.18, 0.44), fy, F + rng.uniform(0.16, 0.28)))
     ob.visible_shadow = False
     flames.append((ob, size, rng.uniform(0, 6.28), int(rng.integers(5, 12)), int(rng.integers(13, 23))))
-haze = Mesh()  # weicher Schein hinter den Zungen, damit das Feuer nicht aus einzelnen Blättern besteht
+haze = Mesh()
 lathe(haze, [(0.0, 0.0), (0.16, 0.05), (0.21, 0.2), (0.16, 0.45), (0.07, 0.74), (0.0, 1.0)], (0, 0, 0), 16, 0)
-haze_ob = place(haze.build("Feuerschein", [FIRE_GLOW], (0,)), (FIRE_X, HY0 + 0.26, F + 0.12), scale=(3.6, 1.0, 0.95))
+haze_ob = place(haze.build("Feuerschein", [FIRE_GLOW], (0,)), (HX0 + 0.3, FIRE_Y, F + 0.12), scale=(0.98, 3.55, 0.88))
 haze_ob.visible_shadow = False
-FIRE_AT = np.array([FIRE_X, HY0 + 0.95, F + 0.62])
-fire_light = glow(FIRE_AT, 0, (1.0, 0.4, 0.1), 0.28, 15.0, shadow=True)
-fire_fill = glow(FIRE_AT + (0, 0.8, 0.6), 0, (1.0, 0.45, 0.14), 0.8, 9.0)
-FIRE_POWER = 460
+FIRE_AT = np.array([HX0 + 1.02, FIRE_Y, F + 0.65])
+fire_light = glow(FIRE_AT, 0, (1.0, 0.42, 0.12), 0.32, 15.0, shadow=True)
+fire_fill = glow(FIRE_AT + (0.85, 0.0, 0.62), 0, (1.0, 0.46, 0.15), 0.85, 9.5)
+FIRE_POWER = 550
 
 
 def animate_fire(f, phase):
     """Das Feuer züngelt mit ganzen Vielfachen der Schleife, so geht sie von selbst nahtlos auf."""
     for ob, size, shift, slow, fast in flames:
         lick = 0.5 + 0.28 * math.sin(slow * phase + shift) + 0.22 * math.sin(fast * phase + 2.3 * shift)
-        ob.scale = (size * (0.5 + 0.1 * math.sin(fast * phase + shift)), size * 0.42, size * (0.6 + 0.85 * lick))
-        ob.rotation_euler = (0.0, 0.16 * math.sin(slow * phase + 1.7 * shift), 0.0)
+        ob.scale = (size * 0.42, size * (0.5 + 0.1 * math.sin(fast * phase + shift)), size * (0.62 + 0.88 * lick))
+        ob.rotation_euler = (0.16 * math.sin(slow * phase + 1.7 * shift), 0.0, 0.0)
         key(ob, "scale", f), key(ob, "rotation_euler", f)
-    haze_ob.scale = (3.6, 1.0, 0.95 + 0.1 * math.sin(6 * phase) + 0.06 * math.sin(17 * phase + 1))
+    haze_ob.scale = (0.95, 3.4, 0.82 + 0.08 * math.sin(6 * phase) + 0.05 * math.sin(17 * phase + 1))
     key(haze_ob, "scale", f)
     flicker = 1 + 0.1 * math.sin(7 * phase) + 0.07 * math.sin(13 * phase + 1) + 0.05 * math.sin(22 * phase + 2)
-    fire_light.data.energy, fire_fill.data.energy = FIRE_POWER * flicker, 0.25 * FIRE_POWER * (2 - flicker)
-    fire_light.location = tuple(FIRE_AT + (0.05 * math.sin(9 * phase), 0, 0.03 * math.sin(11 * phase + 1)))
+    fire_light.data.energy, fire_fill.data.energy = FIRE_POWER * flicker, 0.26 * FIRE_POWER * (2 - flicker)
+    fire_light.location = tuple(FIRE_AT + (0, 0.05 * math.sin(9 * phase), 0.03 * math.sin(11 * phase + 1)))
     key(fire_light.data, "energy", f), key(fire_fill.data, "energy", f), key(fire_light, "location", f)
 
 
-# ---------------------------------------------------------------- Kamera: Flug um das Schloss, durch das Portal, in die Halle
-# Im Querformat sitzt das Paar links der Mitte vor dem Kamin, rechts bleibt die ruhige Westwand für den Gruß, am linken Rand
-# steht noch ein Stück des Bogenfensters mit dem Feuerwerk. Im Hochformat zeigen schmale Handys nur die mittleren zwei Drittel der Breite:
-# Die Kamera steht dort hinter dem Sofa, Paar und Feuer liegen in der Mitte der unteren Bildhälfte.
-CAM_END = ((SOFA[0] + 0.05, 7.6, 2.55), (SOFA[0], HY0, 2.25), 24.0) if tall else ((-4.9, 7.6, 2.2), (-5.2, HY0, 1.75), 26.0)
+# ---------------------------------------------------------------- Kamera: weiter langsamer Flug um das Schloss, Portal,
+# Blick durch das Bogenfenster, dann um 90° nach rechts zum West-Kamin und dem Paar auf dem Sofa.
+# Querformat (16:9): Paar und Kamin stehen links-mittig (x ~ 26–44 %), ganz links leuchtet noch der Rand des
+# Bogenfensters, rechts ruht der abgedunkelte Korridor- und Gemäldeteil für den Grußtext.
+# Hochformat (3:4 / 9:16-Handy): Paar und Kamin sitzen mittig in der unteren Bildhälfte, die dunkle Freskohaube und
+# Kassettendecke bilden oben eine ruhige, kontrastreiche Fläche für den Gruß.
+CAM_END = ((1.22, FIRE_Y + 0.02, 2.24), (HX0, FIRE_Y, 2.72), 24.5) if tall else ((2.18, 5.95, 2.18), (HX0, 6.55, 2.12), 23.0)
 BLICK = os.environ.get("SCHLOSS_BLICK")
 END, AIM_END, LENS = Vector(CAM_END[0]), Vector(CAM_END[1]), CAM_END[2]
-POS_KEYS = [(0, (-50.0, 44.0, 46.0)), (30, (-62.0, -16.0, 40.0)), (62, (-30.0, -62.0, 30.0)), (94, (4.0, -52.0, 14.0)), (118, (7.4, -27.0, 4.2)), (138, (6.8, -9.0, 2.5)),
-            (ENTER, (6.8, -0.3, 2.3)), (158, (6.75, 2.4, 2.25)), (170, (4.4, 3.9, 2.2)), (186, (2.0, 5.3, 2.15)), (226, (0.6, 7.0, 2.1)), (ARRIVE, tuple(END))]
-AIM_KEYS = [(0, (TCX + 3.0, 2.0, 17.0)), (56, (-3.0, 2.0, 11.0)), (98, (5.0, 0.0, 5.5)), (125, (DOOR_X, 0.0, 2.8)), (ENTER, (6.6, 6.0, 2.5)), (162, (2.5, 4.6, 2.6)),
-            (GLANCE[0] + 6, (WIN_X + 0.6, HY0, 3.3)), (GLANCE[1] - 4, (WIN_X - 0.2, HY0, 3.4)), (ARRIVE, tuple(AIM_END))]
-LENS_KEYS = [(0, 24.0), (70, 24.0), (125, 36.0), (ENTER, 30.0), (170, 22.0), (230, 22.0), (ARRIVE, LENS)]
+POS_KEYS = [
+    (0, (-74.0, -48.0, 37.5)),      # weiter, majestätischer Start hoch über dem verschneiten Park (100% freie Sicht aufs Schloss!)
+    (42, (-54.0, -72.0, 30.5)),     # ruhiger, langsamer Bogen um Turm, Fachwerkflügel und Hof
+    (84, (-18.0, -72.0, 18.5)),     # weiter ruhiger Schwenk auf die beleuchtete Hauptfassade
+    (116, (4.2, -38.0, 6.8)),       # sanftes Absinken über den Brunnenhof, die Portaltüren schwingen auf
+    (138, (6.8, -13.0, 2.75)),      # geradeaus auf das geöffnete Portal zu
+    (ENTER, (6.8, -0.3, 2.35)),     # durch das Portal in die Vorhalle
+    (166, (6.55, 2.95, 2.30)),      # sanfter Bogen durch die Vorhalle
+    (176, (3.85, 4.15, 2.26)),      # durch den Sandsteinbogen in die Kaminhalle
+    (188, (1.15, 5.28, 2.24)),      # klare Ausrichtung auf das große Bogenfenster
+    (206, (0.45, 5.45, 2.22)),      # ruhiger Blick geradeaus durch das Fenster auf das Feuerwerk
+    (224, (0.35, 5.38, 2.22)),      # Ende des Fensterblicks -> Beginn der 90°-Drehung nach rechts!
+    (256, (1.18 if tall else 1.48, 5.15 if tall else 5.65, 2.24)),
+    (ARRIVE, tuple(END)),
+]
+AIM_KEYS = [
+    (0, (-5.0, 2.0, 12.5)),
+    (46, (-2.5, 1.0, 10.5)),
+    (88, (2.5, 0.0, 7.0)),
+    (120, (DOOR_X, 0.0, 3.4)),
+    (ENTER, (6.7, 5.4, 2.45)),
+    (168, (2.3, 4.1, 2.55)),
+    (184, (WIN_X + 0.15, HY0, 3.15)),   # geradeaus durch das Bogenfenster (Süden ~180°)
+    (224, (WIN_X - 0.15, HY0, 3.22)),   # Fensterblick bis 7,47 s halten
+    (255, (HX0 + 1.2, 2.1, 2.45)),      # weicher 90°-Schwenk nach rechts über die West-Ecke
+    (ARRIVE, tuple(AIM_END)),           # Blick nach Westen (~270°) auf Kamin & Paar
+]
+LENS_KEYS = [(0, 28.0), (80, 28.0), (124, 34.0), (ENTER, 28.0), (182, 22.0), (224, 22.0), (ARRIVE, LENS)]
 PATH = np.array([spline(POS_KEYS, f) for f in range(ENTER + 1)])
 
 
@@ -1539,7 +2446,7 @@ def bare_tree(seed, height, lean=(0.0, 0.0)):
 
 def clear(x, y, r, high):
     """Darf hier ein Baum mit dem Kronenradius r und der Höhe high stehen?"""
-    for x0, x1, y0, y1 in ((-11, 23.5, -6, 15), (-18, -8, -5, 5), (-28.5, -15, 1, 14.5), (-37, -25, -19, 14.5), (-29, 12, -8, 2), (-27, 30, -64, 2)):
+    for x0, x1, y0, y1 in ((-11, 23.5, -6, 15), (-18, -8, -5, 5), (-28.5, -15, 1, 14.5), (-37, -25, -19, 14.5), (-29, 12, -8, 2), (-62, 30, -72, 2)):
         if x0 - r < x < x1 + r and y0 - r < y < y1 + r:  # Gebäude, Hof und die Wiese davor
             return False
     dx, dy = x - VIEW[0], y - VIEW[1]
@@ -1646,17 +2553,25 @@ def burst(az, el, size):
 
 
 GOLD_FIRE, PALE = (1.0, 0.66, 0.24), (0.6, 0.58, 0.56)
-BIG = (150.5, 12.5, 6.0)
-# Takt, Art, Farbe, Richtung, Höhe, Halbmesser
-BOMBS = [(78, "chrysantheme", GOLD_FIRE, *BIG), (78, "weide", "gold", BIG[0], BIG[1], BIG[2] * 0.8), (78, "paeonie", PALE, BIG[0], BIG[1], BIG[2] * 0.36),
-         (3, "paeonie", "rot", 147.0, 8.5, 3.2), (18, "ring", "tuerkis", 176.0, 17.0, 4.0), (33, "chrysantheme", "silber", 152.5, 16.5, 3.4),
-         (48, "paeonie", "gruen", 145.5, 14.0, 3.0), (63, "palme", "orange", 168.0, 12.0, 4.2), (93, "knistern", "silber", 148.0, 9.0, 3.0), (108, "paeonie", "rosa", 151.5, 9.5, 3.4)]
-# Sechs Ungeduldige zünden, sobald die Kamera in der Halle zum Fenster schaut: Bild, Art, Farbe, Richtung, Höhe, Halbmesser
-FIRST = [(THEME - 7 * BEAT, "paeonie", "gold", 178.0, 13.0, 6.2), (190, "chrysantheme", "rosa", 191.0, 18.5, 6.4), (THEME - 6 * BEAT, "paeonie", "gruen", 166.0, 10.0, 5.0),
-         (206, "ring", "violett", 185.0, 21.0, 5.2), (THEME - 5 * BEAT, "chrysantheme", "silber", 173.0, 16.0, 6.6), (220, "paeonie", "rot", 196.0, 10.5, 5.0)]
-# Rundum feiern auch die Nachbarn: kleine Bomben fern über den Bäumen, während die Kamera um das Schloss fliegt. Bild, Art, Farbe, Ort, Halbmesser
-FAR_FIRE = [(8, "paeonie", "rot", (250.0, 60.0, 62.0), 17.0), (26, "chrysantheme", "gold", (220.0, 180.0, 66.0), 18.0), (44, "paeonie", "gruen", (120.0, 280.0, 70.0), 17.0),
-            (60, "ring", "tuerkis", (10.0, 330.0, 74.0), 17.0), (76, "paeonie", "violett", (-130.0, 300.0, 72.0), 18.0), (94, "chrysantheme", "silber", (90.0, 300.0, 80.0), 19.0)]
+BIG = (182.0, 14.5, 6.4)
+# Takt, Art, Farbe, Richtung, Höhe, Halbmesser (Hauptbomben im Süden genau vor dem Bogenfenster + seitliches Funkeln)
+BOMBS = [
+    (78, "chrysantheme", GOLD_FIRE, *BIG), (78, "weide", "gold", BIG[0], BIG[1], BIG[2] * 0.82), (78, "paeonie", PALE, BIG[0], BIG[1], BIG[2] * 0.38),
+    (78, "weide", GOLD_FIRE, 204.0, 11.5, 4.4),  # goldener Funkenschauer links im Bogenfenster beim Schlussbild
+    (3, "paeonie", "rot", 172.0, 11.0, 4.2), (18, "ring", "tuerkis", 190.0, 17.5, 4.4), (33, "chrysantheme", "silber", 205.5, 13.5, 3.8),
+    (48, "paeonie", "gruen", 168.0, 15.0, 4.0), (63, "palme", "orange", 184.0, 12.5, 4.6), (93, "knistern", "silber", 202.0, 10.0, 3.6), (108, "paeonie", "rosa", 176.0, 11.5, 4.0),
+]
+# Fünf farbige Bomben genau während des ruhigen Blicks durch das Bogenfenster (synchron zu schlosshotel.mjs!)
+FIRST = [
+    (186, "paeonie", "gold", 179.0, 14.0, 6.4), (195, "chrysantheme", "rosa", 191.5, 18.0, 6.2),
+    (204, "paeonie", "gruen", 169.0, 12.0, 5.4), (212, "ring", "violett", 185.0, 20.0, 5.6),
+    (220, "chrysantheme", "silber", 175.0, 16.0, 6.6),
+]
+# Ferne Bomben der Nachbarn über dem Park während des langsamen Umflugs (synchron zu schlosshotel.mjs!)
+FAR_FIRE = [
+    (16, "paeonie", "rot", (230.0, 150.0, 62.0), 17.0), (40, "chrysantheme", "gold", (150.0, 260.0, 68.0), 18.0),
+    (66, "paeonie", "gruen", (20.0, 310.0, 72.0), 18.0), (92, "chrysantheme", "silber", (-120.0, 290.0, 76.0), 19.0),
+]
 fw, far_fw = Feuerwerk(seed=23, thick=FIRE_FAR / 1000), Feuerwerk(seed=5, thick=0.42, name="Fernes Feuerwerk")
 rockets = set()
 for bombs, period in ((BOMBS, LOOP), (FIRST, 0)):
@@ -1694,17 +2609,16 @@ sky_fill = sun("Himmelslicht", (0.2, 0.5, -1), (0.4, 0.56, 1.0), 0.28, 0.8)  # m
 FLOOD = (1.0, 0.8, 0.56)
 floods = [spot((TCX, -17.0, 0.3), (TCX, TY0, 16.0), 16000, FLOOD, 48, reach=80), spot((WIN_X, -9.0, 0.3), (WIN_X, 0.0, 14.0), 5200, FLOOD, 40, reach=50),
           spot((13.0, -12.0, 0.3), (12.0, 0.0, 10.0), 3600, FLOOD, 44, reach=45), spot((26.0, -12.0, 0.3), (17.75, 1.6, 9.0), 6000, FLOOD, 56, reach=55),
-          spot((-17.0, -10.0, 0.3), (-27.0, -6.0, 5.0), 2600, FLOOD, 80, reach=40), spot((-34.0, -32.0, 0.3), (-31.0, -17.0, 7.0), 4200, FLOOD, 60, reach=50),
-          spot((-52.0, 2.0, 0.3), (-35.0, -2.0, 6.0), 5000, FLOOD, 70, reach=60), spot((-38.0, -14.0, 0.3), (TCX, TCY, 22.0), 14000, FLOOD, 40, reach=90),
+          spot((-17.0, -10.0, 0.3), (-27.0, -6.0, 5.0), 2600, FLOOD, 80, reach=40), spot((-34.0, -25.0, 0.4), (-31.0, -17.0, 7.0), 3200, FLOOD, 58, reach=45),
+          spot((-46.0, -3.0, 0.8), (-35.0, -3.0, 6.0), 3200, FLOOD, 70, reach=55, soft=1.2), spot((-23.0, -18.0, 0.4), (TCX, TCY, 21.0), 12000, FLOOD, 44, reach=90),
           spot((-6.0, 36.0, 0.3), (-2.0, 13.0, 10.0), 9000, FLOOD, 62, reach=70), spot((34.0, 22.0, 0.3), (21.5, 8.0, 8.0), 5000, FLOOD, 60, reach=60),
           spot((FOUNTAIN[0] + 4.5, FOUNTAIN[1] - 2.0, 0.4), (FOUNTAIN[0], FOUNTAIN[1], 2.4), 420, (0.75, 0.86, 1.0), 70, reach=14)]
 for light in floods:
     light.data.use_shadow = not DRAFT
-# Das Licht des Feuerwerks fällt durch das Bogenfenster schräg in die Halle bis zum Sofa und zeichnet die Sprossen auf den
-# Boden. Draußen streift es den Schnee, ein zweites ohne harte Kante hellt die Dächer auf.
-FIRE_LIGHT = 2.4
-fire_rim = sun("Feuerwerkslicht", -toward(136, 14), (1, 1, 1), 0.0, 0.05)
-fire_soft = sun("Feuerwerksschimmer", -toward(FIRE_AZ, 40), (1, 1, 1), 0.0, 0.6)
+# Das Licht des Feuerwerks fällt weich durch das Bogenfenster in die Halle (ohne harte Gitterstreifen auf Kamin und Sofa).
+FIRE_LIGHT = 1.15
+fire_rim = sun("Feuerwerkslicht", -toward(155, 22), (1, 1, 1), 0.0, 0.55)
+fire_soft = sun("Feuerwerksschimmer", -toward(FIRE_AZ, 40), (1, 1, 1), 0.0, 0.8)
 fire_rim.volume_factor = fire_soft.volume_factor = 0.12
 
 # ---------------------------------------------------------------- Dunst im Park, in dem die Lichter Höfe bekommen. Im Haus ist die Luft klar.
